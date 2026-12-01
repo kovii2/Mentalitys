@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "194",
+  "productId": 194,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Паучок",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 194,
+  "assets": {
+    "model": {
+      "hash": "f9275dbe204959b71f37853d7fb211b57e4773e7286c0dd41d9206b8341a21c5",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 9,
+        "cubes": 39,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "afedbd930bde0267211f95dbeb54b5ed9ff48a2a5184cfea18a1706815586351",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "fde60258a43dc6968506f9d9aa499b9f999987c9dbaaf8e6decf4f75c5e8567f",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "64b8b0dc4002eb5ada6c71721ff1712ef31733c79f83be09b53f6ef3ce1d5813",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "e15c4ac2bb0f2889132401e3f26dc967ae7db2dffa42091fd58a785514486245",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "f9275dbe204959b71f37853d7fb211b57e4773e7286c0dd41d9206b8341a21c5",
+  "textureHash": "afedbd930bde0267211f95dbeb54b5ed9ff48a2a5184cfea18a1706815586351",
+  "animationHash": "fde60258a43dc6968506f9d9aa499b9f999987c9dbaaf8e6decf4f75c5e8567f",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 194,
+    "description": "Паучок парит над плечом, покачивается и перебирает лапками. Хэллоуинская коллекция.",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:f9275dbe204959b71f37853d7fb211b57e4773e7286c0dd41d9206b8341a21c5:fde60258a43dc6968506f9d9aa499b9f999987c9dbaaf8e6decf4f75c5e8567f"
+}

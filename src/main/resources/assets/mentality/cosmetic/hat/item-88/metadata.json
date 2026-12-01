@@ -1,0 +1,99 @@
+{
+
+  "productUrl": "88",
+  "productId": 88,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Аквыч",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 88,
+  "assets": {
+    "model": {
+      "hash": "d3bbe0f4be4c619b3cb4d1f3db7d7dd5d35b513c6dd3c34594cf290f274354a1",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 6,
+        "cubes": 10,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "f211b4057d48429b2d056ebb1ac390c70678856e18a425cd0e37ecf032ab1284",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "04cf33799fab7fcc24aeead2d8be83555214048bd0781e51d23bfb78a01c5716",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "anim"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "211bf6c1a2fff9995094ca33c53c9bdff301872b8f2a0345755d0ceb2333d681",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "dee584f9c6f552289e60ea76062774845938645fd889a4d62fd8737defe9315e",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "d3bbe0f4be4c619b3cb4d1f3db7d7dd5d35b513c6dd3c34594cf290f274354a1",
+  "textureHash": "f211b4057d48429b2d056ebb1ac390c70678856e18a425cd0e37ecf032ab1284",
+  "animationHash": "04cf33799fab7fcc24aeead2d8be83555214048bd0781e51d23bfb78a01c5716",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 88,
+    "description": "Уникальная косметика от ютубера Аквыч",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:d3bbe0f4be4c619b3cb4d1f3db7d7dd5d35b513c6dd3c34594cf290f274354a1:04cf33799fab7fcc24aeead2d8be83555214048bd0781e51d23bfb78a01c5716"
+}

@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "97",
+  "productId": 97,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Happy",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 97,
+  "assets": {
+    "model": {
+      "hash": "d04a8b21a63af152e2588233774e731c70702996d6510907fb8fbefbf5352373",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 16,
+        "cubes": 9,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "9c38c1dab5e84bce879ed06514c10f65752a0c6a1fa5a96ad21c7250e76afe33",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "37a850c45234fb4a09464626c9558755ded539ca9095a5b2f3b59e5a65f9f184",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "4leaf_hat",
+          "4leaf_hat.water",
+          "4leaf_hat.sneak"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "bd6f12b0748f6a4cd42c2e4484b964301995df0e5c761743d31dc14368ef8f9c",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "f3eafa5ff967c179b3a5bbb2bf990e9721543492424de58af9d592d0cc57b257",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "d04a8b21a63af152e2588233774e731c70702996d6510907fb8fbefbf5352373",
+  "textureHash": "9c38c1dab5e84bce879ed06514c10f65752a0c6a1fa5a96ad21c7250e76afe33",
+  "animationHash": "37a850c45234fb4a09464626c9558755ded539ca9095a5b2f3b59e5a65f9f184",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 97,
+    "description": "",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:d04a8b21a63af152e2588233774e731c70702996d6510907fb8fbefbf5352373:37a850c45234fb4a09464626c9558755ded539ca9095a5b2f3b59e5a65f9f184"
+}

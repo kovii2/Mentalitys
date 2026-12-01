@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "193",
+  "productId": 193,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Пугало",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 193,
+  "assets": {
+    "model": {
+      "hash": "154314b2a369bdbf6f759d529ad4df5b66467511481142ae2d78a269e0a431b4",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 20,
+        "cubes": 24,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "71f32a08fb864ed524af40a73bf4ce5abf9c868d03245ce485c62ee888366b48",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "589457f7fc4f61ae42367c689a8a2616eba830c67d8f69cc9d53607788d1ea7c",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "6442b22aa53f21cc86a0f6e9fb0c3ccd69be108ae198b6f23f90a762a6302a94",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "99a79fea9dbb84fd2ab96d66a5b53177f609a9e67f5cab521eeb1e1dc0dcf7b9",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "154314b2a369bdbf6f759d529ad4df5b66467511481142ae2d78a269e0a431b4",
+  "textureHash": "71f32a08fb864ed524af40a73bf4ce5abf9c868d03245ce485c62ee888366b48",
+  "animationHash": "589457f7fc4f61ae42367c689a8a2616eba830c67d8f69cc9d53607788d1ea7c",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 193,
+    "description": "Пугало с тыквенной головой и соломенной шляпой. Хэллоуинская коллекция.",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:154314b2a369bdbf6f759d529ad4df5b66467511481142ae2d78a269e0a431b4:589457f7fc4f61ae42367c689a8a2616eba830c67d8f69cc9d53607788d1ea7c"
+}

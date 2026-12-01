@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "190",
+  "productId": 190,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Ведьма",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 190,
+  "assets": {
+    "model": {
+      "hash": "6a8f93ba8b4845023d7d2f6af4f3d766c349773c5f06390e60c9e5edeb0849ce",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 29,
+        "cubes": 35,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "a876230f59921e81f60dcbeacbcbc3cd1be2880ad39b7fcc5879266d5cd58ab6",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "d3b8edd7c4372a785c1bb993772cdb4d152657f825221dceaa1ef2b417c517c4",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "491a87b5d154297009bb6c166ef233b4e9d41c6dc484ce91ca03669828633139",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "4b9a29c551f4d4637a41d4e6220030036e7c36b0ef9fc2831378a8c0272b6163",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "6a8f93ba8b4845023d7d2f6af4f3d766c349773c5f06390e60c9e5edeb0849ce",
+  "textureHash": "a876230f59921e81f60dcbeacbcbc3cd1be2880ad39b7fcc5879266d5cd58ab6",
+  "animationHash": "d3b8edd7c4372a785c1bb993772cdb4d152657f825221dceaa1ef2b417c517c4",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 190,
+    "description": "Маленькая ведьма в остроконечной шляпе. Хэллоуинская коллекция.",
+    "price": 129
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:6a8f93ba8b4845023d7d2f6af4f3d766c349773c5f06390e60c9e5edeb0849ce:d3b8edd7c4372a785c1bb993772cdb4d152657f825221dceaa1ef2b417c517c4"
+}

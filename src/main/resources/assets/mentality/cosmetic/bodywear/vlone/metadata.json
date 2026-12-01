@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "41",
+  "productId": 41,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Vlone",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 41,
+  "assets": {
+    "model": {
+      "hash": "8419218be2137ac2a43f382fa95c96277f3855a8748c04627e3ece319655e1e2",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 13,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "8f3a47dc0fd0d3733cd1570828d57302bd7b64cd55b9cf048106515ddb2904a5",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "60418709877d424596fc6e5c661f648c578fcafee790d4c856c3cb29c2833a38",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "fe7c66de74136db790cacfb6793c11247f5851de8819df9bcb8d7bbc274c535d",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "8419218be2137ac2a43f382fa95c96277f3855a8748c04627e3ece319655e1e2",
+  "textureHash": "8f3a47dc0fd0d3733cd1570828d57302bd7b64cd55b9cf048106515ddb2904a5",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 41,
+    "description": "",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:8419218be2137ac2a43f382fa95c96277f3855a8748c04627e3ece319655e1e2:-"
+}

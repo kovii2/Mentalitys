@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "135",
+  "productId": 135,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Creeper",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 135,
+  "assets": {
+    "model": {
+      "hash": "46409bdb375f6a8e9f01cd21183cb25f750bab7e4d3d2219beca14e7736196ad",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 7,
+        "cubes": 7,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "db22d98c0c13108b600a0367314c8c3aee4010d0f8f733a1cc936337b5af88d0",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "75087538d7f480661bd4f9a1bc08d40ad157dccaed935bafbe4f7176d25d136a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "main",
+          "run",
+          "elytra",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "f71a61a05dce86fb154e5944e0896f1344d7b959d929635d43b71f7fba00488d",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "0b66faf563be42c28834bf81987b71dcdf20738b76cbccd961b8a48bdc627ecc",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "46409bdb375f6a8e9f01cd21183cb25f750bab7e4d3d2219beca14e7736196ad",
+  "textureHash": "db22d98c0c13108b600a0367314c8c3aee4010d0f8f733a1cc936337b5af88d0",
+  "animationHash": "75087538d7f480661bd4f9a1bc08d40ad157dccaed935bafbe4f7176d25d136a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 135,
+    "description": "Уникальная косметика от ютубера Тимончик",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:46409bdb375f6a8e9f01cd21183cb25f750bab7e4d3d2219beca14e7736196ad:75087538d7f480661bd4f9a1bc08d40ad157dccaed935bafbe4f7176d25d136a"
+}

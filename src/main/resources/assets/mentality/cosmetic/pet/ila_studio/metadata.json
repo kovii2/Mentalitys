@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "134",
+  "productId": 134,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Ila_Studio",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 134,
+  "assets": {
+    "model": {
+      "hash": "ecb32f652086715e93dc8b2e8985bad0d2efc062816029381540960dffd3c7ac",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 12,
+        "cubes": 98,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "ef37a32c21eea3aec85bf0d41d1f9103f7a7d5af4e65c45f091fc1e5c2b549d0",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "82ae023105b36b503069897104c725ea9cee9e7f793e48145610a866fecd807f",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "main",
+          "run",
+          "elytra",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "126c090e61e1f9096bf3d007d9ea60178a5854b47dccd9f59f802f01000030dc",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "fb696f45c5b8fd79e728e1e997bc8087b6ac65774a449dd76c2f70b65b2cfa28",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "ecb32f652086715e93dc8b2e8985bad0d2efc062816029381540960dffd3c7ac",
+  "textureHash": "ef37a32c21eea3aec85bf0d41d1f9103f7a7d5af4e65c45f091fc1e5c2b549d0",
+  "animationHash": "82ae023105b36b503069897104c725ea9cee9e7f793e48145610a866fecd807f",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 134,
+    "description": "Уникальная косметика от ютубера Ila_Studio",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:ecb32f652086715e93dc8b2e8985bad0d2efc062816029381540960dffd3c7ac:82ae023105b36b503069897104c725ea9cee9e7f793e48145610a866fecd807f"
+}

@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "62",
+  "productId": 62,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Dragon",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 62,
+  "assets": {
+    "model": {
+      "hash": "93e7e1cd65b1607475e47e107052cfeecd9c3944c76fc0cbff44ce11edc70b7e",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 5,
+        "cubes": 12,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "3e37b0f4f25c3452801ce18e06f99ccf9870c0fc6cb1a2975c983e7a07b68972",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "bc9ca84b767f0a75ec0b4876743759f470309c2df6a48b974d15a36c4a83a689",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.baby_dragon.idle",
+          "animation.baby_dragon.moving",
+          "animation.baby_dragon.elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "710cd851be7afa17359790e7c23d9bb24e8a53f3bf32419b8f6e3a3ea59b2ad6",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "a24d6ecc205c8a701212bc88bee7471a2c2f2ceaf6f894889aee8d4122adfaf3",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "93e7e1cd65b1607475e47e107052cfeecd9c3944c76fc0cbff44ce11edc70b7e",
+  "textureHash": "3e37b0f4f25c3452801ce18e06f99ccf9870c0fc6cb1a2975c983e7a07b68972",
+  "animationHash": "bc9ca84b767f0a75ec0b4876743759f470309c2df6a48b974d15a36c4a83a689",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 62,
+    "description": "",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:93e7e1cd65b1607475e47e107052cfeecd9c3944c76fc0cbff44ce11edc70b7e:bc9ca84b767f0a75ec0b4876743759f470309c2df6a48b974d15a36c4a83a689"
+}

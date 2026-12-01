@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "181",
+  "productId": 181,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Летучая мышь",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 181,
+  "assets": {
+    "model": {
+      "hash": "54e83970c10a7acbe4b89b3cd64211470ba05cbf3850886bdd2c361d8e69df69",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 1920
+      }
+    },
+    "texture": {
+      "hash": "220bb55504e2ef9a993d3c6588f82d3182745943f0987499a51dd3f3259cc7ff",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 1920
+      }
+    },
+    "animation": {
+      "hash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "dc7a10f9670cc3f960d27e2a03413d35ddc035d3ce6f91f10afb6cac598db60e",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "610aeca3e6e526a005d6c4ee026a35e00dd240eac9dc8cc6ea27ac63bdff0220",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "54e83970c10a7acbe4b89b3cd64211470ba05cbf3850886bdd2c361d8e69df69",
+  "textureHash": "220bb55504e2ef9a993d3c6588f82d3182745943f0987499a51dd3f3259cc7ff",
+  "animationHash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 181,
+    "description": "Костяные крылья с летучей мышью посередине. Машут на ходу, раскрываются на элитрах и складываются, когда вы крадётесь. Хэллоуинская коллекция.",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:54e83970c10a7acbe4b89b3cd64211470ba05cbf3850886bdd2c361d8e69df69:ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a"
+}

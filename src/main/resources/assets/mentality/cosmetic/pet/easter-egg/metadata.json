@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "66",
+  "productId": 66,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Easter Egg",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 66,
+  "assets": {
+    "model": {
+      "hash": "fd681ac7cd6f95621d07e5dfa3535ea109f7fec5f92252f2086cda0b7edf7e81",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 6,
+        "cubes": 49,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "5e412d37423058a1dd52b0f6395b959f5af8bb1a32f1cd884b2d5a4e259ef4fd",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "19fc82aefb321164ad46b095e05ea21873ddfb094c4ceaa57984371cf8ba0b69",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.egg_pet.main",
+          "animation.egg_pet.afk",
+          "animation.egg_pet.moving",
+          "animation.egg_pet.elytra",
+          "animation.egg_pet.swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "592d48de0f5a74fd4dc53fd2c0fd7d7ae0bbe8d48acb7513f47fa787a2ae076c",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "06f519d17b0a3856984ec049b81b0c156abe53626fc659254453d4132d4e6665",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "fd681ac7cd6f95621d07e5dfa3535ea109f7fec5f92252f2086cda0b7edf7e81",
+  "textureHash": "5e412d37423058a1dd52b0f6395b959f5af8bb1a32f1cd884b2d5a4e259ef4fd",
+  "animationHash": "19fc82aefb321164ad46b095e05ea21873ddfb094c4ceaa57984371cf8ba0b69",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 66,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:fd681ac7cd6f95621d07e5dfa3535ea109f7fec5f92252f2086cda0b7edf7e81:19fc82aefb321164ad46b095e05ea21873ddfb094c4ceaa57984371cf8ba0b69"
+}

@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "37",
+  "productId": 37,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Gucci",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 37,
+  "assets": {
+    "model": {
+      "hash": "0c2e2c417111c06d64141625f2a6f8722872d8403f9005ba8acbe5cd0446e7fb",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 14,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "89dd8907d31b10bca619b6e23607b4416a5ccaacf28a72b1614f8a3a059fb79c",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "f6b022e45a7f27666ff9cf5983e09af95278d975696c33e261b8121fcb18ccb5",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "b17ea001bad7883e683867c491fdd8fe91adc7de24595ced7d78074b55b7085f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "0c2e2c417111c06d64141625f2a6f8722872d8403f9005ba8acbe5cd0446e7fb",
+  "textureHash": "89dd8907d31b10bca619b6e23607b4416a5ccaacf28a72b1614f8a3a059fb79c",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 37,
+    "description": "",
+    "price": 129
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:0c2e2c417111c06d64141625f2a6f8722872d8403f9005ba8acbe5cd0446e7fb:-"
+}

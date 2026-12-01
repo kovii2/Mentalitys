@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "81",
+  "productId": 81,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "door",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 81,
+  "assets": {
+    "model": {
+      "hash": "1c9b991e5448800b9b53e22b99f1c2848cf385ee24163fa29219a86595f1be77",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 2,
+        "cubes": 8,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "25d35256b56ecdcf6ed762e63e0b2d8e1b7c447e01499a8283bfb694b08b3b7b",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "animation": {
+      "hash": "904e0b078666b42b33002c16671ce678f51c7cb5ccb645ef652ca00ad062da9a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "walk",
+          "swimming",
+          "elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "b9bd1a983c97d400b9ca4636b60b97751abbaad02057d838e4fdb4e09c5f210e",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "f382723f8f9e47a951ff6d3b4fa4ad3f0172b3c1b4d72645575aa14f60162bf4",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "1c9b991e5448800b9b53e22b99f1c2848cf385ee24163fa29219a86595f1be77",
+  "textureHash": "25d35256b56ecdcf6ed762e63e0b2d8e1b7c447e01499a8283bfb694b08b3b7b",
+  "animationHash": "904e0b078666b42b33002c16671ce678f51c7cb5ccb645ef652ca00ad062da9a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 81,
+    "description": "Уникальная косметика от ютубера Fluger",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:1c9b991e5448800b9b53e22b99f1c2848cf385ee24163fa29219a86595f1be77:904e0b078666b42b33002c16671ce678f51c7cb5ccb645ef652ca00ad062da9a"
+}

@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "188",
+  "productId": 188,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Франкенштейн",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 188,
+  "assets": {
+    "model": {
+      "hash": "e1c2a6cf1d963fd6569d3b92d939dc5818b063c68ce1443d8b930c621f16b918",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 23,
+        "cubes": 20,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "cf3acde40fb30dc11b872b6be084e54109bb1ae143a3879254c0128720ebcb58",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "animation": {
+      "hash": "abe5872b76f76dfdc854a0ce55a31c71a2b67ec65d23c9c2c1d83a4feb8d3044",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "9d4dd158539399b35f61c4c7303150364c57273b8d98264f3d8d21560c51088b",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "24e948a78f71d73f60237759e7f77e1ae9d658496b89f78191ec6ce6700bc95b",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "e1c2a6cf1d963fd6569d3b92d939dc5818b063c68ce1443d8b930c621f16b918",
+  "textureHash": "cf3acde40fb30dc11b872b6be084e54109bb1ae143a3879254c0128720ebcb58",
+  "animationHash": "abe5872b76f76dfdc854a0ce55a31c71a2b67ec65d23c9c2c1d83a4feb8d3044",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 188,
+    "description": "Крошечное чудовище Франкенштейна с болтами в шее шагает рядом. Хэллоуинская коллекция.",
+    "price": 139
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:e1c2a6cf1d963fd6569d3b92d939dc5818b063c68ce1443d8b930c621f16b918:abe5872b76f76dfdc854a0ce55a31c71a2b67ec65d23c9c2c1d83a4feb8d3044"
+}

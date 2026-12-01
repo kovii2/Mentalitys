@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "85",
+  "productId": 85,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Маска - Bro9I",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 85,
+  "assets": {
+    "model": {
+      "hash": "51a67fcd7416a1c8c12579b6e1a048c17a858bfcf7f3d99d78e08503b896e2a7",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 4,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "4b0c3ad0988fbb55d1db6dbbbe0b507a0219b4ed7d5432869cdbc01f74aee9d3",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 16,
+        "height": 16
+      }
+    },
+    "rawPayload": {
+      "hash": "3ad10e5ee94d8834a4b45989876d08c1e4f831986d1b23fcf009d272a54f0d5f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "62e56fcd82f2a8de656240ecad84f58f20b858331d5af4594506fe6f50a09990",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "51a67fcd7416a1c8c12579b6e1a048c17a858bfcf7f3d99d78e08503b896e2a7",
+  "textureHash": "4b0c3ad0988fbb55d1db6dbbbe0b507a0219b4ed7d5432869cdbc01f74aee9d3",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 85,
+    "description": "Уникальная косметика от ютубера Броя",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:51a67fcd7416a1c8c12579b6e1a048c17a858bfcf7f3d99d78e08503b896e2a7:-"
+}

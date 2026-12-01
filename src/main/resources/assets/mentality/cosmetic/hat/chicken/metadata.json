@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "50",
+  "productId": 50,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка -  Chicken",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 50,
+  "assets": {
+    "model": {
+      "hash": "7de153fc23007ab45a9df6e73266c64f4b1c0da365babca2da8ad6bcf91e8921",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "8a94b90cafb763a382211074ce48dff78c8c55fdd4951a3d2d495623ccbbbe35",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "f76034777b1f293224779d4be940b027358805cb05d2ad268e0c28e4bfa8eb6d",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "ac781b8f1327c531c3df93e06fd2124a565b688dac29af925e5ff331e23e64d5",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "7de153fc23007ab45a9df6e73266c64f4b1c0da365babca2da8ad6bcf91e8921",
+  "textureHash": "8a94b90cafb763a382211074ce48dff78c8c55fdd4951a3d2d495623ccbbbe35",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 50,
+    "description": "",
+    "price": 29
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:7de153fc23007ab45a9df6e73266c64f4b1c0da365babca2da8ad6bcf91e8921:-"
+}

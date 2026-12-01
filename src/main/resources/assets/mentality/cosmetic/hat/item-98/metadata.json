@@ -1,0 +1,98 @@
+{
+
+  "productUrl": "98",
+  "productId": 98,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Нимб",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 98,
+  "assets": {
+    "model": {
+      "hash": "6c9d8c3889970b0a8319f3bc867a4efe6aa7b462cf631a1e8cca9ccf84e5a2d4",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 16,
+        "cubes": 4,
+        "formatVersion": "1.12.0",
+        "textureWidth": 16,
+        "textureHeight": 16
+      }
+    },
+    "texture": {
+      "hash": "d933cc26e7b258aa13fa1734ec17507152ddecd0da42a72418ab76180bd2deb9",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "b44f5702456a80b195ffb81be0c641d023cc92aad7e8eda3faf4af59b2ff9244",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "c1f06126040a166e6ce4cc64e561a178257714f264e4e2268f41ff9b88276458",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "986b9c5fc03a4f76fdcff52d95723b8c4671ad63fe457b48328d83cf9c3036a2",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "6c9d8c3889970b0a8319f3bc867a4efe6aa7b462cf631a1e8cca9ccf84e5a2d4",
+  "textureHash": "d933cc26e7b258aa13fa1734ec17507152ddecd0da42a72418ab76180bd2deb9",
+  "animationHash": "b44f5702456a80b195ffb81be0c641d023cc92aad7e8eda3faf4af59b2ff9244",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 98,
+    "description": "Уникальный Нимб",
+    "price": 329
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:6c9d8c3889970b0a8319f3bc867a4efe6aa7b462cf631a1e8cca9ccf84e5a2d4:b44f5702456a80b195ffb81be0c641d023cc92aad7e8eda3faf4af59b2ff9244"
+}

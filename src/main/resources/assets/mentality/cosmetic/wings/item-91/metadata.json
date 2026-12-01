@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "91",
+  "productId": 91,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Аквыч",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 91,
+  "assets": {
+    "model": {
+      "hash": "cb053f99e73a2b5cd787bebf85ef7c917400cb071562711475f666d4f0365b52",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 21,
+        "cubes": 50,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 320
+      }
+    },
+    "texture": {
+      "hash": "ad08e6e7f082dae154f3574a3f3c2f751787e74addc280148b7b766f26eec999",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 640
+      }
+    },
+    "animation": {
+      "hash": "1fc1906126f8e37e3ed30423ea17592cbf030425a3393f61f74fc50d772ea0ff",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "gui",
+          "idle",
+          "moving",
+          "elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "0ca1b253151c45942ae0d5922e8bdf7179c5fb765a9c0d7be28e150d92ce0939",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "a8c3998b1fd22a602ebe5c0a74dcd71792f9aaad4d435b73fb7c2b9e015d8d84",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "cb053f99e73a2b5cd787bebf85ef7c917400cb071562711475f666d4f0365b52",
+  "textureHash": "ad08e6e7f082dae154f3574a3f3c2f751787e74addc280148b7b766f26eec999",
+  "animationHash": "1fc1906126f8e37e3ed30423ea17592cbf030425a3393f61f74fc50d772ea0ff",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 91,
+    "description": "Уникальная косметика от ютубера Аквыч",
+    "price": 349
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:cb053f99e73a2b5cd787bebf85ef7c917400cb071562711475f666d4f0365b52:1fc1906126f8e37e3ed30423ea17592cbf030425a3393f61f74fc50d772ea0ff"
+}

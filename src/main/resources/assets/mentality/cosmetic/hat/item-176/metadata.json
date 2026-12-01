@@ -1,0 +1,105 @@
+{
+
+  "productUrl": "176",
+  "productId": 176,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Паук",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 176,
+  "assets": {
+    "model": {
+      "hash": "df7d6e3732ead69544ed11f1f24b6e60595bb70f9341fedbc7990d64d0d65b3f",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 14,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "68b6276d86a75a0d69c8bcb256ba6203ddf956e6b64de2de8fa3f5df3dad48b2",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "3304bf7fe98766b909eff6833c7ed868482c7e3ade45ab5f02c56b57e0a9fb0b",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "type",
+          "category",
+          "pos",
+          "author",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "c057d7dcb1f9c4f1d54f054302f42ef24e3b975149d285a3bb33c79ddd1a453e",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "df7d6e3732ead69544ed11f1f24b6e60595bb70f9341fedbc7990d64d0d65b3f",
+  "textureHash": "68b6276d86a75a0d69c8bcb256ba6203ddf956e6b64de2de8fa3f5df3dad48b2",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 176,
+    "description": "Огромный паук устроился на голове и свесил клыки на лоб. Хэллоуинская коллекция.",
+    "price": 89
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:df7d6e3732ead69544ed11f1f24b6e60595bb70f9341fedbc7990d64d0d65b3f:-"
+}

@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "45",
+  "productId": 45,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Angel",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 45,
+  "assets": {
+    "model": {
+      "hash": "81b1fd2860106e50c5555a4fc9964041aa4403bcba03415088dc02cbc17f02d2",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 25,
+        "cubes": 20,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "e116049c3ed4ae9edd47a48a1caecb6fbe21fc90118d3d04b22fa198d64d40b9",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "e3e8728e8fc8cbd375217301406343bd223e7e9ee49d7987e1d3492881e6a000",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.angel_pet.idle",
+          "animation.angel_pet.sneak",
+          "animation.angel_pet.moving",
+          "animation.angel_pet.flying",
+          "animation.angel_pet.swimming",
+          "animation.angel_pet.water_deep",
+          "animation.angel_pet.water_surface"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "6227da08f783427f5b37e09be8322442df5598384802f9aabd785be57c00d973",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "b894b68c6b21595d46489123bb17247551d7f22a5776f00943c003faaa8a2300",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "81b1fd2860106e50c5555a4fc9964041aa4403bcba03415088dc02cbc17f02d2",
+  "textureHash": "e116049c3ed4ae9edd47a48a1caecb6fbe21fc90118d3d04b22fa198d64d40b9",
+  "animationHash": "e3e8728e8fc8cbd375217301406343bd223e7e9ee49d7987e1d3492881e6a000",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 45,
+    "description": "",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:81b1fd2860106e50c5555a4fc9964041aa4403bcba03415088dc02cbc17f02d2:e3e8728e8fc8cbd375217301406343bd223e7e9ee49d7987e1d3492881e6a000"
+}

@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "39",
+  "productId": 39,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Nike",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 39,
+  "assets": {
+    "model": {
+      "hash": "d55f519af19ceee8bda78b65e4118d8875eb0a215668730961f715e60f6639f8",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 13,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "c8c52e871869a2efb87feb1ef1e489785921d1572a0f8672148b1a8361c9354d",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "e83adb039c40fbc0bc5931d7f3da07d5176a205f3852d13742c8f93e43a3b6e8",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "7abee2d5cc986e467acbd24960b3de8bf4c037dc6c804950a87ee7e1824bc962",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "d55f519af19ceee8bda78b65e4118d8875eb0a215668730961f715e60f6639f8",
+  "textureHash": "c8c52e871869a2efb87feb1ef1e489785921d1572a0f8672148b1a8361c9354d",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 39,
+    "description": "",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:d55f519af19ceee8bda78b65e4118d8875eb0a215668730961f715e60f6639f8:-"
+}

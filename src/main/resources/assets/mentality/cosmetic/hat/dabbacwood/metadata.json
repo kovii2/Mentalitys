@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "80",
+  "productId": 80,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Fluger",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 80,
+  "assets": {
+    "model": {
+      "hash": "84ba1b317f8d5346275f016a220f2eaa86694740b266b1e9af0ce00a7423c20e",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 4,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "a84a6090b845922be72d12fb363795568679acb4a10d283bceba154e8553e785",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "519c01ca9a057586a8d6ef13c599ec5921cae1f96a543e8c27b91c19a08c9d77",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "909ec7f02a599fb0e252d9429f587643180269fcddb08bf1a54c94dcaaedeab0",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "84ba1b317f8d5346275f016a220f2eaa86694740b266b1e9af0ce00a7423c20e",
+  "textureHash": "a84a6090b845922be72d12fb363795568679acb4a10d283bceba154e8553e785",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 80,
+    "description": "Уникальная косметика от ютубера Fluger",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:84ba1b317f8d5346275f016a220f2eaa86694740b266b1e9af0ce00a7423c20e:-"
+}

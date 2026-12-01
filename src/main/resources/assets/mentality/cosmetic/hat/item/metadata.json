@@ -1,0 +1,105 @@
+{
+
+  "productUrl": "175",
+  "productId": 175,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Тыквенный колдун",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 175,
+  "assets": {
+    "model": {
+      "hash": "85100193246073ac250e5b686261c111ca665c8ccada033731eb03ed3ad537e5",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 5,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 128
+      }
+    },
+    "texture": {
+      "hash": "543fb5b9ee591ffe1a890811ab362ee803c025a5e4415e6ae431e8ccc52af4ca",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "1771cc80e0af9a0cc685e317137c3a0b65b2d8647dea39eb31ea633e52d5553f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "type",
+          "category",
+          "pos",
+          "author",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "98b1da20fcddde5be3bba54288c3187640797da621e2080512a6480989ddc90e",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "85100193246073ac250e5b686261c111ca665c8ccada033731eb03ed3ad537e5",
+  "textureHash": "543fb5b9ee591ffe1a890811ab362ee803c025a5e4415e6ae431e8ccc52af4ca",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 175,
+    "description": "Тыква со злобной ухмылкой вместо головы и потрёпанная шляпа колдуна сверху. Хэллоуинская коллекция.",
+    "price": 79
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:85100193246073ac250e5b686261c111ca665c8ccada033731eb03ed3ad537e5:-"
+}

@@ -1,0 +1,112 @@
+{
+
+  "productUrl": "124",
+  "productId": 124,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Ghoul",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 124,
+  "assets": {
+    "model": {
+      "hash": "068576d3af6e5c87f1f5f4ccc70ca7e7575011024db8e1b533a38d192b1648f5",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 25,
+        "cubes": 28,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "06408f20bef8f35c2160717e5e1db62af7d6b2a9e083c3c9c0a271f44d87056e",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "5874b93b35b5803192877f43e2d4896c4a0dd760c4f6dbbc2c53d4bfee519588",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "Idle",
+          "Idle.water",
+          "Idle.sneak",
+          "moving",
+          "moving.water",
+          "moving.sneak",
+          "gui",
+          "gui.water",
+          "gui.sneak",
+          "elytra",
+          "elytra.water",
+          "elytra.sneak",
+          "swimming",
+          "swimming.water",
+          "swimming.sneak"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "10b399fa86e16df1d7ad2f197a52b2c39cdc56ca8ef41da855ef4e5135016d78",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "5c3fa933c923774adf67ebfffc3144e466869dc205cfb502d8b81902920bb021",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "068576d3af6e5c87f1f5f4ccc70ca7e7575011024db8e1b533a38d192b1648f5",
+  "textureHash": "06408f20bef8f35c2160717e5e1db62af7d6b2a9e083c3c9c0a271f44d87056e",
+  "animationHash": "5874b93b35b5803192877f43e2d4896c4a0dd760c4f6dbbc2c53d4bfee519588",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 124,
+    "description": "",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:068576d3af6e5c87f1f5f4ccc70ca7e7575011024db8e1b533a38d192b1648f5:5874b93b35b5803192877f43e2d4896c4a0dd760c4f6dbbc2c53d4bfee519588"
+}

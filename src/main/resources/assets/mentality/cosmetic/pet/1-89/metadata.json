@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "89",
+  "productId": 89,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Акви Пет 1",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 89,
+  "assets": {
+    "model": {
+      "hash": "1ec1fd5d2bf483f382226173a72ec24920ea60d97292c0fb552b1aefc448e9aa",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 7,
+        "cubes": 12,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "e14f0ff201a5b8cd90910460f7d757ce9ec475dc2bad257711c55d0bc7834882",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "c4cb92a5491f1492ed1ad27d337083256216f9791f99bcbc034fd8b92711f640",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "walk",
+          "idle",
+          "elytra",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "bb870f1e8608aeb6a29f4f411dba4c8d424c63807add8cb8672d483529036557",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "99202b90d60f325a9ac8729df1325e5f5c0b9d751d2d4967702ec53f2a0bb927",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "1ec1fd5d2bf483f382226173a72ec24920ea60d97292c0fb552b1aefc448e9aa",
+  "textureHash": "e14f0ff201a5b8cd90910460f7d757ce9ec475dc2bad257711c55d0bc7834882",
+  "animationHash": "c4cb92a5491f1492ed1ad27d337083256216f9791f99bcbc034fd8b92711f640",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 89,
+    "description": "Акви Пет 1",
+    "price": 9999
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:1ec1fd5d2bf483f382226173a72ec24920ea60d97292c0fb552b1aefc448e9aa:c4cb92a5491f1492ed1ad27d337083256216f9791f99bcbc034fd8b92711f640"
+}

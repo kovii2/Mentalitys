@@ -1,0 +1,390 @@
+{
+  "name": "Pumpkin Warlock Hat",
+  "id": 9426,
+  "type": "hat",
+  "category": 3,
+  "pos": 2,
+  "author": "polygony",
+  "texture": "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",
+  "model": {
+    "format_version": "1.12.0",
+    "minecraft:geometry": [
+      {
+        "description": {
+          "identifier": "geometry.pumpkin_warlock_hat",
+          "texture_width": 128,
+          "texture_height": 128,
+          "visible_bounds_width": 4,
+          "visible_bounds_height": 4,
+          "visible_bounds_offset": [
+            0,
+            1,
+            0
+          ]
+        },
+        "bones": [
+          {
+            "name": "main",
+            "pivot": [
+              0,
+              9,
+              0
+            ],
+            "cubes": [
+              {
+                "origin": [
+                  -4.6387,
+                  -0.2774,
+                  -4.6387
+                ],
+                "size": [
+                  9.2774,
+                  9.2774,
+                  9.2774
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      32,
+                      40
+                    ],
+                    "uv_size": [
+                      16,
+                      16
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      48,
+                      40
+                    ],
+                    "uv_size": [
+                      16,
+                      16
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      52,
+                      0
+                    ],
+                    "uv_size": [
+                      16,
+                      16
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      52,
+                      16
+                    ],
+                    "uv_size": [
+                      16,
+                      16
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      32,
+                      72
+                    ],
+                    "uv_size": [
+                      16,
+                      -16
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -5.7983,
+                  6.9706,
+                  -5.7983
+                ],
+                "size": [
+                  11.5967,
+                  3.479,
+                  11.5967
+                ],
+                "pivot": [
+                  0,
+                  7.5504,
+                  0
+                ],
+                "rotation": [
+                  -22.5,
+                  0,
+                  0
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      64,
+                      64
+                    ],
+                    "uv_size": [
+                      20,
+                      6
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      68,
+                      0
+                    ],
+                    "uv_size": [
+                      20,
+                      6
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      68,
+                      6
+                    ],
+                    "uv_size": [
+                      20,
+                      6
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      68,
+                      12
+                    ],
+                    "uv_size": [
+                      20,
+                      6
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      32,
+                      0
+                    ],
+                    "uv_size": [
+                      20,
+                      20
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      32,
+                      40
+                    ],
+                    "uv_size": [
+                      20,
+                      -20
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -4.6677,
+                  7.7772,
+                  -2.3417
+                ],
+                "size": [
+                  9.3353,
+                  5.7983,
+                  9.3933
+                ],
+                "pivot": [
+                  0,
+                  11.836,
+                  1.7751
+                ],
+                "rotation": [
+                  -45,
+                  0,
+                  0
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      0,
+                      64
+                    ],
+                    "uv_size": [
+                      16,
+                      10
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      16,
+                      64
+                    ],
+                    "uv_size": [
+                      16,
+                      10
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      64,
+                      32
+                    ],
+                    "uv_size": [
+                      16,
+                      10
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      64,
+                      42
+                    ],
+                    "uv_size": [
+                      16,
+                      10
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      48,
+                      56
+                    ],
+                    "uv_size": [
+                      16,
+                      16
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -3.479,
+                  10.0673,
+                  1.1164
+                ],
+                "size": [
+                  6.958,
+                  6.958,
+                  5.7983
+                ],
+                "pivot": [
+                  0,
+                  14.706,
+                  5.4652
+                ],
+                "rotation": [
+                  22.5,
+                  0,
+                  0
+                ],
+                "uv": {
+                  "east": {
+                    "uv": [
+                      68,
+                      18
+                    ],
+                    "uv_size": [
+                      10,
+                      12
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      64,
+                      52
+                    ],
+                    "uv_size": [
+                      12,
+                      12
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      64,
+                      70
+                    ],
+                    "uv_size": [
+                      10,
+                      12
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      32,
+                      72
+                    ],
+                    "uv_size": [
+                      12,
+                      10
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      44,
+                      82
+                    ],
+                    "uv_size": [
+                      12,
+                      -10
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -9.2773,
+                  7.5214,
+                  -9.2773
+                ],
+                "size": [
+                  18.5547,
+                  0.0348,
+                  18.5547
+                ],
+                "pivot": [
+                  0,
+                  7.5504,
+                  0
+                ],
+                "rotation": [
+                  -22.5,
+                  0,
+                  0
+                ],
+                "uv": {
+                  "up": {
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      32,
+                      32
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      0,
+                      64
+                    ],
+                    "uv_size": [
+                      32,
+                      -32
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "height": 0.1,
+  "scale": 1,
+  "x": 0,
+  "y": -0.5,
+  "z": 0,
+  "yaw": 0,
+  "pitch": 0,
+  "roll": 0,
+  "previewY": 0,
+  "previewScale": 1
+}

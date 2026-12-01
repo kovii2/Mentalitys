@@ -1,0 +1,106 @@
+{
+
+  "productUrl": "94",
+  "productId": 94,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья  - Guard",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 94,
+  "assets": {
+    "model": {
+      "hash": "01ccbdaade9e11a25e43b9e6f48149e197a830211458c937057471a062c2ba7c",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 32,
+        "cubes": 134,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "45d15ca803f1e013d18655d59d9b3b05d417489acc10a29bbd317e92af2dd5ee",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "c9f2d4f397270fe871a3e6e373a3406d1af2dc278d6d8e63392776da3c6d257b",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "moving",
+          "moving.water",
+          "moving.sneak",
+          "elytra",
+          "elytra.water",
+          "elytra.sneak",
+          "idle",
+          "idle.water",
+          "idle.sneak"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "17af47b922ca7820949ba05e0c6c70b99e644f19ba8267f0cd319d3821632012",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "b1b2087dea99425ffff0cae09e8e2b7e69b265ae58fe1378c453895cf85eca5f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "01ccbdaade9e11a25e43b9e6f48149e197a830211458c937057471a062c2ba7c",
+  "textureHash": "45d15ca803f1e013d18655d59d9b3b05d417489acc10a29bbd317e92af2dd5ee",
+  "animationHash": "c9f2d4f397270fe871a3e6e373a3406d1af2dc278d6d8e63392776da3c6d257b",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 94,
+    "description": "",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:01ccbdaade9e11a25e43b9e6f48149e197a830211458c937057471a062c2ba7c:c9f2d4f397270fe871a3e6e373a3406d1af2dc278d6d8e63392776da3c6d257b"
+}

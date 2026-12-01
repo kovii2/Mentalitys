@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "132",
+  "productId": 132,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Ягуар",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 132,
+  "assets": {
+    "model": {
+      "hash": "50368cadea101d26b560b4410f934a14ec0c23b53a386d3a2ab362fd62ee320b",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 18,
+        "cubes": 18,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "5431bab1c267add6fc632b69d147cb0f3f6b2290c9c4bc93e8320aca203c0505",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "1c6e7d44e95ea4827874ff120c5a4695d79ea1a64967a03c5757f46dc4b459b2",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "main",
+          "run",
+          "elytra",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "36482a88eb76cb4fbdd67492ec3d1572d1e7b07c7b34b38f5ef37b0f224f9d26",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "d5d188d2578480d587f7239f3b3692c1cd53f1d06a9ce8f8d5fcb1d0a8b963f8",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "50368cadea101d26b560b4410f934a14ec0c23b53a386d3a2ab362fd62ee320b",
+  "textureHash": "5431bab1c267add6fc632b69d147cb0f3f6b2290c9c4bc93e8320aca203c0505",
+  "animationHash": "1c6e7d44e95ea4827874ff120c5a4695d79ea1a64967a03c5757f46dc4b459b2",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 132,
+    "description": "Уникальная косметика от ютубера Ягуар",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:50368cadea101d26b560b4410f934a14ec0c23b53a386d3a2ab362fd62ee320b:1c6e7d44e95ea4827874ff120c5a4695d79ea1a64967a03c5757f46dc4b459b2"
+}

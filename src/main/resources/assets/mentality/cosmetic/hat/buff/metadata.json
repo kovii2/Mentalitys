@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "51",
+  "productId": 51,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Buff",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 51,
+  "assets": {
+    "model": {
+      "hash": "f7eae64bd65487c2f78c5b422e43179f47f79f0f067cbc32fa5ce0b3844fc9f1",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "5fe7db501ec10dbb460542ba64c373b95466ca9f923a26a149fe6e9e82990707",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "d9b74a92221c2de929a564ae279346810dcaa6fb975791c93c5485e193f94923",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "65ea6adc7f9eeeffb2dd4f6465adcc661469c7c7e2e1c9a893dd8e4194638398",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "f7eae64bd65487c2f78c5b422e43179f47f79f0f067cbc32fa5ce0b3844fc9f1",
+  "textureHash": "5fe7db501ec10dbb460542ba64c373b95466ca9f923a26a149fe6e9e82990707",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 51,
+    "description": "",
+    "price": 28
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:f7eae64bd65487c2f78c5b422e43179f47f79f0f067cbc32fa5ce0b3844fc9f1:-"
+}

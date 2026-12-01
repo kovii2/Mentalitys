@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "67",
+  "productId": 67,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Spring",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 67,
+  "assets": {
+    "model": {
+      "hash": "db1820f41ac82ff00fe92e5d508cd1c83d587a97fb444c465cf4fee44a408772",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 25,
+        "cubes": 147,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "6b85749eb52e23e004373ff9f29fed4ad7afd08c81948cc89b7b674e8813d9a2",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "rawPayload": {
+      "hash": "ddf010e3e77c0880666d00a94cfef9d92d466d23fe6d9768d9bc56516fee94f4",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale",
+          "texture",
+          "model"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "88382b540e5c1b7dbbfa6a43a6087851a72c1ba49e58fb7f0b56368f256437f9",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "db1820f41ac82ff00fe92e5d508cd1c83d587a97fb444c465cf4fee44a408772",
+  "textureHash": "6b85749eb52e23e004373ff9f29fed4ad7afd08c81948cc89b7b674e8813d9a2",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 67,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 0
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:db1820f41ac82ff00fe92e5d508cd1c83d587a97fb444c465cf4fee44a408772:-"
+}

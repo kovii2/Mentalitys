@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "185",
+  "productId": 185,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Розовый кошмар",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 185,
+  "assets": {
+    "model": {
+      "hash": "c621f0f554b70042d9de08a07108a394ab26a6afb7b48644a3db7acd3584be8b",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 8,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 640
+      }
+    },
+    "texture": {
+      "hash": "70b3e3aea84e83b5da5c6d4df170c5be9bf6b1c90089e8774a0a0ea177824f2d",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 640
+      }
+    },
+    "animation": {
+      "hash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "780432401a7eae69168674d085d262cbed750d5fe4a2a43fccce049f71e5c616",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "8076c9adfee317fa606d13e3884e3d92579aa22ca2940dbc9fe28ab8981d2eaf",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "c621f0f554b70042d9de08a07108a394ab26a6afb7b48644a3db7acd3584be8b",
+  "textureHash": "70b3e3aea84e83b5da5c6d4df170c5be9bf6b1c90089e8774a0a0ea177824f2d",
+  "animationHash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 185,
+    "description": "Розовые крылья, усеянные светящимися наростами. Машут на ходу и раскрываются на элитрах. Хэллоуинская коллекция.",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:c621f0f554b70042d9de08a07108a394ab26a6afb7b48644a3db7acd3584be8b:ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a"
+}

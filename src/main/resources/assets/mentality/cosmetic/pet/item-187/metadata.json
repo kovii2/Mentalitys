@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "187",
+  "productId": 187,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Жнец",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 187,
+  "assets": {
+    "model": {
+      "hash": "fa29ac85b182c3a4f39cdb4878ab27e60213645d3ebfa95c0bf696cf6fd57a6e",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 9,
+        "cubes": 50,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "ca064013dc8d974864d30919453db6f5f11ab53f3c62e74fe3741f335e09a08a",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "c3ddd7fe7c9535fab7e84bb89d8aefeec0f3441f30eb8a82bd0372044431e56f",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "elytra",
+          "flying",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "ba517dc632adc25eca237bc3f0f2545735ccbdf0aabe8a6d1191a32799d660fc",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "ebd9d84a4b89f6e2c7b7344d0e8e7b739aac052146a8d1718d4da35814d1f00d",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "fa29ac85b182c3a4f39cdb4878ab27e60213645d3ebfa95c0bf696cf6fd57a6e",
+  "textureHash": "ca064013dc8d974864d30919453db6f5f11ab53f3c62e74fe3741f335e09a08a",
+  "animationHash": "c3ddd7fe7c9535fab7e84bb89d8aefeec0f3441f30eb8a82bd0372044431e56f",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 187,
+    "description": "Маленький жнец в фиолетовом капюшоне с косой и фонарём. Хэллоуинская коллекция.",
+    "price": 89
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:fa29ac85b182c3a4f39cdb4878ab27e60213645d3ebfa95c0bf696cf6fd57a6e:c3ddd7fe7c9535fab7e84bb89d8aefeec0f3441f30eb8a82bd0372044431e56f"
+}

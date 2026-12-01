@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "42",
+  "productId": 42,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Bape",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 42,
+  "assets": {
+    "model": {
+      "hash": "0a2ecf5628696739223b514a2729084c9a242c50478f9b84e71aff5b1dac60da",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 13,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "35441ea2c974cb4eea053752bc21332a6d66a7a6ad2263f26c614fa122a5047b",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "1d5c1f7c2a7169e2d4d4b36651a03200ffce513bb29a13a00186e8b1fd9bdb8c",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "8bbc4914a52c700bacbd3e5e7502bc06d120662b3e521be871e094223c3102d0",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "0a2ecf5628696739223b514a2729084c9a242c50478f9b84e71aff5b1dac60da",
+  "textureHash": "35441ea2c974cb4eea053752bc21332a6d66a7a6ad2263f26c614fa122a5047b",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 42,
+    "description": "",
+    "price": 129
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:0a2ecf5628696739223b514a2729084c9a242c50478f9b84e71aff5b1dac60da:-"
+}

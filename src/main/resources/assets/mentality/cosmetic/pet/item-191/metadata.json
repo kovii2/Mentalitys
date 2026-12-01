@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "191",
+  "productId": 191,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Клоун",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 191,
+  "assets": {
+    "model": {
+      "hash": "4a69745559f040f78a59d5b274a1a8f291dd07dcf31b6f84058401752480d143",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 26,
+        "cubes": 22,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "bf0c7c7f50c55270208400019d35d130d52cc81e67217ec21e50158515de55ae",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "5bc6fd08ee16d3264143625b72a68bbbf183a23add871a150c8b64e7551b2ed4",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "eb8c13838768a1d30aa7e44a5bb702cc5e6c3eb0c5cd69c60fd7c13f1ed21ed6",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "993b3a8b097cf95db6fb8c44c8a6fce5836ae694d0d9f0e34701b680a962919e",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "4a69745559f040f78a59d5b274a1a8f291dd07dcf31b6f84058401752480d143",
+  "textureHash": "bf0c7c7f50c55270208400019d35d130d52cc81e67217ec21e50158515de55ae",
+  "animationHash": "5bc6fd08ee16d3264143625b72a68bbbf183a23add871a150c8b64e7551b2ed4",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 191,
+    "description": "Жуткий клоун с рыжими волосами и ножом в руке. Хэллоуинская коллекция.",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:4a69745559f040f78a59d5b274a1a8f291dd07dcf31b6f84058401752480d143:5bc6fd08ee16d3264143625b72a68bbbf183a23add871a150c8b64e7551b2ed4"
+}

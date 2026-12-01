@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "69",
+  "productId": 69,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Bloom",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 69,
+  "assets": {
+    "model": {
+      "hash": "e08af4763bbe2d004cef978c5cab8b7afcb62497404063a5e8d5cccbb5945c36",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 10,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "b81fbe5ce74adda984c8cf27577dda9c2a778c6500fcce10d7afef23f83ad953",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "7756d3a0382db26192b75084befaa0b038412e85346788a1f64a50acbadadb30",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "a7302ea5b2b61320b15d291defa082ad30004907e7e69ba298115de94e4b67bc",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "e08af4763bbe2d004cef978c5cab8b7afcb62497404063a5e8d5cccbb5945c36",
+  "textureHash": "b81fbe5ce74adda984c8cf27577dda9c2a778c6500fcce10d7afef23f83ad953",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 69,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 79
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:e08af4763bbe2d004cef978c5cab8b7afcb62497404063a5e8d5cccbb5945c36:-"
+}

@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "179",
+  "productId": 179,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Паучьи лапы",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 179,
+  "assets": {
+    "model": {
+      "hash": "10bd59f5da1b62eecf0547c04f2382a6e9cac6574545a30e127b0af00cab1082",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 10,
+        "cubes": 77,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 128
+      }
+    },
+    "texture": {
+      "hash": "e9e3f0efbde882b118de58285036ccce84e3bf3bf5b21f2611871f877cf2cf4d",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "f93fb6deff4ad34e5373022856ad30add55b7c3d1fae0ac5df3bb18d7788ce59",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "abf2c74c4fbb1b68ee956ee61060504861cc4a2cba85a348c0b514db6905b16e",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "a3bab9787fc5f88d31aa0d016c5f24f6f03bdf0654b48cbc274d2445c922aa56",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "10bd59f5da1b62eecf0547c04f2382a6e9cac6574545a30e127b0af00cab1082",
+  "textureHash": "e9e3f0efbde882b118de58285036ccce84e3bf3bf5b21f2611871f877cf2cf4d",
+  "animationHash": "f93fb6deff4ad34e5373022856ad30add55b7c3d1fae0ac5df3bb18d7788ce59",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 179,
+    "description": "Паук обхватил вас лапами со спины: лапы перебирают на ходу, в полёте прижимаются назад, а когда вы крадётесь — обнимают плотнее. Хэллоуинская коллекция.",
+    "price": 119
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:10bd59f5da1b62eecf0547c04f2382a6e9cac6574545a30e127b0af00cab1082:f93fb6deff4ad34e5373022856ad30add55b7c3d1fae0ac5df3bb18d7788ce59"
+}

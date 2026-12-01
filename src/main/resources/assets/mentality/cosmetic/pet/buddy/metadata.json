@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "47",
+  "productId": 47,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Buddy",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 47,
+  "assets": {
+    "model": {
+      "hash": "508744f397e2ca61f54aa4c2e9dbcede62aaa5925d6256d962e205eec18abdc5",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 16,
+        "cubes": 26,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "1f3fbd06cc3b711a7ed9a943eb3170f0a932d3e0e502e91ab0ee41d9f9b2808e",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "animation": {
+      "hash": "6092d2dd5037a5b9f5891a27f79b4262f6cf1fdf43bd6571cd036e78bafc6272",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.radish_pet.idle",
+          "animation.radish_pet.afk",
+          "animation.radish_pet.flying",
+          "animation.radish_pet.elytra",
+          "animation.radish_pet.water",
+          "animation.radish_pet.swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "91a07fcbb9ba0d3bdfe58da5331d93f09afdd6738d2c442ee0fabcf5c42d1dcc",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "c39e8be93544b7547227c894adedc2be17059682b93347d9f52dc9415c910067",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "508744f397e2ca61f54aa4c2e9dbcede62aaa5925d6256d962e205eec18abdc5",
+  "textureHash": "1f3fbd06cc3b711a7ed9a943eb3170f0a932d3e0e502e91ab0ee41d9f9b2808e",
+  "animationHash": "6092d2dd5037a5b9f5891a27f79b4262f6cf1fdf43bd6571cd036e78bafc6272",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 47,
+    "description": "",
+    "price": 69
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:508744f397e2ca61f54aa4c2e9dbcede62aaa5925d6256d962e205eec18abdc5:6092d2dd5037a5b9f5891a27f79b4262f6cf1fdf43bd6571cd036e78bafc6272"
+}

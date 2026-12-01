@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "44",
+  "productId": 44,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак -  Chrome Hearts",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 44,
+  "assets": {
+    "model": {
+      "hash": "59f573ad00db0f2eddf246e0d21b807724b925ffeecd2737aaed8523a56b1e8f",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 2,
+        "cubes": 110,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "de11905dc52d4e64114d22fb4ca0a6a2ffc839c88ce979e269403e75026665dd",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 256,
+        "height": 256
+      }
+    },
+    "rawPayload": {
+      "hash": "2171a4af2474414c6eee387dd4701c1045502739f5a02b7a1657cf39acd3c478",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "3b1fce99a407bca87c0bdf00903f6bf7fd9e3ae2dad07bb9545f0ac2785f4ecd",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "59f573ad00db0f2eddf246e0d21b807724b925ffeecd2737aaed8523a56b1e8f",
+  "textureHash": "de11905dc52d4e64114d22fb4ca0a6a2ffc839c88ce979e269403e75026665dd",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 44,
+    "description": "",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:59f573ad00db0f2eddf246e0d21b807724b925ffeecd2737aaed8523a56b1e8f:-"
+}

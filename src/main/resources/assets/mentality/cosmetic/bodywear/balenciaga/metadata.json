@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "43",
+  "productId": 43,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Balenciaga",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 43,
+  "assets": {
+    "model": {
+      "hash": "8e3030828b8c930b89b391d3c4c8357c0a269cc290b7ebb8c53059a9339b6198",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 13,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "7e100bf5eeee8b1815f64d598cfd7dd1bf4b2094bf839dfb93edeca18a7ea2e2",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 256,
+        "height": 256
+      }
+    },
+    "rawPayload": {
+      "hash": "ad5c79a336e61a928cd89bea44ce8e55e4e3903d6e5c73f12c3f1801a9017ea3",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "23044ce64843508ff08754f251ea609163a225c95b033f410830c2aa85e0efa8",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "8e3030828b8c930b89b391d3c4c8357c0a269cc290b7ebb8c53059a9339b6198",
+  "textureHash": "7e100bf5eeee8b1815f64d598cfd7dd1bf4b2094bf839dfb93edeca18a7ea2e2",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 43,
+    "description": "",
+    "price": 219
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:8e3030828b8c930b89b391d3c4c8357c0a269cc290b7ebb8c53059a9339b6198:-"
+}

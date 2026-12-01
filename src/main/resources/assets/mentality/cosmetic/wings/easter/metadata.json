@@ -1,0 +1,101 @@
+{
+
+  "productUrl": "65",
+  "productId": 65,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Easter",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 65,
+  "assets": {
+    "model": {
+      "hash": "4184170f8efa10322f39212118f9bd29af63a6a6673dedf4e3b3801cbb6a863b",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 45,
+        "cubes": 158,
+        "formatVersion": "1.21.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "761b96705d524fc3d2aa4eeb804bed9b4c1469a1333c439ee8f609c5eda1bfc3",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "66a80c4bdb01c2d30883e8762333dc2ff138e10f369b65bb6b509e2d524b8c44",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.wings_easter.gui",
+          "animation.wings_easter.idle",
+          "animation.wings_easter.moving",
+          "animation.wings_easter.elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "f5fb41f694ff1acd8d0cabb85bc69b96765cc43f3d2caa70678009c326730373",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "c76d50b2d61a5ae2290c7bc0c96c362f68fc9668fe3f79e0ca5ff22fecd47c3f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "4184170f8efa10322f39212118f9bd29af63a6a6673dedf4e3b3801cbb6a863b",
+  "textureHash": "761b96705d524fc3d2aa4eeb804bed9b4c1469a1333c439ee8f609c5eda1bfc3",
+  "animationHash": "66a80c4bdb01c2d30883e8762333dc2ff138e10f369b65bb6b509e2d524b8c44",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 65,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 399
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:4184170f8efa10322f39212118f9bd29af63a6a6673dedf4e3b3801cbb6a863b:66a80c4bdb01c2d30883e8762333dc2ff138e10f369b65bb6b509e2d524b8c44"
+}

@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "48",
+  "productId": 48,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Armour",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 48,
+  "assets": {
+    "model": {
+      "hash": "9cec0293b9a6a6aefcdde0928e73a9e6ca15881bb7f34d0902286203fa8842dd",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 17,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 1920
+      }
+    },
+    "texture": {
+      "hash": "dbcf407f0a35fcf1b130af071fbb8962202c130e8127cb00f84ed8cb02b03c0f",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 1920
+      }
+    },
+    "rawPayload": {
+      "hash": "a6622c34645453af75f36770b03d6b9460596649b92f42abbe597c8de27dead4",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale",
+          "textureAnimation"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "d33b21870185688920e6a9e4a46ea4ba123dfe54a6516dbe6320fe04e15ad5db",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "9cec0293b9a6a6aefcdde0928e73a9e6ca15881bb7f34d0902286203fa8842dd",
+  "textureHash": "dbcf407f0a35fcf1b130af071fbb8962202c130e8127cb00f84ed8cb02b03c0f",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 48,
+    "description": "",
+    "price": 29
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:9cec0293b9a6a6aefcdde0928e73a9e6ca15881bb7f34d0902286203fa8842dd:-"
+}

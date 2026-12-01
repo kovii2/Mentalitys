@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "189",
+  "productId": 189,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Привидение",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 189,
+  "assets": {
+    "model": {
+      "hash": "e329df734167b9a6884ed5c29d1cadbf8ff2a05b845184afce18e5a4c40bbb38",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 23,
+        "cubes": 23,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "37d1c585d2124559559137e2ca500ecc000002674880d07cc4b8ba5c7e64e068",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "9ed86a06fd31f95fa139a37c2196721bca48d6a643618e4654f0ea4db905ca5c",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "elytra",
+          "flying"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "1f8dc81c6e944ec04486dc7108f8db84a410c7791876994fa8254d0d4c9dc041",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "d5d1bbeca472400e44266068fa46c562bd12f539ab303e903c2db7b315290720",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "e329df734167b9a6884ed5c29d1cadbf8ff2a05b845184afce18e5a4c40bbb38",
+  "textureHash": "37d1c585d2124559559137e2ca500ecc000002674880d07cc4b8ba5c7e64e068",
+  "animationHash": "9ed86a06fd31f95fa139a37c2196721bca48d6a643618e4654f0ea4db905ca5c",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 189,
+    "description": "Милое румяное привидение парит рядом и покачивается на ходу. Хэллоуинская коллекция.",
+    "price": 119
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:e329df734167b9a6884ed5c29d1cadbf8ff2a05b845184afce18e5a4c40bbb38:9ed86a06fd31f95fa139a37c2196721bca48d6a643618e4654f0ea4db905ca5c"
+}

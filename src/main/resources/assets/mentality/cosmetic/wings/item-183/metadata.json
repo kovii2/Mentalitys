@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "183",
+  "productId": 183,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Глаз",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 183,
+  "assets": {
+    "model": {
+      "hash": "29caadc6df91c34d5ea084c6cfdccba072c771f1e9a92132eb2f340405b3e294",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 1280
+      }
+    },
+    "texture": {
+      "hash": "290a45cb078533b6d36264a931226151a121b0c85cff8404d5cb00fd8f295b13",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 1280
+      }
+    },
+    "animation": {
+      "hash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "98fcee12e851ab935b020a70a76edb1972fb4c612757157619a6b44a00ddbbab",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "5e903ae3e0343242e754bf8f7eb005a51eb9a517f592961a1acd576507d02d88",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "29caadc6df91c34d5ea084c6cfdccba072c771f1e9a92132eb2f340405b3e294",
+  "textureHash": "290a45cb078533b6d36264a931226151a121b0c85cff8404d5cb00fd8f295b13",
+  "animationHash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 183,
+    "description": "Перепончатые крылья с живым глазом посередине. Машут на ходу и раскрываются на элитрах. Хэллоуинская коллекция.",
+    "price": 219
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:29caadc6df91c34d5ea084c6cfdccba072c771f1e9a92132eb2f340405b3e294:ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a"
+}

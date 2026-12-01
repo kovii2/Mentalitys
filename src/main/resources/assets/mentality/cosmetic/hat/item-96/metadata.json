@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "96",
+  "productId": 96,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - ПеПе",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 96,
+  "assets": {
+    "model": {
+      "hash": "259633a901f23bd8457451c0ebfd041cecdb0a8207ad7489e5842832d6a26263",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 4,
+        "formatVersion": "1.12.0",
+        "textureWidth": 24,
+        "textureHeight": 24
+      }
+    },
+    "texture": {
+      "hash": "c81dfa5cbc331ca0b6e5c798a10764411cf92dcf5c493156d5145ea6a24fbb66",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 96,
+        "height": 96
+      }
+    },
+    "rawPayload": {
+      "hash": "7701901ce73be8e66acb72283e18fae2b2da4b5c3d2aa79e91555b1e3b6fa3b3",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "e20d0990364cb93c4916a0428f6b15df480b831c09f8a924b3dcdf90dce475e1",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "259633a901f23bd8457451c0ebfd041cecdb0a8207ad7489e5842832d6a26263",
+  "textureHash": "c81dfa5cbc331ca0b6e5c798a10764411cf92dcf5c493156d5145ea6a24fbb66",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 96,
+    "description": "",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:259633a901f23bd8457451c0ebfd041cecdb0a8207ad7489e5842832d6a26263:-"
+}

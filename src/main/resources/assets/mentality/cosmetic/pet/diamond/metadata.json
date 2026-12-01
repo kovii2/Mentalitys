@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "84",
+  "productId": 84,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Diamond",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 84,
+  "assets": {
+    "model": {
+      "hash": "edfe0a74a57841115cc978d08068a1c2734d26015a1033ee5883165adfa7f4a0",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 9,
+        "formatVersion": "1.12.0",
+        "textureWidth": 16,
+        "textureHeight": 144
+      }
+    },
+    "texture": {
+      "hash": "d38f14603f360b772579d75c12dcbf1f6cb2c17a8b5f1127b1863cd69d3c7497",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 288
+      }
+    },
+    "animation": {
+      "hash": "1ccb9bb61b66d19c822ca000e3143b60a06b89549bec5ee89d1d9374b6cb1c50",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "Moving",
+          "swimming",
+          "idle",
+          "elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "55475d1523a02ab8933be5212b19250662033adc5b4f67a14d3a01316023571b",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "ce6678bdea8afdfbd7a10577cd9d724288f676c2c2372c5ecb10f5898ad9e961",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "edfe0a74a57841115cc978d08068a1c2734d26015a1033ee5883165adfa7f4a0",
+  "textureHash": "d38f14603f360b772579d75c12dcbf1f6cb2c17a8b5f1127b1863cd69d3c7497",
+  "animationHash": "1ccb9bb61b66d19c822ca000e3143b60a06b89549bec5ee89d1d9374b6cb1c50",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 84,
+    "description": "Уникальная косметика от ютубера Броя",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:edfe0a74a57841115cc978d08068a1c2734d26015a1033ee5883165adfa7f4a0:1ccb9bb61b66d19c822ca000e3143b60a06b89549bec5ee89d1d9374b6cb1c50"
+}

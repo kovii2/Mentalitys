@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "mentality",
+  "version": "${version}",
+  "name": "mentality",
+  "description": "Who needs?",
+  "authors": ["Kvass"],
+  "accessWidener": "mentality.accesswidener",
+  "contact": {},
+  "license": "Sosiski",
+  "icon": "assets/mentality/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "cr7.mentality.Client"
+    ]
+  },
+  "mixins": [
+    "mentality.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },  "jars": ${modiki_json}
+}

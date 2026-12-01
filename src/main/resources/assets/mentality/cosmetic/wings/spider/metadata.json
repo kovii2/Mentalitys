@@ -1,0 +1,101 @@
+{
+
+  "productUrl": "64",
+  "productId": 64,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Spider",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 64,
+  "assets": {
+    "model": {
+      "hash": "f1f2c807a444c220a2004a411770d4803a61104439fd2de58ce4e23656901e90",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 11,
+        "cubes": 94,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 128
+      }
+    },
+    "texture": {
+      "hash": "59c8007d0fb16ab59caf008f02956fa1d571586f4129681f280ef600a1773966",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 256,
+        "height": 256
+      }
+    },
+    "animation": {
+      "hash": "3f2e85472059d386e005c05557ac1ff24a778d75b91a737de9dc96f0e5d0fb2d",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.spider_wings.gui",
+          "animation.spider_wings.idle",
+          "animation.spider_wings.moving",
+          "animation.spider_wings.elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "5679e726e210a1a35754870d5a146a2e5bda695248a22d0ac1415b3095d34965",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "b811a03d98e31521acf54fd21390ea48e92b65b6c9267852b2c29312b0494dd0",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "f1f2c807a444c220a2004a411770d4803a61104439fd2de58ce4e23656901e90",
+  "textureHash": "59c8007d0fb16ab59caf008f02956fa1d571586f4129681f280ef600a1773966",
+  "animationHash": "3f2e85472059d386e005c05557ac1ff24a778d75b91a737de9dc96f0e5d0fb2d",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 64,
+    "description": "",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:f1f2c807a444c220a2004a411770d4803a61104439fd2de58ce4e23656901e90:3f2e85472059d386e005c05557ac1ff24a778d75b91a737de9dc96f0e5d0fb2d"
+}

@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "184",
+  "productId": 184,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Пасть",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 184,
+  "assets": {
+    "model": {
+      "hash": "6f8238fcaa11d0004bfd0302cec0889947eb9f6473f9adb11459b5e449f062d5",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 640
+      }
+    },
+    "texture": {
+      "hash": "01ef38abd85e3c2e76906526cceebfc93964769a0e50bc5e9aea23d30dc3a8f0",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 640
+      }
+    },
+    "animation": {
+      "hash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "eba873e594924c94329ac3852744876e0cd26519c21d0413d7da869f959d5747",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "574fa058791abb9254c4e13cb927f5d34ef8085ac09a0e6098f87995da1173da",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "6f8238fcaa11d0004bfd0302cec0889947eb9f6473f9adb11459b5e449f062d5",
+  "textureHash": "01ef38abd85e3c2e76906526cceebfc93964769a0e50bc5e9aea23d30dc3a8f0",
+  "animationHash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 184,
+    "description": "Кожистые крылья с зубастой пастью на спине. Машут на ходу и раскрываются на элитрах. Хэллоуинская коллекция.",
+    "price": 249
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:6f8238fcaa11d0004bfd0302cec0889947eb9f6473f9adb11459b5e449f062d5:ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a"
+}

@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "36",
+  "productId": 36,
+  "productSlug": null,
+  "mentalitysType": "bodywear",
+  "name": "Рюкзак - Louis Vuitton",
+  "slug": null,
+  "type": "bodywear",
+  "cosmeticId": 36,
+  "assets": {
+    "model": {
+      "hash": "096ed93c8cf7b97d9af01145c05c905cc05b3e8ef36aea4e14fcff732c855cd3",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 14,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "77ce3d5a9acf6e282b3cd2a88e9dc17833f21548d7ce45eea4f997c38e4e9eae",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 256,
+        "height": 256
+      }
+    },
+    "rawPayload": {
+      "hash": "74d408025cc6192897d38289a2f3e09d950867583543747592a815008baa972f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "abdb6cfed8786378be0519ef88eccf84c39951332e85fa9624b3df30bae31165",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "096ed93c8cf7b97d9af01145c05c905cc05b3e8ef36aea4e14fcff732c855cd3",
+  "textureHash": "77ce3d5a9acf6e282b3cd2a88e9dc17833f21548d7ce45eea4f997c38e4e9eae",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 36,
+    "description": "",
+    "price": 169
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "other_3d",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:096ed93c8cf7b97d9af01145c05c905cc05b3e8ef36aea4e14fcff732c855cd3:-"
+}

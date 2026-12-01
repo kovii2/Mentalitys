@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "46",
+  "productId": 46,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Demon",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 46,
+  "assets": {
+    "model": {
+      "hash": "9eba3d7dce316c38389767282606debbfdfb983f6f2894d1c279a54cbab1b6d6",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 34,
+        "cubes": 32,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "bdd7fcb79b1877f6dc9d0ec5d81707710e8b0aee9698a997c50d1d7a5b72f2f0",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "382053c9fed48f6b25d7dd7cdad8bcac98ebb4b16519ecbfbdd545b954f5e950",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.demon_pet.idle",
+          "animation.demon_pet.sneak",
+          "animation.demon_pet.moving",
+          "animation.demon_pet.flying",
+          "animation.demon_pet.swimming",
+          "animation.demon_pet.water_deep",
+          "animation.demon_pet.water_surface"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "2659fe1c2593dd991da13208e8d51bb0e8efc7540d0cc9d9e10cc1a72a9e0055",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "95290c76c060ef1f4a87c3e23d40792488ca82eddf73e8f20905b52ca4e4e9ca",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "9eba3d7dce316c38389767282606debbfdfb983f6f2894d1c279a54cbab1b6d6",
+  "textureHash": "bdd7fcb79b1877f6dc9d0ec5d81707710e8b0aee9698a997c50d1d7a5b72f2f0",
+  "animationHash": "382053c9fed48f6b25d7dd7cdad8bcac98ebb4b16519ecbfbdd545b954f5e950",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 46,
+    "description": "",
+    "price": 99
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:9eba3d7dce316c38389767282606debbfdfb983f6f2894d1c279a54cbab1b6d6:382053c9fed48f6b25d7dd7cdad8bcac98ebb4b16519ecbfbdd545b954f5e950"
+}

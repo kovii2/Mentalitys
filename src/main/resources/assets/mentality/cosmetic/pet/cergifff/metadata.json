@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "133",
+  "productId": 133,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Cergifff",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 133,
+  "assets": {
+    "model": {
+      "hash": "680629820596af701fc23ccc783a27d754f971fd1b7aa934afeeea19e81ebbd3",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 11,
+        "cubes": 73,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "94b0e002bc53e8975fea6c0469ee5f6e2736ab87ebb33de03f81bd44da7a301f",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "29f92f57b48fb603aa31dc6df7860eccf56a540a5528ad29b5db24faa1351906",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "main",
+          "run",
+          "elytra",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "6bcafe651c1a7b235aef4b340c6705aa595ff93f49dabb900514b31ee9075b1b",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "1b08e842d9528cd2cd1ff73ab5cc44e4bc44cc4860554400bf50546b56829dc5",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "680629820596af701fc23ccc783a27d754f971fd1b7aa934afeeea19e81ebbd3",
+  "textureHash": "94b0e002bc53e8975fea6c0469ee5f6e2736ab87ebb33de03f81bd44da7a301f",
+  "animationHash": "29f92f57b48fb603aa31dc6df7860eccf56a540a5528ad29b5db24faa1351906",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 133,
+    "description": "Уникальная косметика от ютубера Сергифф",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:680629820596af701fc23ccc783a27d754f971fd1b7aa934afeeea19e81ebbd3:29f92f57b48fb603aa31dc6df7860eccf56a540a5528ad29b5db24faa1351906"
+}

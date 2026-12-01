@@ -1,0 +1,96 @@
+{
+
+  "productUrl": "82",
+  "productId": 82,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Fluger",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 82,
+  "assets": {
+    "model": {
+      "hash": "9b92ce9b8650242e5f2b34430caa392bd0bfd735683cff4a6da1e513b7288601",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 35,
+        "cubes": 120,
+        "formatVersion": "1.12.0",
+        "textureWidth": 16,
+        "textureHeight": 16
+      }
+    },
+    "texture": {
+      "hash": "d8039dd3d8873a665a1f46985c69e92c0fdc20c6feff721ef26fcde6018feee1",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 16,
+        "height": 16
+      }
+    },
+    "animation": {
+      "hash": "7454c327cff77aa748b0b96351d48a8ce53295787aa3aa0529161ec9d5e61898",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "gui",
+          "elytra",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "23b05287316e59adc477be4e99145a7254d0d44d25ee509d7f79cc66ad55ecae",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "f3d035976d2774d0ee670be99034f8d4c93a06eb7b5c73d11dbe5c934d1c5fd9",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "9b92ce9b8650242e5f2b34430caa392bd0bfd735683cff4a6da1e513b7288601",
+  "textureHash": "d8039dd3d8873a665a1f46985c69e92c0fdc20c6feff721ef26fcde6018feee1",
+  "animationHash": "7454c327cff77aa748b0b96351d48a8ce53295787aa3aa0529161ec9d5e61898",
+  "emoteHash": null,
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:9b92ce9b8650242e5f2b34430caa392bd0bfd735683cff4a6da1e513b7288601:7454c327cff77aa748b0b96351d48a8ce53295787aa3aa0529161ec9d5e61898"
+}

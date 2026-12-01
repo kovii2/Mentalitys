@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "93",
+  "productId": 93,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Bee",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 93,
+  "assets": {
+    "model": {
+      "hash": "ea7c45f1cd2644b3887f64013b2b2d358a7420c132cc7355ba987f2a1f12807d",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 23,
+        "cubes": 12,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "2cf787928bbbddf092e50a342fa0453f299b46b1baae75c49f1611109195e621",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "0e84dcefc9390ad2ad0722e7c25febc0f01f45e34a707d976f1359e9041f55a0",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "main",
+          "main.water",
+          "main.sneak"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "24be4a3fed1135b411aa58f0d45b351a578a1a98607e552845fc85fd49b5ff91",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "ff8667c0d92f84fc19c91aa01aaea5b75794f7a8e793854b6923cab148dfdedd",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "ea7c45f1cd2644b3887f64013b2b2d358a7420c132cc7355ba987f2a1f12807d",
+  "textureHash": "2cf787928bbbddf092e50a342fa0453f299b46b1baae75c49f1611109195e621",
+  "animationHash": "0e84dcefc9390ad2ad0722e7c25febc0f01f45e34a707d976f1359e9041f55a0",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 93,
+    "description": "",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:ea7c45f1cd2644b3887f64013b2b2d358a7420c132cc7355ba987f2a1f12807d:0e84dcefc9390ad2ad0722e7c25febc0f01f45e34a707d976f1359e9041f55a0"
+}

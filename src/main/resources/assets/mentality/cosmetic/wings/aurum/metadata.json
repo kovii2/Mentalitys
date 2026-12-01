@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "25",
+  "productId": 25,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Aurum",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 25,
+  "assets": {
+    "model": {
+      "hash": "29e3f24d150a55d83e15140e551c8e892a9a5015f79246d76dd75718694614d6",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 4,
+        "cubes": 14,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "95f87e9cebde3e78634b66ce513ea63dafa3c2f304aa50975b405bbf8d61b4fb",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "7405c6f111bf35d47213b8c09084945713b2e769abc5f034a3cc9dc1e001372e",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "35f0e625c1f57b08bc548d1e0632de2d8b1f870834513e56dea64ed449eb2aea",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations",
+          "geckolib_format_version"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "84b87a545bfad55023463a2e826bcd55f31feebfe06be448f2ef71e6af5925e8",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "29e3f24d150a55d83e15140e551c8e892a9a5015f79246d76dd75718694614d6",
+  "textureHash": "95f87e9cebde3e78634b66ce513ea63dafa3c2f304aa50975b405bbf8d61b4fb",
+  "animationHash": "7405c6f111bf35d47213b8c09084945713b2e769abc5f034a3cc9dc1e001372e",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 25,
+    "description": "",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:29e3f24d150a55d83e15140e551c8e892a9a5015f79246d76dd75718694614d6:7405c6f111bf35d47213b8c09084945713b2e769abc5f034a3cc9dc1e001372e"
+}

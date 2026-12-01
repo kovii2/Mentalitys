@@ -1,0 +1,103 @@
+{
+
+  "productUrl": "186",
+  "productId": 186,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Ворон",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 186,
+  "assets": {
+    "model": {
+      "hash": "a317cdaf8577d3ad7ceb483de27090ff76f4eb914779ce7bd5f974dba7f87500",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 11,
+        "cubes": 21,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "d0a84935484fbe9b9df0d06e811522823ef2677baecf2b27921c0942f7bf3afd",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "9a565ddee88cccaece0c11a20c919ddb0cbc7e2c2c37c55f99f6571a95c3e2a6",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "elytra",
+          "flying",
+          "swimming"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "86121fc637e49c08694c0b847771b9ae125afa32c5a42c7113db9c208f46e00a",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "e8c89e40e81726570278fec7f89d4a5c023ca2dfba08b34f78051e180243c409",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "a317cdaf8577d3ad7ceb483de27090ff76f4eb914779ce7bd5f974dba7f87500",
+  "textureHash": "d0a84935484fbe9b9df0d06e811522823ef2677baecf2b27921c0942f7bf3afd",
+  "animationHash": "9a565ddee88cccaece0c11a20c919ddb0cbc7e2c2c37c55f99f6571a95c3e2a6",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 186,
+    "description": "Чёрный ворон сидит у плеча, машет крыльями на ходу и летит следом на элитрах. Хэллоуинская коллекция.",
+    "price": 129
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:a317cdaf8577d3ad7ceb483de27090ff76f4eb914779ce7bd5f974dba7f87500:9a565ddee88cccaece0c11a20c919ddb0cbc7e2c2c37c55f99f6571a95c3e2a6"
+}

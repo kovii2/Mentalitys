@@ -1,0 +1,105 @@
+{
+
+  "productUrl": "177",
+  "productId": 177,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Гробовщик",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 177,
+  "assets": {
+    "model": {
+      "hash": "ba5eeed770ca5d21cfd540c301fe193f53a2f4abbda08d97696cc51730b9cc55",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 128
+      }
+    },
+    "texture": {
+      "hash": "0c60ca8a23ec3c1da1aa4cb68d7fb4ad06f7e3a9915187c60bcfa757a64ba377",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "rawPayload": {
+      "hash": "9bb3b616f6385a71bef1a669364a419b188c0ad8e59d39d23be04be8fba26ae9",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "type",
+          "category",
+          "pos",
+          "author",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "711f1ba56dfa3e185fb269ef63f3122143918d5806ba4d69f23cd6d13e81d5c1",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "ba5eeed770ca5d21cfd540c301fe193f53a2f4abbda08d97696cc51730b9cc55",
+  "textureHash": "0c60ca8a23ec3c1da1aa4cb68d7fb4ad06f7e3a9915187c60bcfa757a64ba377",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 177,
+    "description": "Строгий цилиндр гробовщика с огненной лентой. Хэллоуинская коллекция.",
+    "price": 89
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:ba5eeed770ca5d21cfd540c301fe193f53a2f4abbda08d97696cc51730b9cc55:-"
+}

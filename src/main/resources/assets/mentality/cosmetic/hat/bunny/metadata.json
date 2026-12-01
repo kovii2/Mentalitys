@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "68",
+  "productId": 68,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Bunny",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 68,
+  "assets": {
+    "model": {
+      "hash": "f2954ee396fe7467c2e22f40cf2c9ccefdb68db5360a81c5fdd0a9f56dfa380a",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 6,
+        "cubes": 14,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 960
+      }
+    },
+    "texture": {
+      "hash": "c43b3c62454a040bb209dbd97ebafa8ae8ce81a44a6aeb621e64e82507e04f45",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 960
+      }
+    },
+    "rawPayload": {
+      "hash": "1fde8b626cbccf05d4b5561427a7489ba30f19e78faa993fe113856d77edaab8",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale",
+          "textureAnimation"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "f120b3b4068eaadff43e6db4837ebf3abd67d73bfbc6a9200549544f109df96c",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "f2954ee396fe7467c2e22f40cf2c9ccefdb68db5360a81c5fdd0a9f56dfa380a",
+  "textureHash": "c43b3c62454a040bb209dbd97ebafa8ae8ce81a44a6aeb621e64e82507e04f45",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 68,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:f2954ee396fe7467c2e22f40cf2c9ccefdb68db5360a81c5fdd0a9f56dfa380a:-"
+}

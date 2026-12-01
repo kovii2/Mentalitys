@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "195",
+  "productId": 195,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Призрак гробовщика",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 195,
+  "assets": {
+    "model": {
+      "hash": "8a04a9ca6ef2efb8d0c531a4371dd024e64b144e2a7847820702908a204d3b28",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 4,
+        "cubes": 7,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 128
+      }
+    },
+    "texture": {
+      "hash": "a2de686e291cead4ab35142198fc010adf15fdcd347d5aac648be37352959b5d",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "3d0f4d74bba5921df0bc048b0e37c90f0815714ea04dc6dd3d80b868bc26b393",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "bb5f24ec9e80107c6af88c25ca1b1de277ef0dd786a3fb1c91443c52314fe42a",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "8f70d500c5bef2b82949d9eca16881e7c014bb85311cb92d5a5660260d9be0f2",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "8a04a9ca6ef2efb8d0c531a4371dd024e64b144e2a7847820702908a204d3b28",
+  "textureHash": "a2de686e291cead4ab35142198fc010adf15fdcd347d5aac648be37352959b5d",
+  "animationHash": "3d0f4d74bba5921df0bc048b0e37c90f0815714ea04dc6dd3d80b868bc26b393",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 195,
+    "description": "Бледный призрак парит над плечом: руки и балахон колышутся, а на ходу его относит назад. Хэллоуинская коллекция.",
+    "price": 119
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:8a04a9ca6ef2efb8d0c531a4371dd024e64b144e2a7847820702908a204d3b28:3d0f4d74bba5921df0bc048b0e37c90f0815714ea04dc6dd3d80b868bc26b393"
+}

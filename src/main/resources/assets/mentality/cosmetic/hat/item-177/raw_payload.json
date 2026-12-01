@@ -1,0 +1,379 @@
+{
+  "name": "Undertaker Hat",
+  "id": 9433,
+  "type": "hat",
+  "category": 3,
+  "pos": 2,
+  "author": "polygony",
+  "texture": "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",
+  "model": {
+    "format_version": "1.12.0",
+    "minecraft:geometry": [
+      {
+        "description": {
+          "identifier": "geometry.undertaker_hat",
+          "texture_width": 128,
+          "texture_height": 128,
+          "visible_bounds_width": 4,
+          "visible_bounds_height": 4,
+          "visible_bounds_offset": [
+            0,
+            1,
+            0
+          ]
+        },
+        "bones": [
+          {
+            "name": "main",
+            "pivot": [
+              0,
+              6.1875,
+              -0.1562
+            ],
+            "rotation": [
+              -10,
+              0,
+              0
+            ],
+            "cubes": [
+              {
+                "origin": [
+                  -4.8535,
+                  2.7207,
+                  -5.0098
+                ],
+                "size": [
+                  9.707,
+                  6.9336,
+                  9.707
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      14,
+                      32
+                    ],
+                    "uv_size": [
+                      14,
+                      10
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      28,
+                      32
+                    ],
+                    "uv_size": [
+                      14,
+                      10
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      34,
+                      0
+                    ],
+                    "uv_size": [
+                      14,
+                      10
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      34,
+                      10
+                    ],
+                    "uv_size": [
+                      14,
+                      10
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      0,
+                      26
+                    ],
+                    "uv_size": [
+                      14,
+                      14
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -5.2002,
+                  3.4141,
+                  -5.3564
+                ],
+                "size": [
+                  10.4004,
+                  1.3867,
+                  10.4004
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      34,
+                      20
+                    ],
+                    "uv_size": [
+                      15,
+                      2
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      34,
+                      22
+                    ],
+                    "uv_size": [
+                      15,
+                      2
+                    ]
+                  },
+                  "south": {
+                    "uv": [
+                      34,
+                      24
+                    ],
+                    "uv_size": [
+                      15,
+                      2
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      34,
+                      26
+                    ],
+                    "uv_size": [
+                      15,
+                      2
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      18,
+                      0
+                    ],
+                    "uv_size": [
+                      15,
+                      15
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      18,
+                      31
+                    ],
+                    "uv_size": [
+                      15,
+                      -15
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -6.2402,
+                  2.7207,
+                  -9.1699
+                ],
+                "size": [
+                  12.4805,
+                  0.0416,
+                  18.0273
+                ],
+                "uv": {
+                  "up": {
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      18,
+                      26
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      18,
+                      0
+                    ],
+                    "uv_size": [
+                      -18,
+                      26
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -8.9086,
+                  3.2515,
+                  -9.1699
+                ],
+                "size": [
+                  2.7734,
+                  0.0416,
+                  18.0273
+                ],
+                "pivot": [
+                  -7.5219,
+                  3.2515,
+                  -0.1562
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  22.5
+                ],
+                "uv": {
+                  "up": {
+                    "uv": [
+                      0,
+                      40
+                    ],
+                    "uv_size": [
+                      4,
+                      26
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      0,
+                      66
+                    ],
+                    "uv_size": [
+                      4,
+                      -26
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  6.1347,
+                  3.2514,
+                  -9.1699
+                ],
+                "size": [
+                  2.7734,
+                  0.0416,
+                  18.0273
+                ],
+                "pivot": [
+                  7.5214,
+                  3.2514,
+                  -0.1562
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -22.5
+                ],
+                "uv": {
+                  "up": {
+                    "uv": [
+                      4,
+                      40
+                    ],
+                    "uv_size": [
+                      4,
+                      26
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      4,
+                      66
+                    ],
+                    "uv_size": [
+                      4,
+                      -26
+                    ]
+                  }
+                }
+              },
+              {
+                "origin": [
+                  -1.3867,
+                  3.0674,
+                  -5.7031
+                ],
+                "size": [
+                  2.7734,
+                  2.7734,
+                  0.6934
+                ],
+                "uv": {
+                  "north": {
+                    "uv": [
+                      14,
+                      26
+                    ],
+                    "uv_size": [
+                      4,
+                      4
+                    ]
+                  },
+                  "east": {
+                    "uv": [
+                      34,
+                      28
+                    ],
+                    "uv_size": [
+                      1,
+                      4
+                    ]
+                  },
+                  "west": {
+                    "uv": [
+                      36,
+                      28
+                    ],
+                    "uv_size": [
+                      1,
+                      4
+                    ]
+                  },
+                  "up": {
+                    "uv": [
+                      14,
+                      30
+                    ],
+                    "uv_size": [
+                      4,
+                      1
+                    ]
+                  },
+                  "down": {
+                    "uv": [
+                      38,
+                      29
+                    ],
+                    "uv_size": [
+                      4,
+                      -1
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "height": 0.1,
+  "scale": 1,
+  "x": 0,
+  "y": -0.5,
+  "z": 0,
+  "yaw": 0,
+  "pitch": 0,
+  "roll": 0,
+  "previewY": 0,
+  "previewScale": 1
+}

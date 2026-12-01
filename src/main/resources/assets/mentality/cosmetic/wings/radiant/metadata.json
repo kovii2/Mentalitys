@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "73",
+  "productId": 73,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья -  Radiant",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 73,
+  "assets": {
+    "model": {
+      "hash": "c07fdeb5f03b38c6d50b876fbfa5ec07128ffd18112005656dc0f556fa4bd428",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 5,
+        "cubes": 16,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 1920
+      }
+    },
+    "texture": {
+      "hash": "c13677a51b7a96388c1b9b0fbfabe6cc13e98819e9a791e899ba743a0ca92408",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 1920
+      }
+    },
+    "rawPayload": {
+      "hash": "861d8f715f974b3bd25cf5b05839c09a555a8fa857c62c271b1c16a503b2ad5a",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale",
+          "textureAnimation"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "f95113960291482c3d112edab2a127acc8ddd60e7c712b5a76e45664d0386e1c",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "c07fdeb5f03b38c6d50b876fbfa5ec07128ffd18112005656dc0f556fa4bd428",
+  "textureHash": "c13677a51b7a96388c1b9b0fbfabe6cc13e98819e9a791e899ba743a0ca92408",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 73,
+    "description": "Лимитированая коллекция косметики!",
+    "price": 299
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:c07fdeb5f03b38c6d50b876fbfa5ec07128ffd18112005656dc0f556fa4bd428:-"
+}

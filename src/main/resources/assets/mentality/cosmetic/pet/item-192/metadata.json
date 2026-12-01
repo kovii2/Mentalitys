@@ -1,0 +1,100 @@
+{
+
+  "productUrl": "192",
+  "productId": 192,
+  "productSlug": null,
+  "mentalitysType": "pet",
+  "name": "Питомец - Смерть",
+  "slug": null,
+  "type": "pet",
+  "cosmeticId": 192,
+  "assets": {
+    "model": {
+      "hash": "cda1f87781b6bd9448eee93d907efde4f5c032cef564836c0762c5f5a43632ef",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 22,
+        "cubes": 28,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "5861d24c1d2106bdc68380b1083c7972b13f2c554b34fb81758cb3d2406b5a94",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "animation": {
+      "hash": "d352a586754ab470a83cfd689d83e766bc23b9eb882c4c454bd565a14416c371",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "4ffb994150e2321a044ee16106ae34812033149d0bdd0a274e8094d669a212af",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "bf1a1ab8c26788ec8197278e3a3958ecefec353dbf6d0d02c73347889f3194ab",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "cda1f87781b6bd9448eee93d907efde4f5c032cef564836c0762c5f5a43632ef",
+  "textureHash": "5861d24c1d2106bdc68380b1083c7972b13f2c554b34fb81758cb3d2406b5a94",
+  "animationHash": "d352a586754ab470a83cfd689d83e766bc23b9eb882c4c454bd565a14416c371",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 192,
+    "description": "Малышка-смерть в капюшоне с огромной косой. Хэллоуинская коллекция.",
+    "price": 129
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "pet",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:cda1f87781b6bd9448eee93d907efde4f5c032cef564836c0762c5f5a43632ef:d352a586754ab470a83cfd689d83e766bc23b9eb882c4c454bd565a14416c371"
+}

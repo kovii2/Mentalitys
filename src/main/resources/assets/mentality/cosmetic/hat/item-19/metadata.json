@@ -1,0 +1,107 @@
+{
+
+  "productUrl": "19",
+  "productId": 19,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Новогодняя шапка",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 19,
+  "assets": {
+    "model": {
+      "hash": "3c144d5328f77a6ae7d19593750de34c320f5f3d6816bde6599f82a51ac625f4",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 4,
+        "cubes": 4,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "8d8da237da15956b6d7aed830e3276f28132f19a16e4562fe6a29129db98a157",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 64
+      }
+    },
+    "rawPayload": {
+      "hash": "7293705653f6d981d28002cbfcae2b3f3dcb61e8fb3c6cc29798dccd812e461f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "author",
+          "pos",
+          "version",
+          "texture",
+          "model",
+          "models",
+          "config",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "animations",
+          "previewY"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "c5189bae1f17dd779e35049bd15a72adf626557f6daf86778349c1d1651c25fb",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "3c144d5328f77a6ae7d19593750de34c320f5f3d6816bde6599f82a51ac625f4",
+  "textureHash": "8d8da237da15956b6d7aed830e3276f28132f19a16e4562fe6a29129db98a157",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 19,
+    "description": "Новогодняя шапка в честь Нового Года!",
+    "price": 0
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:3c144d5328f77a6ae7d19593750de34c320f5f3d6816bde6599f82a51ac625f4:-"
+}

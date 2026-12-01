@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "86",
+  "productId": 86,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Трезубец - Броя",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 86,
+  "assets": {
+    "model": {
+      "hash": "26a466627f5358cde37a72511ccdaa6aa9f0c5e8ae69c6a96179653fc1515eaf",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 1,
+        "cubes": 5,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "734cd2c9107fa7e88da359ac70bb90009d0d6f042e256f582fd81173dedbdcc4",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "animation": {
+      "hash": "ee5ae1457e2c9bd68d7c2e9cbf7f3d286379a1ed2cad0cb225ed04b5bc69323a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "gui",
+          "idle",
+          "walk",
+          "elytra"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "c662562f4ca3ed2583451e267d42811c2dadf4987b93936b0517e9fd69d6c0a4",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "53a71c6e4f9b9d03a703795ac992559ee515753f4bbdd9f9c311df519d2c5536",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "26a466627f5358cde37a72511ccdaa6aa9f0c5e8ae69c6a96179653fc1515eaf",
+  "textureHash": "734cd2c9107fa7e88da359ac70bb90009d0d6f042e256f582fd81173dedbdcc4",
+  "animationHash": "ee5ae1457e2c9bd68d7c2e9cbf7f3d286379a1ed2cad0cb225ed04b5bc69323a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 86,
+    "description": "Уникальная косметика от ютубера Броя",
+    "price": 349
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:26a466627f5358cde37a72511ccdaa6aa9f0c5e8ae69c6a96179653fc1515eaf:ee5ae1457e2c9bd68d7c2e9cbf7f3d286379a1ed2cad0cb225ed04b5bc69323a"
+}

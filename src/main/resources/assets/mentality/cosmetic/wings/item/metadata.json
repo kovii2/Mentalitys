@@ -1,0 +1,102 @@
+{
+
+  "productUrl": "136",
+  "productId": 136,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Ягуар",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 136,
+  "assets": {
+    "model": {
+      "hash": "87a16f91e7d6af1a43aa7b3a20b0679a611b654224997eac65d078b401da324d",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 7,
+        "cubes": 12,
+        "formatVersion": "1.12.0",
+        "textureWidth": 32,
+        "textureHeight": 32
+      }
+    },
+    "texture": {
+      "hash": "6f38a460e9da7c323fb08bae40e3451deb2423358656e990e65a54baa0ccf0b5",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "animation": {
+      "hash": "017ae677521d42d862c6c410a835403a7f8affb64e5c0aba844f4b36fc424bc7",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "walking",
+          "elytra",
+          "swimmings"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "51a077ca878422516b3c86ea59791c63479cc184c66babfa0128e823b088ae01",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "c72065a41b9b40f2de03aa43ba168633b09254e6ecf8885f4f2b3eba4f827c84",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "87a16f91e7d6af1a43aa7b3a20b0679a611b654224997eac65d078b401da324d",
+  "textureHash": "6f38a460e9da7c323fb08bae40e3451deb2423358656e990e65a54baa0ccf0b5",
+  "animationHash": "017ae677521d42d862c6c410a835403a7f8affb64e5c0aba844f4b36fc424bc7",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 136,
+    "description": "Уникальная косметика от ютубера Ягуар",
+    "price": 349
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:87a16f91e7d6af1a43aa7b3a20b0679a611b654224997eac65d078b401da324d:017ae677521d42d862c6c410a835403a7f8affb64e5c0aba844f4b36fc424bc7"
+}

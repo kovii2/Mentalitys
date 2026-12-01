@@ -1,0 +1,98 @@
+{
+
+  "productUrl": "63",
+  "productId": 63,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Diamond",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 63,
+  "assets": {
+    "model": {
+      "hash": "bc13da76aa62e6c59c70900ca762addd43da928374cacbeda3a53e61aa627bb9",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 8,
+        "cubes": 52,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 64
+      }
+    },
+    "texture": {
+      "hash": "a8219a2bef40f1e6f1a14a78cf5c796c0e0bfdfc645333c3af5c950fc5c6b411",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 128
+      }
+    },
+    "animation": {
+      "hash": "517bb0aecb3139ee5bb1711e2fc4e3c8766e1e3de0717a9b81583e30adf4d286",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "animation.dragon_wings.idle"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "d6a85f90ac4e6211a8f7e820c30eb0cbedfbc12166ea485aa7351c9d6a53633d",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "00409867353f638c4503247abc24d02876ef5abbb863222138eb41626155a409",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "bc13da76aa62e6c59c70900ca762addd43da928374cacbeda3a53e61aa627bb9",
+  "textureHash": "a8219a2bef40f1e6f1a14a78cf5c796c0e0bfdfc645333c3af5c950fc5c6b411",
+  "animationHash": "517bb0aecb3139ee5bb1711e2fc4e3c8766e1e3de0717a9b81583e30adf4d286",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 63,
+    "description": "",
+    "price": 149
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:bc13da76aa62e6c59c70900ca762addd43da928374cacbeda3a53e61aa627bb9:517bb0aecb3139ee5bb1711e2fc4e3c8766e1e3de0717a9b81583e30adf4d286"
+}

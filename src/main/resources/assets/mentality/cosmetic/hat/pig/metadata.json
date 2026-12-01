@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "56",
+  "productId": 56,
+  "productSlug": null,
+  "mentalitysType": "hat",
+  "name": "Шапка - Pig",
+  "slug": null,
+  "type": "hat",
+  "cosmeticId": 56,
+  "assets": {
+    "model": {
+      "hash": "4257f27067ce99cf5f575d2c4bfed3187a72af5562848bca0ff130b608d17378",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 2,
+        "cubes": 6,
+        "formatVersion": "1.12.0",
+        "textureWidth": 64,
+        "textureHeight": 960
+      }
+    },
+    "texture": {
+      "hash": "c0d4c8e388b5fc2904e9ded7068f6c22c2fe4985316d86906e5867ec396f5de1",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 64,
+        "height": 960
+      }
+    },
+    "rawPayload": {
+      "hash": "e60b632e776bb63d2f198b8728a10ae7f4d9a6de83a2e6320ab0badd9c63749f",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "name",
+          "id",
+          "category",
+          "pos",
+          "texture",
+          "model",
+          "height",
+          "scale",
+          "x",
+          "y",
+          "z",
+          "yaw",
+          "pitch",
+          "roll",
+          "previewY",
+          "previewScale",
+          "textureAnimation"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "96607f8dcec46cc5aca6f7f75ccc537564465b96b2fd3dacdc9c05db9a7c37c4",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "4257f27067ce99cf5f575d2c4bfed3187a72af5562848bca0ff130b608d17378",
+  "textureHash": "c0d4c8e388b5fc2904e9ded7068f6c22c2fe4985316d86906e5867ec396f5de1",
+  "animationHash": null,
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 56,
+    "description": "",
+    "price": 29
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "headwear",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:4257f27067ce99cf5f575d2c4bfed3187a72af5562848bca0ff130b608d17378:-"
+}

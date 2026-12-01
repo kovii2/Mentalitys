@@ -1,0 +1,104 @@
+{
+
+  "productUrl": "182",
+  "productId": 182,
+  "productSlug": null,
+  "mentalitysType": "wings",
+  "name": "Крылья - Паучья икра",
+  "slug": null,
+  "type": "wings",
+  "cosmeticId": 182,
+  "assets": {
+    "model": {
+      "hash": "dfd02a565be7a920252f67aea2ba539a98769725328fea258ddacca6b58bd53e",
+      "kind": "bedrock_geometry",
+      "valid": true,
+      "info": {
+        "geometries": 1,
+        "bones": 3,
+        "cubes": 116,
+        "formatVersion": "1.12.0",
+        "textureWidth": 128,
+        "textureHeight": 640
+      }
+    },
+    "texture": {
+      "hash": "5c97b046ece7608301a7afc884d2195001f2410e203f4f999834f97abd337b69",
+      "kind": "image_png",
+      "valid": true,
+      "info": {
+        "width": 128,
+        "height": 640
+      }
+    },
+    "animation": {
+      "hash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+      "kind": "bedrock_animation",
+      "valid": true,
+      "info": {
+        "names": [
+          "idle",
+          "moving",
+          "flying",
+          "elytra",
+          "sneak",
+          "afk"
+        ]
+      }
+    },
+    "rawPayload": {
+      "hash": "03271efc9e60a5f2c819cab8748fe25e18cd6b7bd560c48e8d54970084441d8d",
+      "kind": "texture_meta",
+      "valid": true,
+      "info": {
+        "keys": [
+          "format_version",
+          "animations"
+        ]
+      }
+    },
+    "metadata": {
+      "hash": "2353f2329c953628dda62d8196afe42aa8fa96dba506db23f28984049c3e824d",
+      "kind": "generic_json",
+      "valid": true,
+      "info": {
+        "keys": [
+          "sourceName",
+          "sourceId",
+          "category",
+          "author",
+          "version",
+          "transform",
+          "models",
+          "config"
+        ]
+      }
+    }
+  },
+  "modelHash": "dfd02a565be7a920252f67aea2ba539a98769725328fea258ddacca6b58bd53e",
+  "textureHash": "5c97b046ece7608301a7afc884d2195001f2410e203f4f999834f97abd337b69",
+  "animationHash": "ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a",
+  "emoteHash": null,
+  "extra": {
+
+    "mentalitysId": 182,
+    "description": "Чёрные паучьи лапы вместо крыльев и гроздья огненной икры на спине. Машут на ходу и раскрываются на элитрах. Хэллоуинская коллекция.",
+    "price": 199
+  },
+  "accepted": true,
+  "family": "model",
+  "subfamily": "wings",
+  "validModel": true,
+  "validCloak": false,
+  "validEmote": false,
+  "validMedia": false,
+  "partial": false,
+  "completeness": 100,
+  "confidence": 100,
+  "provenance": "descriptor",
+  "missingRoles": [],
+  "recommendedMissingRoles": [],
+  "reason": null,
+  "inspection": null,
+  "sharedSignature": "model:dfd02a565be7a920252f67aea2ba539a98769725328fea258ddacca6b58bd53e:ec52856370fc87276d520edf2aff19f0e5353b5bcb73520eab4d5e64feb8839a"
+}
