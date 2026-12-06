@@ -12,7 +12,7 @@ public class DiscordRPCManager {
         System.setProperty("jna.encoding", "UTF-8");
     }
     public static final DiscordRPCManager INSTANCE = new DiscordRPCManager();
-    private static final String CLIENT_ID = "1558741790734028824";
+    private static final String CLIENT_ID = "1";
     private static final long RETRY_INTERVAL_MS = 15_000L;
 
     private final DiscordRPC rpc = DiscordRPC.INSTANCE;
