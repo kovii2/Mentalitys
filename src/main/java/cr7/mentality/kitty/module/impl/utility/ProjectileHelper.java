@@ -2,12 +2,13 @@ package cr7.mentality.kitty.module.impl.utility;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
 import cr7.mentality.auxiliary.render.Render3D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.MsdfFont;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.MsdfFont;
+import cr7.mentality.cc.Angle;
 import cr7.mentality.cc.RotationHandler;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.PlayerTickEvent;
@@ -87,6 +88,8 @@ public final class ProjectileHelper extends Module {
 
     private final List<Vec3> currentPoints = new ArrayList<>();
     private Vec3 currentLandingPos = null;
+    private Vec3 currentLandingNormal = null;
+    private boolean currentLandingOnEntity = false;
     private int currentTicksToLand = 0;
     private boolean wasAiming = false;
 
@@ -99,6 +102,8 @@ public final class ProjectileHelper extends Module {
     protected void onDisable() {
         currentPoints.clear();
         currentLandingPos = null;
+        currentLandingNormal = null;
+        currentLandingOnEntity = false;
         currentTicksToLand = 0;
         if (wasAiming || RotationHandler.isActive()) {
             RotationHandler.disengage("Instant");
@@ -219,7 +224,7 @@ public final class ProjectileHelper extends Module {
                 if (angles != null) {
                     float fovDiff = getFovDifference(angles[0], angles[1]);
                     if (fovDiff <= this.fov.getValue() / 2.0F) {
-                        RotationHandler.setRotation(angles[0], angles[1]);
+                        RotationHandler.setRotation(new Angle(angles[0], angles[1]));
                         wasAiming = true;
                         return;
                     }
@@ -305,6 +310,8 @@ public final class ProjectileHelper extends Module {
         if (held.isEmpty() || !isItemAllowed(held)) {
             currentPoints.clear();
             currentLandingPos = null;
+            currentLandingNormal = null;
+            currentLandingOnEntity = false;
             return;
         }
 
@@ -315,9 +322,21 @@ public final class ProjectileHelper extends Module {
         simulateHandPhysics(mc.player, props, tickDelta);
 
         if (this.display.isEnabled("Линия траектории") && currentPoints.size() > 1) {
-            float width = 0.007F * this.lineWidth.getValue();
+            float width = 1.05F * this.lineWidth.getValue();
             boolean passThrough = this.throughWalls.getValue();
-            Render3D.drawTrajectory(currentPoints, ColorUtil.WHITE, width, passThrough);
+            Render3D.drawTrajectory(currentPoints, ColorUtil.WHITE, width, passThrough, 0.0F);
+        }
+
+        if (this.display.isEnabled("Линия траектории") && currentLandingPos != null) {
+            boolean onEntity = this.currentLandingOnEntity;
+            Render3D.drawDiamond(
+                    currentLandingPos,
+                    this.currentLandingNormal,
+                    0.42F,
+                    onEntity ? Render3D.argb(0.32F, 0.85F, 0.20F, 0.20F) : Render3D.argb(0.28F, 0.50F, 0.66F, 0.92F),
+                    onEntity ? Render3D.argb(0.95F, 1.00F, 0.35F, 0.35F) : Render3D.argb(0.95F, 0.90F, 0.95F, 1.0F),
+                    this.throughWalls.getValue()
+            );
         }
     }
 
@@ -522,6 +541,8 @@ public final class ProjectileHelper extends Module {
     private void simulateHandPhysics(Player player, ProjectileProps props, float tickDelta) {
         currentPoints.clear();
         currentLandingPos = null;
+        currentLandingNormal = null;
+        currentLandingOnEntity = false;
         currentTicksToLand = 0;
 
         Vec3 look;
@@ -555,7 +576,7 @@ public final class ProjectileHelper extends Module {
         double velY = motion.y;
         double velZ = motion.z;
 
-        currentPoints.add(new Vec3(posX, posY, posZ));
+        currentPoints.add(startPos);
 
         for (int i = 0; i < 300; i++) {
             currentTicksToLand++;
@@ -568,12 +589,16 @@ public final class ProjectileHelper extends Module {
 
             if (entityHit != null) {
                 currentLandingPos = entityHit.getLocation();
+                currentLandingNormal = surfaceNormal(entityHit.getEntity(), currentLandingPos);
+                currentLandingOnEntity = true;
                 currentPoints.add(currentLandingPos);
                 break;
             }
 
             if (blockHit.getType() != HitResult.Type.MISS) {
                 currentLandingPos = blockHit.getLocation();
+                currentLandingNormal = new Vec3(blockHit.getDirection().getStepX(), blockHit.getDirection().getStepY(), blockHit.getDirection().getStepZ());
+                currentLandingOnEntity = false;
                 currentPoints.add(currentLandingPos);
                 break;
             }
@@ -581,6 +606,7 @@ public final class ProjectileHelper extends Module {
             posX += velX;
             posY += velY;
             posZ += velZ;
+
             currentPoints.add(new Vec3(posX, posY, posZ));
 
             velX *= props.drag;
@@ -592,6 +618,26 @@ public final class ProjectileHelper extends Module {
                 break;
             }
         }
+    }
+
+    private Vec3 surfaceNormal(Entity entity, Vec3 hit) {
+        AABB box = entity.getBoundingBox().inflate(0.3D);
+        double toMinX = Math.abs(hit.x - box.minX);
+        double toMaxX = Math.abs(hit.x - box.maxX);
+        double toMinY = Math.abs(hit.y - box.minY);
+        double toMaxY = Math.abs(hit.y - box.maxY);
+        double toMinZ = Math.abs(hit.z - box.minZ);
+        double toMaxZ = Math.abs(hit.z - box.maxZ);
+
+        double best = Math.min(Math.min(toMinX, toMaxX), Math.min(toMinY, toMaxY));
+        best = Math.min(best, Math.min(toMinZ, toMaxZ));
+
+        if (best == toMinX) return new Vec3(-1.0D, 0.0D, 0.0D);
+        if (best == toMaxX) return new Vec3(1.0D, 0.0D, 0.0D);
+        if (best == toMinY) return new Vec3(0.0D, -1.0D, 0.0D);
+        if (best == toMaxY) return new Vec3(0.0D, 1.0D, 0.0D);
+        if (best == toMinZ) return new Vec3(0.0D, 0.0D, -1.0D);
+        return new Vec3(0.0D, 0.0D, 1.0D);
     }
 
     private EntityHitResult traceEntity(Minecraft mc, Entity shooter, Vec3 start, Vec3 end) {

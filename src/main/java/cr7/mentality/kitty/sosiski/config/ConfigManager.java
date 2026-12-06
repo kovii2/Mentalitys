@@ -9,7 +9,7 @@ import cr7.mentality.auxiliary.player.SwapManager;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
 import cr7.mentality.kitty.display.mainmenu.panels.DropdownRenderer;
-import cr7.mentality.kitty.display.mainmenu.title.CustomTitleScreen;
+import cr7.mentality.kitty.display.kidscry2day.CustomTitleScreen;
 import cr7.mentality.kitty.display.mainmenu.tabs.SettingsTab;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.cosmetic.Cosmetic;
@@ -17,6 +17,7 @@ import cr7.mentality.kitty.module.cosmetic.Cosmetics;
 import cr7.mentality.kitty.module.impl.render.ClickGui;
 import cr7.mentality.kitty.module.impl.utility.Assist;
 import cr7.mentality.kitty.module.settings.Setting;
+import cr7.mentality.kitty.module.settings.SettingBindUtil;
 import cr7.mentality.kitty.module.settings.impl.HeaderSetting;
 import cr7.mentality.kitty.sosiski.command.Command;
 import lombok.Getter;
@@ -179,6 +180,11 @@ public class ConfigManager {
                         if (setting != null && !(setting instanceof HeaderSetting)) {
                             setting.save(settingsJson);
                         }
+                    }
+
+                    JsonObject settingBindsJson = SettingBindUtil.write(module.getSettings());
+                    if (!settingBindsJson.isEmpty()) {
+                        settingsJson.add("__binds", settingBindsJson);
                     }
 
                     moduleData.add("settings", settingsJson);
@@ -352,6 +358,8 @@ public class ConfigManager {
                                     setting.load(settingsJson);
                                 }
                             }
+                            SettingBindUtil.read(module.getSettings(),
+                                    settingsJson.has("__binds") ? settingsJson.getAsJsonObject("__binds") : null);
                         }
                     }
                 }

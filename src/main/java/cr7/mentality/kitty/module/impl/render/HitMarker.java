@@ -2,9 +2,9 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.world.GlowUtil;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.auxiliary.render.impl.GlowUtil;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.AttackEvent;
 import cr7.mentality.enjoy.event.list.Render2DEvent;

@@ -1,8 +1,5 @@
 #version 330
 
-// Chams «Flat» look for the ElytraPredict prediction model: the skin is used
-// only as an alpha-cutout silhouette (same 0.1 cutout as the chams mask),
-// the fill is one flat tint drawn additively.
 layout(std140) uniform DynamicTransforms {
     mat4 ModelViewMat;
     vec4 ColorModulator;

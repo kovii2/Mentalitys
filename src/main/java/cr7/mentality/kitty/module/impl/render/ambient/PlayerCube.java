@@ -2,7 +2,6 @@ package cr7.mentality.kitty.module.impl.render.ambient;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +12,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
-import cr7.mentality.auxiliary.render.Render3DUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
 import cr7.mentality.kitty.module.settings.impl.CheckBox;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
 import cr7.mentality.kitty.module.settings.impl.choice.Choice;

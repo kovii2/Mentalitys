@@ -4,9 +4,9 @@ import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
 import cr7.mentality.kitty.module.settings.impl.choice.Choice;
 import cr7.mentality.kitty.module.settings.impl.choice.ChoiceSetting;
@@ -48,9 +48,11 @@ public class ChoiceRenderer extends SettingRenderer<ChoiceSetting> {
         float openProgress = openAnim.getValue();
 
         String settingName = Localization.get(setting.getName());
-        float maxNameWidth = width * 0.44F;
+        float maxNameWidth = width * 0.36F;
         String trimmedSettingName = Fonts.SF_MEDIUM.trimToWidth(settingName, maxNameWidth, 8.5F);
         Fonts.drawString(Fonts.SF_MEDIUM, trimmedSettingName, x + 6.0F, y + 5.0F, 8.5F, ColorUtil.multiplyAlpha(Theme.TEXT_MAIN, effectiveAlpha));
+        float nameW = Fonts.SF_MEDIUM.getWidth(trimmedSettingName, 8.5F);
+        renderBindIcon(Math.min(x + 6.0F + nameW + 3.0F, x + (width * 0.5F) - 10.0F), y + 4.5F, effectiveAlpha);
 
         float boxW = Math.max(52.0F, width * 0.48F);
         float boxX = x + width - boxW - 6.0F;
@@ -143,6 +145,7 @@ public class ChoiceRenderer extends SettingRenderer<ChoiceSetting> {
 
             Render2D.popScissor();
         }
+
     }
 
     @Override

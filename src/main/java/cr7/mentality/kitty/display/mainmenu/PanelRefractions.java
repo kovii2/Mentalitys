@@ -95,6 +95,11 @@ public final class PanelRefractions {
         return STATE.isInteractive();
     }
 
+    public static boolean isMouseOverGui(int mouseX, int mouseY) {
+        if (!STATE.isInteractive()) return false;
+        return RENDERER.isMouseOverGui(STATE, mouseX, mouseY);
+    }
+
     public static boolean handleMouseButton(Minecraft mc, int button, int action) {
         if (!STATE.isInteractive()) return false;
         int mouseX = (int) Math.round(mc.mouseHandler.getScaledXPos(mc.getWindow()));

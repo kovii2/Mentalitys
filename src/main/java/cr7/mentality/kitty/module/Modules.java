@@ -7,16 +7,24 @@ import cr7.mentality.kitty.module.impl.render.cosmetic.*;
 import cr7.mentality.kitty.module.impl.utility.*;
 import lombok.Getter;
 import org.lwjgl.glfw.GLFW;
+import cr7.mentality.kitty.module.settings.BindMode;
+import cr7.mentality.kitty.module.settings.Setting;
+import cr7.mentality.kitty.module.settings.SettingBind;
+import cr7.mentality.kitty.module.settings.SettingBindUtil;
+import cr7.mentality.kitty.module.settings.impl.BindSetting;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
 @Getter
 public class Modules {
     private final List<Module> modules = new ArrayList<>();
+    private final Map<Category, List<Module>> categoryCache = new EnumMap<>(Category.class);
     public ClickGui clickGui;
     public Sprint sprint;
     public AuraModule auraModule;
@@ -224,6 +232,7 @@ public class Modules {
         for (Module mod : mods) {
             modules.add(mod);
         }
+        categoryCache.clear();
     }
 
     @SuppressWarnings("unchecked")
@@ -253,26 +262,63 @@ public class Modules {
         return null;
     }
     public List<Module> getByCategory(Category category) {
-        return modules.stream()
-                .filter(m -> m.getCategory() == category)
+        List<Module> cached = categoryCache.get(category);
+        if (cached != null) return cached;
+
+        List<Module> sorted = modules.stream()
+                .filter(m -> m.getCategory() == category && !m.isHidden())
                 .sorted(Comparator.comparing(Module::getName, String.CASE_INSENSITIVE_ORDER))
                 .collect(Collectors.toList());
+        List<Module> snapshot = List.copyOf(sorted);
+        categoryCache.put(category, snapshot);
+        return snapshot;
     }
 
-    public void onKey(int key) {
+    public void onKey(int key, int action) {
         if (key == GLFW.GLFW_KEY_UNKNOWN || key == 0) return;
         for (Module module : modules) {
-            if (module.getBind().matches(key)) {
-                module.toggle();
+            if (module.getBind().matchesCode(key)) {
+                applyBind(module, key, action);
+            }
+            applySettingBinds(module, key, action);
+        }
+    }
+
+    public void onMouse(int button, int action) {
+        int code = BindSetting.mouse(button);
+        for (Module module : modules) {
+            if (module.getBind().matchesCode(code)) {
+                applyBind(module, code, action);
+            }
+            applySettingBinds(module, code, action);
+        }
+    }
+
+    private void applySettingBinds(Module module, int bindCode, int action) {
+        if (!module.isEnabled()) return;
+        for (Setting<?> setting : module.getSettings()) {
+            SettingBind settingBind = setting.getBind();
+            if (settingBind == null || settingBind.isEmpty()) continue;
+            for (SettingBind.Entry entry : settingBind.getEntries()) {
+                if (entry.getCode() == bindCode) {
+                    SettingBindUtil.apply(setting, entry.getValue(), action, entry.getMode());
+                }
             }
         }
     }
 
-    public void onMouse(int button) {
-        for (Module module : modules) {
-            if (module.getBind().matchesMouse(button)) {
-                module.toggle();
+    private void applyBind(Module module, int bindCode, int action) {
+        BindMode mode = module.getBind().getModeForCode(bindCode, BindMode.TOGGLE);
+        if (mode == BindMode.HOLD) {
+            if (action == GLFW.GLFW_PRESS) {
+                module.setState(true);
+            } else if (action == GLFW.GLFW_RELEASE) {
+                module.setState(false);
             }
+            return;
+        }
+        if (action == GLFW.GLFW_PRESS) {
+            module.toggle();
         }
     }
 }

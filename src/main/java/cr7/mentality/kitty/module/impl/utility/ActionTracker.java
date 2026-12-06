@@ -18,7 +18,7 @@ import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.client.persiki.ChatUtil;
 import cr7.mentality.auxiliary.client.persiki.Notify;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.PacketEvent;
 import cr7.mentality.enjoy.event.list.PlayerTickEvent;

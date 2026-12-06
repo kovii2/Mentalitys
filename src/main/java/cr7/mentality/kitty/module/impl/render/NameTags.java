@@ -45,12 +45,12 @@ import cr7.mentality.kitty.module.settings.impl.MultiModeSetting;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.MsdfFont;
-import cr7.mentality.auxiliary.render.renders.font.ServerPrefix;
-import cr7.mentality.auxiliary.render.Render2DUtil;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.MsdfFont;
+import cr7.mentality.kitty.render.font.ServerPrefix;
+import cr7.mentality.kitty.render.util.Render2DUtil;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;

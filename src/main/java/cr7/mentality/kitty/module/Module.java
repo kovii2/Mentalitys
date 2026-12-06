@@ -25,6 +25,7 @@ public abstract class Module extends SettingHolder implements EventListener<Even
 
     private boolean expanded;
     private boolean binding;
+    private boolean hidden;
 
     private final Animation expandAnim = new Animation(0.0F, 0.16F);
     private final Animation bindAnim = new Animation(0.0F, 0.14F);

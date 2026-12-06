@@ -1,6 +1,6 @@
 package cr7.mentality.kitty.module.impl.utility;
 
-import cr7.mentality.auxiliary.render.Render3DUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
 import cr7.mentality.enjoy.RenderExtend;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render2DEvent;

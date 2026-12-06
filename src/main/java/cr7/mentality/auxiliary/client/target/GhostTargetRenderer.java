@@ -4,9 +4,9 @@ import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import cr7.mentality.auxiliary.math.anim.EaseAnimation;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.world.particles.ParticlesWorldRenderer;
-import cr7.mentality.auxiliary.render.world.particles.ParticlesWorldRenderer.Sprite;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.auxiliary.render.impl.particles.ParticlesWorldRenderer;
+import cr7.mentality.auxiliary.render.impl.particles.ParticlesWorldRenderer.Sprite;
 
 import java.util.ArrayList;
 import java.util.List;

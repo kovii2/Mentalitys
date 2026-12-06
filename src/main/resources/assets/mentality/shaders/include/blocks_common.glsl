@@ -48,7 +48,6 @@ float fbm(vec3 p) {
     return sum;
 }
 
-// Вариант с ограниченным числом октав: на низком качестве облака считаются заметно дешевле.
 float fbmOctaves(vec3 p, int octaves) {
     float sum = 0.0;
     float amplitude = 0.5;

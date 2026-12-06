@@ -32,57 +32,61 @@ public abstract class SettingHolder {
         return () -> true;
     }
 
-    protected CheckBox checkbox(String name, boolean defaultValue) {
+    public CheckBox checkbox(String name, boolean defaultValue) {
         return register(new CheckBox(name, defaultValue));
     }
 
-    protected TextSetting text(String name, String defaultValue) {
+    public MultiSetting multi(String name, boolean defaultValue) {
+        return register(new MultiSetting(this, name, defaultValue));
+    }
+
+    public TextSetting text(String name, String defaultValue) {
         return register(new TextSetting(name, defaultValue));
     }
 
-    protected SliderSetting slider(String name, float defaultValue, float min, float max, float step) {
+    public SliderSetting slider(String name, float defaultValue, float min, float max, float step) {
         return register(new SliderSetting(name, defaultValue, min, max, step));
     }
 
-    protected ModeSetting mode(String name, String defaultMode, String... modes) {
+    public ModeSetting mode(String name, String defaultMode, String... modes) {
         return register(new ModeSetting(name, defaultMode, modes));
     }
 
-    protected MultiModeSetting multiMode(String name, List<String> defaultActive, String... modes) {
+    public MultiModeSetting multiMode(String name, List<String> defaultActive, String... modes) {
         return register(new MultiModeSetting(name, defaultActive, modes));
     }
 
-    protected MultiModeSetting multiMode(String name, String... modes) {
+    public MultiModeSetting multiMode(String name, String... modes) {
         return register(new MultiModeSetting(name, new ArrayList<>(), modes));
     }
 
-    protected <E extends Enum<E>> EnumSetting<E> enumSetting(String name, E defaultMode) {
+    public <E extends Enum<E>> EnumSetting<E> enumSetting(String name, E defaultMode) {
         return register(new EnumSetting<>(name, defaultMode));
     }
 
     @SafeVarargs
-    protected final <E extends Enum<E>> MultiEnumSetting<E> multiEnum(String name, E... defaultActive) {
+    public final <E extends Enum<E>> MultiEnumSetting<E> multiEnum(String name, E... defaultActive) {
         return register(new MultiEnumSetting<>(name, defaultActive));
     }
 
     @SafeVarargs
-    protected final <E extends Enum<E>> MultiEnumSetting<E> multiEnum(String name, Class<E> clazz, E... defaultActive) {
+    public final <E extends Enum<E>> MultiEnumSetting<E> multiEnum(String name, Class<E> clazz, E... defaultActive) {
         return register(new MultiEnumSetting<>(name, clazz, defaultActive));
     }
 
-    protected BindSetting bind(String name, int defaultKey) {
+    public BindSetting bind(String name, int defaultKey) {
         return register(new BindSetting(name, defaultKey));
     }
 
-    protected ButtonSetting button(String name, Runnable action) {
+    public ButtonSetting button(String name, Runnable action) {
         return register(new ButtonSetting(name, action));
     }
 
-    protected HeaderSetting header(String name) {
+    public HeaderSetting header(String name) {
         return register(new HeaderSetting(name));
     }
 
-    protected ColorSetting color(String name, int defaultColor) {
+    public ColorSetting color(String name, int defaultColor) {
         return register(new ColorSetting(name, defaultColor));
     }
 

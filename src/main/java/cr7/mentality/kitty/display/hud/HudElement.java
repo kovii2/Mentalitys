@@ -3,22 +3,16 @@ package cr7.mentality.kitty.display.hud;
 import com.google.gson.JsonObject;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.kitty.module.settings.SettingHolder;
-import cr7.mentality.kitty.module.settings.impl.choice.Choice;
-import cr7.mentality.kitty.module.settings.impl.choice.ChoiceSetting;
 import lombok.Getter;
 import lombok.Setter;
-import net.minecraft.client.Minecraft;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
+import cr7.mentality.kitty.render.sys2d.Render2D;
 import cr7.mentality.kitty.display.hud.descrimention.HudDraggable;
-import cr7.mentality.kitty.module.settings.Setting;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
-import cr7.mentality.kitty.module.settings.impl.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Getter

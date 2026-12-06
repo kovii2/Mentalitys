@@ -1,6 +1,10 @@
 package cr7.mentality.auxiliary.client.clients;
 
+import cr7.mentality.Client;
 import cr7.mentality.kitty.module.impl.combat.AntiBot;
+import cr7.mentality.kitty.module.impl.combat.AuraModule;
+import cr7.mentality.kitty.module.settings.impl.MultiModeSetting;
+import cr7.mentality.kitty.sosiski.friend.FriendManager;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.world.entity.Entity;
@@ -13,20 +17,17 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
-import cr7.mentality.Client;
-import cr7.mentality.kitty.sosiski.friend.FriendManager;
-import cr7.mentality.kitty.module.impl.combat.AuraModule;
-import cr7.mentality.kitty.module.settings.impl.MultiModeSetting;
 
 import java.util.Comparator;
 
 import static cr7.mentality.IMinecraft.mc;
 
-
 public final class Targets {
 
     @Getter
     private static LivingEntity target;
+    @Getter
+    private static Player crystalTarget;
     @Getter
     @Setter
     private static LivingEntity lastTarget;
@@ -49,7 +50,6 @@ public final class Targets {
         return true;
     }
 
-
     public static boolean isFriend(Player player) {
         if (player == null) return false;
         try {
@@ -61,21 +61,38 @@ public final class Targets {
         return false;
     }
 
+    public static boolean isValidCrystalTarget(Player p, double range) {
+        if (mc.player == null || p == null || p == mc.player) return false;
+        if (!p.isAlive() || p.isDeadOrDying() || p.isRemoved()) return false;
+        if (p.isSpectator() || p.isCreative()) return false;
+        if (mc.player.distanceToSqr(p) > (range * range)) return false;
+        if (isFriend(p)) return false;
+        if (isNaked(p)) return false;
+        if (Client.INSTANCE.moduleManager.getModule(AntiBot.class).isEnabled() && AntiBotUtility.isBoot(p)) return false;
+        return true;
+    }
 
     public static Player findCrystalTarget(double range) {
-        if (mc.player == null || mc.level == null) return null;
+        if (mc.player == null || mc.level == null) {
+            crystalTarget = null;
+            return null;
+        }
 
-        double maxDistSq = range * range;
+        if (target instanceof Player player && isValidCrystalTarget(player, range)) {
+            crystalTarget = player;
+            return crystalTarget;
+        }
 
-        return mc.level.players().stream()
-                .filter(p -> p != mc.player)
-                .filter(p -> p.isAlive() && !p.isDeadOrDying() && !p.isRemoved())
-                .filter(p -> !p.isSpectator() && !p.isCreative())
-                .filter(p -> !isFriend(p))
-                .filter(p -> !isNaked(p))
-                .filter(p -> mc.player.distanceToSqr(p) <= maxDistSq)
+        if (crystalTarget != null && isValidCrystalTarget(crystalTarget, range)) {
+            return crystalTarget;
+        }
+
+        crystalTarget = mc.level.players().stream()
+                .filter(p -> isValidCrystalTarget(p, range))
                 .min(Comparator.comparingDouble(p -> mc.player.distanceToSqr(p)))
                 .orElse(null);
+
+        return crystalTarget;
     }
 
     public static boolean isValidTarget(Entity entity, double range, MultiModeSetting filter) {
@@ -85,13 +102,11 @@ public final class Targets {
 
         if (entity instanceof Player player) {
             if (player.isCreative() || player.isSpectator()) return false;
-            if (Client.INSTANCE.moduleManager.getModule(AntiBot.class).isEnabled() && AntiBotUtility.isBoot(player) ) return false;
+            if (Client.INSTANCE.moduleManager.getModule(AntiBot.class).isEnabled() && AntiBotUtility.isBoot(player)) return false;
             boolean friend = isFriend(player);
             boolean friendsEnabled = filter != null && (filter.isEnabled("Friends") || filter.isEnabled("Друзья"));
 
-            if (friend && !friendsEnabled) {
-                return false;
-            }
+            if (friend && !friendsEnabled) return false;
 
             boolean playersEnabled = filter == null || filter.isEnabled("Players") || filter.isEnabled("Игроки");
             if (!playersEnabled && !friend) return false;
@@ -127,8 +142,6 @@ public final class Targets {
             targetLocked = true;
             return target;
         }
-
-        unlockTarget();
 
         LivingEntity bestTarget = null;
         double bestDistSq = rangeSq;
@@ -168,6 +181,7 @@ public final class Targets {
 
     public static void reset() {
         target = null;
+        crystalTarget = null;
         lastTarget = null;
         targetLocked = false;
     }
@@ -179,17 +193,21 @@ public final class Targets {
     }
 
     public static LivingEntity getCurrentTarget() {
-        if (target != null && target.isAlive() && !target.isRemoved()) {
-            return target;
-        }
-
         if (mc.player == null || mc.level == null) return null;
 
         if (Client.INSTANCE != null && Client.INSTANCE.moduleManager != null) {
             AuraModule aura = (AuraModule) Client.INSTANCE.moduleManager.getAuraModule();
-            if (aura != null && aura.isEnabled() && aura.getTarget() != null && aura.getTarget().isAlive()) {
+            if (aura != null && aura.isEnabled() && aura.getTarget() != null && aura.getTarget().isAlive() && !aura.getTarget().isRemoved()) {
                 return aura.getTarget();
             }
+        }
+
+        if (target != null && target.isAlive() && !target.isRemoved() && !target.isDeadOrDying()) {
+            return target;
+        }
+
+        if (crystalTarget != null && crystalTarget.isAlive() && !crystalTarget.isRemoved() && !crystalTarget.isDeadOrDying()) {
+            return crystalTarget;
         }
 
         return null;

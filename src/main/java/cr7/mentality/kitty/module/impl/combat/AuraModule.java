@@ -3,7 +3,7 @@ package cr7.mentality.kitty.module.impl.combat;
 import cr7.mentality.auxiliary.builder.BuilderPoints;
 import cr7.mentality.auxiliary.client.clients.Targets;
 import cr7.mentality.auxiliary.player.MaceUtility;
-import cr7.mentality.auxiliary.render.world.module.hitmodels.PredictionModel;
+import cr7.mentality.auxiliary.render.impl.module.hitmodels.PredictionModel;
 import cr7.mentality.cc.*;
 import cr7.mentality.cc.utils.AttackHandler;
 import cr7.mentality.cc.utils.PredictUtils;
@@ -39,6 +39,8 @@ public class AuraModule extends Module {
     private final CheckBox throughWalls = checkbox("Through Walls", false);
     private final CheckBox aimThroughWalls = checkbox("Aim Through Walls", false).visible(() -> !throughWalls.get());
     private final CheckBox onlyCrits = checkbox("Only Crits", true);
+
+    private final CheckBox smartCrits = checkbox("Smart Crits", true).visible(onlyCrits::get);
     private final CheckBox pauseEating = checkbox("Pause while Eating", true);
     private final CheckBox predictionModel = checkbox("Prediction Model", true);
 
@@ -71,7 +73,7 @@ public class AuraModule extends Module {
     public void onDisable() {
         target = null;
         predictedElytraPos = null;
-        RotationHandler.disengage(disengageMode.getValue());
+        RotationHandler.disengage(disengageMode.getValue(), RotationHandler.OWNER_AURA);
         AttackHandler.reset();
         Targets.reset();
         this.predictionRenderer.resetPredictionModel();
@@ -121,7 +123,7 @@ public class AuraModule extends Module {
 
             if (target == null) {
                 predictedElytraPos = null;
-                RotationHandler.disengage(disengageMode.getValue());
+                RotationHandler.disengage(disengageMode.getValue(), RotationHandler.OWNER_AURA);
                 AttackHandler.reset();
                 return;
             }
@@ -131,7 +133,7 @@ public class AuraModule extends Module {
 
             if (player().isFallFlying() && target.isFallFlying() && isElytraPredictActive()) {
                 predictedElytraPos = PredictUtils.predict(target);
-                aimPos = predictedElytraPos;
+                aimPos = ElytraTarget.INSTANCE.aimPoint(target);
                 isVisible = true;
             } else {
                 predictedElytraPos = null;
@@ -143,7 +145,7 @@ public class AuraModule extends Module {
                 }
 
                 if (targetPoint == null) {
-                    RotationHandler.disengage(disengageMode.getValue());
+                    RotationHandler.disengage(disengageMode.getValue(), RotationHandler.OWNER_AURA);
                     return;
                 }
 
@@ -159,7 +161,7 @@ public class AuraModule extends Module {
             boolean canAimThroughWalls = this.aimThroughWalls.getValue() || this.throughWalls.getValue();
 
             if (!canAimThroughWalls && !isVisible) {
-                RotationHandler.disengage(disengageMode.getValue());
+                RotationHandler.disengage(disengageMode.getValue(), RotationHandler.OWNER_AURA);
                 return;
             }
 

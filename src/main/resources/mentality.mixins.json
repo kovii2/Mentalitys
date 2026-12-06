@@ -84,7 +84,15 @@
     "render.GuiGraphicsExtractorMixin",
     "render.LevelRendererMixin",
     "render.GameRendererMixin",
-    "render.ItemInHandRendererMixin"
+    "render.ItemInHandRendererMixin",
+    "gui.AbstractButtonMixin",
+    "gui.AbstractWidgetMixin",
+    "gui.CycleButtonMixin",
+    "gui.AbstractSliderButtonMixin",
+    "accessor.CycleButtonAccessor",
+    "accessor.OptionsScreenAccessor",
+    "gui.OptionsScreenRedirectMixin",
+    "gui.OptionsScreenRedirectGuiMixin"
   ],
   "injectors": {
     "defaultRequire": 1

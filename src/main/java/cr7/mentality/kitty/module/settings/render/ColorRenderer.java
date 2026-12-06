@@ -1,15 +1,15 @@
 package cr7.mentality.kitty.module.settings.render;
 
 import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
-import cr7.mentality.kitty.display.mainmenu.popup.ColorPickerModal;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.pupue.ColorPickerModal;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
 import cr7.mentality.kitty.module.settings.impl.ColorSetting;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
 
 
 public class ColorRenderer extends SettingRenderer<ColorSetting> {

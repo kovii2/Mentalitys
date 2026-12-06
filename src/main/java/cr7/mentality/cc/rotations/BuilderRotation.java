@@ -153,6 +153,6 @@ public final class BuilderRotation implements AuraRotation {
             nextYaw = currentYaw + fYaw;
             nextPitch = currentPitch + fPitch;
         }
-        RotationHandler.setRotation(nextYaw,nextPitch,RotationHandler.Priority.NORMAL);
+        RotationHandler.setRotation(new Angle(nextYaw, nextPitch), RotationHandler.Priority.NORMAL, RotationHandler.OWNER_AURA);
     }
 }

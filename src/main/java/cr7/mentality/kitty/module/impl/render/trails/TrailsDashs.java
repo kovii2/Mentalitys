@@ -9,7 +9,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
-import cr7.mentality.auxiliary.render.Render3DUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
 import cr7.mentality.enjoy.event.Event;
 import cr7.mentality.enjoy.event.list.LevelRenderEvent;
 import cr7.mentality.kitty.module.impl.render.Trails;

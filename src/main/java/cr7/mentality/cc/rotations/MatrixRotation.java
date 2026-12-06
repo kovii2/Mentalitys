@@ -66,6 +66,6 @@ public final class MatrixRotation implements AuraRotation {
         float finalYaw = currentYaw + stepYaw;
         float finalPitch = Mth.clamp(currentPitch + stepPitch, -90.0F, 90.0F);
 
-        RotationHandler.setRotation(finalYaw, finalPitch);
+        RotationHandler.setRotation(new Angle(finalYaw, finalPitch), RotationHandler.OWNER_AURA);
     }
 }

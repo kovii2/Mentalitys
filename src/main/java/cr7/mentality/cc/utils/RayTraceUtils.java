@@ -22,10 +22,7 @@ import static cr7.mentality.IMinecraft.mc;
 
 
 public final class RayTraceUtils {
-
     private RayTraceUtils() {}
-
-
     public static Vec3 getLookVec(float yaw, float pitch) {
         float f = pitch * ((float) Math.PI / 180F);
         float f1 = -yaw * ((float) Math.PI / 180F);
@@ -56,6 +53,13 @@ public final class RayTraceUtils {
         AABB box = new AABB(pos);
         return box.clip(eyes, reachVec).isPresent();
     }
+    public static boolean canSeeHitVec(Vec3 hitVec, BlockPos pos) {
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 dir = eye.subtract(hitVec).normalize().scale(0.01);
+        Vec3 testVec = hitVec.add(dir);
+        BlockHitResult ray = mc.level.clip(new ClipContext(eye, testVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
+        return ray.getType() == BlockHitResult.Type.MISS || ray.getBlockPos().equals(pos);
+    }
     public static Entity getTargetEntity(double distance) {
         if (mc.player == null || mc.level == null) return null;
 
@@ -69,7 +73,6 @@ public final class RayTraceUtils {
         Vec3 lookVec = mc.player.getViewVector(1.0f);
         Vec3 endPos = eyePos.add(lookVec.scale(distance));
         AABB box = mc.player.getBoundingBox().expandTowards(lookVec.scale(distance)).inflate(1.0);
-
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(
                 mc.player, eyePos, endPos, box,
                 e -> e instanceof Player && !e.isSpectator() && e.isAlive() && e != mc.player,
@@ -78,49 +81,28 @@ public final class RayTraceUtils {
 
         return hit != null ? hit.getEntity() : null;
     }
-    public static boolean isLookingAt(Entity target, double maxRange, float yaw, float pitch) {
-        if (mc.player == null || target == null) return false;
 
-        Vec3 eyes = mc.player.getEyePosition();
-        Vec3 look = getLookVec(yaw, pitch);
-        Vec3 reachVec = eyes.add(look.scale(maxRange));
-        BlockHitResult blockHit = mc.level.clip(new ClipContext(
-                eyes, reachVec,
-                ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE,
-                mc.player
-        ));
-
-        double maxEntityDistSq = maxRange * maxRange;
-        if (blockHit.getType() != HitResult.Type.MISS) {
-            maxEntityDistSq = eyes.distanceToSqr(blockHit.getLocation());
-        }
-
-        AABB box = target.getBoundingBox().inflate(target.getPickRadius() + 0.05);
-        Optional<Vec3> hit = box.clip(eyes, reachVec);
-
-        if (hit.isPresent()) {
-            return eyes.distanceToSqr(hit.get()) <= maxEntityDistSq;
-        }
-
-        return false;
-    }
-    public static Pair<RotationData, Direction> getBestVisibleFace(BlockPos pos, Player player, boolean walls) {
-        Vec3 eyes = player.getEyePosition();
-        for (Direction dir : Direction.values()) {
-            Vec3 hitVec = getHitVec(pos, dir);
-            if (walls || RayTraceUtils.canSeePoint(eyes, hitVec)) {
-                return Pair.of(new RotationData(hitVec, eyes), dir);
-            }
-        }
-        return Pair.of(new RotationData(Vec3.atCenterOf(pos), eyes), Direction.UP);
-    }
     public static Vec3 getHitVec(BlockPos pos, Direction face) {
         return Vec3.atCenterOf(pos).add(
                 face.getStepX() * 0.49,
                 face.getStepY() * 0.49,
                 face.getStepZ() * 0.49
         );
+    }
+    public static boolean isLookingAt(Entity target, double maxRange, float yaw, float pitch) {
+        if (mc.player == null || mc.level == null || target == null) return false;
+        Vec3 eyes = mc.player.getEyePosition();
+        AABB box = target.getBoundingBox();
+        if (box.contains(eyes)) return true;
+        Vec3 look = getLookVec(yaw, pitch);
+        Vec3 reachVec = eyes.add(look.scale(maxRange + 2.0D));
+        AABB pickBox = box.inflate(target.getPickRadius() + 0.03D);
+        Optional<Vec3> hit = pickBox.clip(eyes, reachVec);
+        if (hit.isEmpty()) return false;
+        Vec3 hitVec = hit.get();
+        BlockHitResult blockHit = mc.level.clip(new ClipContext(eyes, hitVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
+        if (blockHit.getType() == HitResult.Type.MISS) return true;
+        return blockHit.getLocation().distanceToSqr(eyes) >= eyes.distanceToSqr(hitVec) - 0.01D;
     }
 
     public static boolean isEntityBlocking(AABB box) {
@@ -130,12 +112,7 @@ public final class RayTraceUtils {
     }
     public static boolean canSeePoint(Vec3 from, Vec3 to) {
         if (mc.level == null) return false;
-        HitResult hit = mc.level.clip(new ClipContext(
-                from, to,
-                ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE,
-                mc.player
-        ));
+        HitResult hit = mc.level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
         return hit.getType() == HitResult.Type.MISS;
     }
 }

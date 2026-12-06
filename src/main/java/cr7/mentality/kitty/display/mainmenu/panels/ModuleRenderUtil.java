@@ -2,10 +2,11 @@ package cr7.mentality.kitty.display.mainmenu.panels;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,8 +14,27 @@ import java.util.List;
 
 public final class ModuleRenderUtil {
 
+    private static List<SettingRenderer<?>> visibleRenderers(Module module) {
+        List<SettingRenderer<?>> out = new ArrayList<>();
+        for (SettingRenderer<?> sr : module.getSettingRenderers()) {
+            if (!sr.getSetting().isListHidden()) {
+                out.add(sr);
+            }
+        }
+        return out;
+    }
+
     public static float getSettingsTotalHeight(Module module) {
-        return getSettingsTotalHeight(module.getSettingRenderers());
+        float total = 0.0F;
+        for (SettingRenderer<?> sr : module.getSettingRenderers()) {
+            if (sr.getSetting().isListHidden()) continue;
+            sr.updateVisibility();
+            float h = sr.getHeight();
+            if (h > 0.1F) {
+                total += h + 2.0F;
+            }
+        }
+        return total;
     }
 
     public static float getSettingsTotalHeight(List<SettingRenderer<?>> renderers) {
@@ -30,7 +50,21 @@ public final class ModuleRenderUtil {
     }
 
     public static float renderSettingsList(Module module, float x, float startY, float width, int mouseX, int mouseY, float alpha) {
-        return renderSettingsList(module.getSettingRenderers(), x, startY, width, mouseX, mouseY, alpha);
+        boolean bindIcons = module.isEnabled();
+        for (SettingRenderer<?> sr : module.getSettingRenderers()) {
+            sr.setBindIconVisible(bindIcons);
+        }
+        float curY = startY;
+        for (SettingRenderer<?> sr : module.getSettingRenderers()) {
+            if (sr.getSetting().isListHidden()) continue;
+            sr.updateVisibility();
+            float h = sr.getHeight();
+            if (h > 0.1F) {
+                sr.render(x, curY, width, h, mouseX, mouseY, alpha);
+                curY += h + 2.0F;
+            }
+        }
+        return curY;
     }
 
     public static float renderSettingsList(List<SettingRenderer<?>> renderers, float x, float startY, float width, int mouseX, int mouseY, float alpha) {
@@ -46,8 +80,23 @@ public final class ModuleRenderUtil {
         return curY;
     }
 
+    public static boolean scrollSettingsList(Module module, float x, float startY, float width,
+                                             int mouseX, int mouseY, double deltaY) {
+        float curY = startY;
+        for (SettingRenderer<?> sr : module.getSettingRenderers()) {
+            if (sr.getSetting().isListHidden()) continue;
+            sr.updateVisibility();
+            float h = sr.getHeight();
+            if (h > 0.1F) {
+                if (sr.mouseScrolled(mouseX, mouseY, deltaY)) return true;
+                curY += h + 2.0F;
+            }
+        }
+        return false;
+    }
+
     public static boolean clickSettingsList(Module module, float x, float startY, float width, int mouseX, int mouseY, int button, float minY, float maxY) {
-        return clickSettingsList(module.getSettingRenderers(), x, startY, width, mouseX, mouseY, button, minY, maxY);
+        return clickSettingsList(visibleRenderers(module), x, startY, width, mouseX, mouseY, button, minY, maxY);
     }
 
     public static boolean clickSettingsList(List<SettingRenderer<?>> renderers, float x, float startY, float width, int mouseX, int mouseY, int button, float minY, float maxY) {
@@ -58,6 +107,15 @@ public final class ModuleRenderUtil {
             if (h > 0.1F) {
                 boolean mouseInSetting = mouseX >= x && mouseX <= x + width && mouseY >= curY && mouseY <= curY + h;
                 boolean mouseInVisibleArea = mouseY >= minY && mouseY <= maxY;
+
+                if (mouseInVisibleArea && sr.clickBindControls(mouseX, mouseY, button)) {
+                    return true;
+                }
+
+                if (mouseInSetting && mouseInVisibleArea && button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && sr.isBindable()) {
+                    sr.openBindEditor(mouseX, mouseY);
+                    return true;
+                }
 
                 if (mouseInSetting && mouseInVisibleArea) {
                     sr.mouseClicked(mouseX, mouseY, button);

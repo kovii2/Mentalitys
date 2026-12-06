@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.PopEffectRenderer;
+import cr7.mentality.auxiliary.render.impl.module.PopEffectRenderer;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.LevelRenderEvent;
 import cr7.mentality.enjoy.event.list.PacketEvent;

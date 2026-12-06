@@ -7,7 +7,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
-import cr7.mentality.kitty.display.mainmenu.popup.ItemReplacerModal;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.module.ItemReplacerModal;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.ButtonSetting;

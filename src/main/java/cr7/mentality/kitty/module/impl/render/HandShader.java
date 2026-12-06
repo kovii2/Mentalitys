@@ -2,15 +2,11 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.kitty.module.settings.impl.*;
 import lombok.Getter;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.ItemStack;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
-import cr7.mentality.auxiliary.client.clients.ItemColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.renders.hands.men.HandShaderRenderer;
+import cr7.mentality.auxiliary.render.impl.HandShaderRenderer;
 
 import java.util.List;
 
@@ -93,25 +89,11 @@ public final class HandShader extends Module {
     }
 
     public int getLeftGlowColor() {
-        int fallback = getBaseColor();
-        if (!this.itemColor.getValue()) return fallback;
-
-        if (mc.player == null) return fallback;
-
-        boolean isMainRight = mc.player.getMainArm() == HumanoidArm.RIGHT;
-        ItemStack leftStack = isMainRight ? mc.player.getItemInHand(InteractionHand.OFF_HAND) : mc.player.getItemInHand(InteractionHand.MAIN_HAND);
-        return ItemColorUtil.getItemColor(leftStack, fallback);
+        return getBaseColor();
     }
 
     public int getRightGlowColor() {
-        int fallback = getBaseColor();
-        if (!this.itemColor.getValue()) return fallback;
-
-        if (mc.player == null) return fallback;
-
-        boolean isMainRight = mc.player.getMainArm() == HumanoidArm.RIGHT;
-        ItemStack rightStack = isMainRight ? mc.player.getItemInHand(InteractionHand.MAIN_HAND) : mc.player.getItemInHand(InteractionHand.OFF_HAND);
-        return ItemColorUtil.getItemColor(rightStack, fallback);
+        return getBaseColor();
     }
 
     public boolean hasFill() {

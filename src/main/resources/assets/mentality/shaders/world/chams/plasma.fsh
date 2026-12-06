@@ -6,7 +6,7 @@ in vec3 localPos;
 out vec4 finalColor;
 
 layout(std140) uniform BlockHighLightStyle {
-    vec4 Tint;     // rgb: цвет, a: альфа
+    vec4 Tint;
     vec4 Params;   // x: cubeSize, y: cubeGap, z: time, w: intensity
 };
 

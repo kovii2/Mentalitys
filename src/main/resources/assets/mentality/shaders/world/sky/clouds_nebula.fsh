@@ -16,8 +16,6 @@ void main() {
     vec3 direction = skyDirection(uv);
     float time = SkyParams.x * SkyParams.z;
     int quality = int(SkyTexel.z + 0.5);
-    // Каждый fbm — 6 октав value-noise; на Low урезаем и октавы, и число вызовов
-    // (у туманности их 6, поэтому именно она тяжелее остальных режимов).
     int octaves = quality <= 0 ? 3 : (quality >= 2 ? 8 : 6);
     vec3 position = direction * 2.2;
     vec3 warp = vec3(

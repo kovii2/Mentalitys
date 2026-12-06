@@ -76,7 +76,7 @@ public final class FuntimeRotation implements AuraRotation {
         float finalYaw = currentYaw + stepYaw;
         float finalPitch = Mth.clamp(currentPitch + stepPitch, -89.5F, 89.5F);
 
-        RotationHandler.setRotation(finalYaw, finalPitch);
+        RotationHandler.setRotation(new Angle(finalYaw, finalPitch), RotationHandler.OWNER_AURA);
     }
 
     private void switchRandomMode() {

@@ -2,12 +2,12 @@ package cr7.mentality.kitty.module.impl.render;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
 import cr7.mentality.auxiliary.render.Render3D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.MsdfFont;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.MsdfFont;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.enjoy.event.list.Render3DEvent;
@@ -139,7 +139,7 @@ public final class Predictions extends Module {
 
         if (this.drawTrail.getValue() && !activeTrajectories.isEmpty()) {
             boolean passThrough = this.throughWalls.getValue();
-            float width = 0.007F;
+            float width = 1.3F;
             for (TrajectoryData traj : activeTrajectories) {
                 if (traj.points != null && traj.points.size() > 1) {
                     Render3D.drawTrajectory(traj.points, ColorUtil.WHITE, width, passThrough);

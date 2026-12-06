@@ -1,5 +1,7 @@
 package cr7.mentality.kitty.module.impl.combat;
 
+import cr7.mentality.auxiliary.client.KeyCheck;
+import cr7.mentality.auxiliary.client.persiki.KeyUtil;
 import cr7.mentality.auxiliary.network.NetworkUtils;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.PacketEvent;
@@ -543,7 +545,7 @@ public final class AutoTotem extends Module {
         boolean wasSprinting = player.isSprinting();
         NetworkUtils.sendInputPacket(false, false, false, false, false, false, false);
         if (wasSprinting && mc.getConnection() != null) {
-            mc.getConnection().send(new ServerboundPlayerCommandPacket(player, ServerboundPlayerCommandPacket.Action.STOP_SPRINTING));
+               mc.getConnection().send(new ServerboundPlayerCommandPacket(player, ServerboundPlayerCommandPacket.Action.STOP_SPRINTING));
         }
 
         mc.gameMode.handleContainerInput(player.inventoryMenu.containerId, containerSlot, button, ContainerInput.SWAP, player);

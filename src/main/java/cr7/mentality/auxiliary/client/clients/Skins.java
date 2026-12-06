@@ -21,6 +21,7 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.network.NetworkUtils;
 import lombok.Generated;
+import lombok.experimental.UtilityClass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -29,12 +30,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.entity.player.PlayerSkin;
 
+@UtilityClass
 public final class Skins implements IMinecraft {
-    public static final int MAX_NAMES = 512;
-    public static final int MAX_PENDING = 64;
-    public static final long RETRY_DELAY_MS = 300000L;
 
-    public final IdentityHashMap<GpuTextureView, Integer> borrowed = new IdentityHashMap<>();
     public static final Map<String, Identifier> CACHE = new ConcurrentHashMap<>();
     public static final Map<String, Boolean> SLIM = new ConcurrentHashMap<>();
     public static final Map<Identifier, byte[]> ALPHA_MASKS = new ConcurrentHashMap<>();
@@ -78,14 +76,6 @@ public final class Skins implements IMinecraft {
         }
     }
 
-    public int getSkinGlId(String name) {
-        try {
-            AbstractTexture texture = mc.getTextureManager().getTexture(getSkin(name));
-            return id(texture);
-        } catch (Exception var2) {
-            return -1;
-        }
-    }
 
     public static boolean isSlim(String name) {
         return SLIM.getOrDefault(name.toLowerCase(Locale.ROOT), DefaultPlayerSkin.get(NetworkUtils.offlineUUID(name)).model().name().equals("SLIM"));
@@ -240,7 +230,7 @@ public final class Skins implements IMinecraft {
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(5000);
             connection.setReadTimeout(5000);
-            connection.setRequestProperty("User-Agent", "Javelin/26.1.2");
+            connection.setRequestProperty("User-Agent", "Papus");
             if (connection.getResponseCode() != 200) {
                 connection.disconnect();
                 return null;
@@ -271,17 +261,6 @@ public final class Skins implements IMinecraft {
             return null;
         }
     }
-    public static int id(AbstractTexture texture) {
-        if (texture == null || texture.getTextureView() == null) {
-            return -1;
-        } else {
-            return texture.getTexture() instanceof GlTexture gl ? gl.glId() : -1;
-        }
-    }
 
 
-    @Generated
-    public Skins() {
-        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
-    }
 }

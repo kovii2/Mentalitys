@@ -1,5 +1,6 @@
 package cr7.mentality.kitty.module.impl.movement;
 
+import cr7.mentality.kitty.module.impl.movement.grimglide.GrimGlides;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,8 +11,6 @@ import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.mixin.accessor.LivingEntityAccessor;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
-import cr7.mentality.kitty.module.impl.movement.grimglide.GrimGlideNew;
-import cr7.mentality.kitty.module.impl.movement.grimglide.GrimGlideOld;
 import cr7.mentality.kitty.module.settings.impl.choice.ChoiceSetting;
 
 
@@ -24,8 +23,7 @@ public final class GrimGlide extends Module {
     private static final double LOOK_FACTOR = 0.1;
     private static final double YAW_PUSH = 0.09F;
     public final ChoiceSetting mode = choiceSetting("Режим",
-            new GrimGlideNew(),
-            new GrimGlideOld()
+            new GrimGlides()
     );
 
     public GrimGlide() {

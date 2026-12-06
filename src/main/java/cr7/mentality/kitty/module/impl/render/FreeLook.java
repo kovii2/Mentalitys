@@ -1,5 +1,6 @@
 package cr7.mentality.kitty.module.impl.render;
 
+import cr7.mentality.auxiliary.client.persiki.KeyUtil;
 import cr7.mentality.cc.RotationHandler;
 import net.minecraft.client.CameraType;
 import net.minecraft.util.Mth;
@@ -14,59 +15,28 @@ public class FreeLook extends Module {
 
     public static FreeLook INSTANCE;
 
-    public final ModeSetting mode = mode("Mode activity", "Hold", "Hold", "Toggle");
-    public final BindSetting bind = bind("Bind", GLFW.GLFW_KEY_V);
 
     public static float cameraYaw = 0.0F;
     public static float cameraPitch = 0.0F;
 
     private boolean active = false;
-    private boolean wasKeyPressed = false;
     private CameraType previousCameraType = CameraType.FIRST_PERSON;
 
     public FreeLook() {
         super("FreeLook", "Свободный обзор камеры", Category.RENDER);sub("Cosmetic");
         INSTANCE = this;
     }
-
-    public void update() {
+    @Override
+    public void onEnable(){
         if (screen()!= null ||mc.player == null || mc.getWindow() == null) {
             if (active) stopFreeLook();
             return;
         }
-
-        if (!isEnabled() || !bind.isBound()) {
-            if (active) stopFreeLook();
-            return;
-        }
-
-        long windowHandle = mc.getWindow().handle();
-        int keyCode = bind.get(0);
-        boolean isDown = isKeyDown(windowHandle, keyCode);
-
-        boolean isHold = mode.is("Hold");
-
-        if (isHold) {
-            if (isDown && !active) {
-                startFreeLook();
-            } else if (!isDown && active) {
-                stopFreeLook();
-            }
-        } else {
-            if (isDown) {
-                if (!wasKeyPressed) {
-                    if (active) {
-                        stopFreeLook();
-                    } else {
-                        startFreeLook();
-                    }
-                }
-                wasKeyPressed = true;
-            } else {
-                wasKeyPressed = false;
-            }
+        if( !active){
+            startFreeLook();
         }
     }
+
 
     public void startFreeLook() {
         if (screen()!= null ||   active || mc.player == null) return;
@@ -111,16 +81,7 @@ public class FreeLook extends Module {
     @Override
     protected void onDisable() {
         stopFreeLook();
-        wasKeyPressed = false;
     }
 
-    private boolean isKeyDown(long windowHandle, int code) {
-        if (BindSetting.isMouse(code)) {
-            int button = BindSetting.rawButton(code);
-            return GLFW.glfwGetMouseButton(windowHandle, button) == GLFW.GLFW_PRESS;
-        } else if (BindSetting.isKeyboard(code)) {
-            return GLFW.glfwGetKey(windowHandle, code) == GLFW.GLFW_PRESS;
-        }
-        return false;
-    }
+
 }

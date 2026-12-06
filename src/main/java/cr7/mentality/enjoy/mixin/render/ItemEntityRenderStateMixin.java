@@ -3,7 +3,7 @@ package cr7.mentality.enjoy.mixin.render;
 import net.minecraft.client.renderer.entity.state.ItemEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import cr7.mentality.auxiliary.render.world.module.IItemPhysicsState;
+import cr7.mentality.auxiliary.render.state.IItemPhysicsState;
 
 
 @Mixin(ItemEntityRenderState.class)

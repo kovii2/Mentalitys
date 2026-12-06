@@ -15,10 +15,10 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3x2fStack;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.world.GlowUtil;
-import cr7.mentality.auxiliary.render.world.particles.ParticleWorldRenderer;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.auxiliary.render.impl.GlowUtil;
+import cr7.mentality.auxiliary.render.impl.particles.ParticleWorldRenderer;
 import cr7.mentality.cc.utils.PredictUtils;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
@@ -29,6 +29,7 @@ import cr7.mentality.kitty.module.settings.impl.CheckBox;
 import cr7.mentality.kitty.module.settings.impl.ColorSetting;
 import cr7.mentality.kitty.module.settings.impl.ModeSetting;
 import cr7.mentality.kitty.module.settings.impl.MultiModeSetting;
+import cr7.mentality.kitty.module.settings.impl.MultiSetting;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
 
 import java.util.ArrayList;
@@ -43,54 +44,62 @@ public final class WorldParticles extends Module {
     private static final Identifier SAKURA_FLOWER_TEXTURE = Identifier.fromNamespaceAndPath("mentality", "images/world/pt/flower.png");
     private static final Identifier SAKURA_LEAF_TEXTURE = Identifier.fromNamespaceAndPath("mentality", "images/world/pt/listoc.png");
 
-    public final CheckBox themecolor = checkbox("Цвет от темы", true);
-    public final CheckBox randomColor = checkbox("Случайные цвета", false).visible(() -> !themecolor.getValue());
-    public final ColorSetting customColor = color("Цвет", ColorUtil.rgba(255, 120, 180, 255)).visible(() -> !themecolor.getValue() && !randomColor.getValue());
+    public final MultiSetting colors = multi("Цвет", true);
+    public final CheckBox themecolor = colors.checkbox("Цвет от темы", true);
+    public final CheckBox randomColor = colors.checkbox("Случайные цвета", false).visible(() -> !themecolor.getValue());
+    public final ColorSetting customColor = colors.color("Цвет", ColorUtil.rgba(255, 120, 180, 255)).visible(() -> !themecolor.getValue() && !randomColor.getValue());
 
     public final MultiModeSetting modes = multiMode(
             "Режимы", List.of("Glow", "Сакура"),
             "Кубики", "Светлячки", "Glow", "Текстурные", "Сакура");
 
-    public final SliderSetting fireflyCount = slider("Количество светлячков", 25.0F, 5.0F, 80.0F, 1.0F).visible(() -> modes.isEnabled("Светлячки"));
-    public final SliderSetting count = slider("Count", 35.0F, 5.0F, 100.0F, 1.0F).visible(() -> modes.isEnabled("Кубики"));
-    public final SliderSetting radius = slider("Radius", 8.0F, 3.0F, 20.0F, 1.0F).visible(() -> modes.isEnabled("Кубики"));
-    public final SliderSetting size = slider("Size", 0.35f, 0.10f, 1.0f, 0.05f).visible(() -> modes.isEnabled("Кубики"));
-    public final SliderSetting lifetime = slider("Lifetime", 5.0F, 2.0F, 15.0F, 0.5F).visible(() -> modes.isEnabled("Кубики"));
-    public final CheckBox glow = checkbox("Glow Aura", true).visible(() -> modes.isEnabled("Кубики"));
-    public final CheckBox innerGlow = checkbox("Inner Core Glow", true).visible(() -> modes.isEnabled("Кубики"));
-    public final CheckBox diagonals = checkbox("Inner Diagonals", true).visible(() -> modes.isEnabled("Кубики"));
-    public final CheckBox cornerEdges = checkbox("Corner Brackets", true).visible(() -> modes.isEnabled("Кубики"));
+    public final MultiSetting fireflies = multi("Светлячки", true).visible(() -> modes.isEnabled("Светлячки"));
+    public final SliderSetting fireflyCount = fireflies.slider("Количество светлячков", 25.0F, 5.0F, 80.0F, 1.0F).visible(() -> modes.isEnabled("Светлячки"));
 
-    public final SliderSetting glowCount = slider("Количество Glow", 45.0F, 5.0F, 120.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
-    public final SliderSetting glowRadius = slider("Радиус Glow", 12.0F, 3.0F, 25.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
-    public final SliderSetting glowSize = slider("Размер Glow", 24.0F, 8.0F, 65.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
-    public final SliderSetting glowLifetime = slider("Время жизни Glow", 3.2F, 1.0F, 10.0F, 0.5F).visible(() -> modes.isEnabled("Glow"));
-    public final SliderSetting glowRiseHeight = slider("Высота подъема", 0.75F, 0.1F, 2.5F, 0.05F).visible(() -> modes.isEnabled("Glow"));
-    public final SliderSetting glowBrightness = slider("Яркость цвета", 1.2F, 0.8F, 2.5F, 0.1F).visible(() -> modes.isEnabled("Glow"));
+    public final MultiSetting cubes = multi("Кубики", true).visible(() -> modes.isEnabled("Кубики"));
+    public final SliderSetting count = cubes.slider("Count", 35.0F, 5.0F, 100.0F, 1.0F).visible(() -> modes.isEnabled("Кубики"));
+    public final SliderSetting radius = cubes.slider("Radius", 8.0F, 3.0F, 20.0F, 1.0F).visible(() -> modes.isEnabled("Кубики"));
+    public final SliderSetting size = cubes.slider("Size", 0.35f, 0.10f, 1.0f, 0.05f).visible(() -> modes.isEnabled("Кубики"));
+    public final SliderSetting lifetime = cubes.slider("Lifetime", 5.0F, 2.0F, 15.0F, 0.5F).visible(() -> modes.isEnabled("Кубики"));
+    public final CheckBox glow = cubes.checkbox("Glow Aura", true).visible(() -> modes.isEnabled("Кубики"));
+    public final CheckBox innerGlow = cubes.checkbox("Inner Core Glow", true).visible(() -> modes.isEnabled("Кубики"));
+    public final CheckBox diagonals = cubes.checkbox("Inner Diagonals", true).visible(() -> modes.isEnabled("Кубики"));
+    public final CheckBox cornerEdges = cubes.checkbox("Corner Brackets", true).visible(() -> modes.isEnabled("Кубики"));
 
-    public final MultiModeSetting textureTypes = multiMode(
+    public final MultiSetting glowGroup = multi("Glow", true).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowCount = glowGroup.slider("Количество Glow", 45.0F, 5.0F, 120.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowRadius = glowGroup.slider("Радиус Glow", 12.0F, 3.0F, 25.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowSize = glowGroup.slider("Размер Glow", 24.0F, 8.0F, 65.0F, 1.0F).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowLifetime = glowGroup.slider("Время жизни Glow", 3.2F, 1.0F, 10.0F, 0.5F).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowRiseHeight = glowGroup.slider("Высота подъема", 0.75F, 0.1F, 2.5F, 0.05F).visible(() -> modes.isEnabled("Glow"));
+    public final SliderSetting glowBrightness = glowGroup.slider("Яркость цвета", 1.2F, 0.8F, 2.5F, 0.1F).visible(() -> modes.isEnabled("Glow"));
+
+    public final MultiSetting textures = multi("Текстурные", true).visible(() -> modes.isEnabled("Текстурные"));
+    public final MultiModeSetting textureTypes = textures.multiMode(
             "Текстуры", List.of("Star", "Sakura"),
             "Star", "Heart", "Genshin", "Crown", "Dollar", "Sakura", "Cross",
             "CubeBlast", "Lightning", "Line", "Rhombus", "Snowflake", "Triangle").visible(() -> modes.isEnabled("Текстурные"));
-    public final ModeSetting flightMode = mode("Полет частиц", "Вихрь", "Дождь", "Вихрь").visible(() -> modes.isEnabled("Текстурные"));
-    public final SliderSetting flightSpeed = slider("Скорость полета", 1.3F, 0.2F, 4.0F, 0.1F).visible(() -> modes.isEnabled("Текстурные"));
-    public final SliderSetting texCount = slider("Количество частиц", 110.0F, 20.0F, 250.0F, 5.0F).visible(() -> modes.isEnabled("Текстурные"));
-    public final SliderSetting texRadius = slider("Радиус текстур", 30.0F, 10.0F, 55.0F, 1.0F).visible(() -> modes.isEnabled("Текстурные"));
-    public final SliderSetting texSize = slider("Размер текстур", 20.0F, 8.0F, 50.0F, 1.0F).visible(() -> modes.isEnabled("Текстурные"));
-    public final SliderSetting texLifetime = slider("Время жизни текстур", 5.5F, 2.0F, 12.0F, 0.5F).visible(() -> modes.isEnabled("Текстурные"));
-    public final ModeSetting texGlow = mode("Свечение", "Оба", "Оба", "Bloom", "Sample", "Выкл").visible(() -> modes.isEnabled("Текстурные"));
-    public final CheckBox texPhysics = checkbox("Физика столкновений", true).visible(() -> modes.isEnabled("Текстурные"));
+    public final ModeSetting flightMode = textures.mode("Полет частиц", "Вихрь", "Дождь", "Вихрь").visible(() -> modes.isEnabled("Текстурные"));
+    public final SliderSetting flightSpeed = textures.slider("Скорость полета", 1.3F, 0.2F, 4.0F, 0.1F).visible(() -> modes.isEnabled("Текстурные"));
+    public final SliderSetting texCount = textures.slider("Количество частиц", 110.0F, 20.0F, 250.0F, 5.0F).visible(() -> modes.isEnabled("Текстурные"));
+    public final SliderSetting texRadius = textures.slider("Радиус текстур", 30.0F, 10.0F, 55.0F, 1.0F).visible(() -> modes.isEnabled("Текстурные"));
+    public final SliderSetting texSize = textures.slider("Размер текстур", 20.0F, 8.0F, 50.0F, 1.0F).visible(() -> modes.isEnabled("Текстурные"));
+    public final SliderSetting texLifetime = textures.slider("Время жизни текстур", 5.5F, 2.0F, 12.0F, 0.5F).visible(() -> modes.isEnabled("Текстурные"));
+    public final ModeSetting texGlow = textures.mode("Свечение", "Оба", "Оба", "Bloom", "Sample", "Выкл").visible(() -> modes.isEnabled("Текстурные"));
+    public final CheckBox texPhysics = textures.checkbox("Физика столкновений", true).visible(() -> modes.isEnabled("Текстурные"));
 
-    public final SliderSetting sakuraCount = slider("Количество лепестков", 85.0F, 15.0F, 250.0F, 5.0F).visible(() -> modes.isEnabled("Сакура"));
-    public final SliderSetting sakuraRadius = slider("Радиус сакуры", 26.0F, 8.0F, 50.0F, 1.0F).visible(() -> modes.isEnabled("Сакура"));
-    public final SliderSetting sakuraSize = slider("Размер сакуры", 18.0F, 8.0F, 42.0F, 1.0F).visible(() -> modes.isEnabled("Сакура"));
-    public final SliderSetting sakuraSpeed = slider("Скорость падения", 1.1F, 0.3F, 3.0F, 0.1F).visible(() -> modes.isEnabled("Сакура"));
-    public final SliderSetting sakuraWind = slider("Сила ветра", 1.4F, 0.0F, 4.0F, 0.1F).visible(() -> modes.isEnabled("Сакура"));
-    public final CheckBox sakuraPhysics = checkbox("Физика Сакуры", true).visible(() -> modes.isEnabled("Сакура"));
-    public final CheckBox sakuraNaturalColor = checkbox("Естественный цвет", true).visible(() -> modes.isEnabled("Сакура"));
+    public final MultiSetting sakura = multi("Сакура", true).visible(() -> modes.isEnabled("Сакура"));
+    public final SliderSetting sakuraCount = sakura.slider("Количество лепестков", 85.0F, 15.0F, 250.0F, 5.0F).visible(() -> modes.isEnabled("Сакура"));
+    public final SliderSetting sakuraRadius = sakura.slider("Радиус сакуры", 26.0F, 8.0F, 50.0F, 1.0F).visible(() -> modes.isEnabled("Сакура"));
+    public final SliderSetting sakuraSize = sakura.slider("Размер сакуры", 18.0F, 8.0F, 42.0F, 1.0F).visible(() -> modes.isEnabled("Сакура"));
+    public final SliderSetting sakuraSpeed = sakura.slider("Скорость падения", 1.1F, 0.3F, 3.0F, 0.1F).visible(() -> modes.isEnabled("Сакура"));
+    public final SliderSetting sakuraWind = sakura.slider("Сила ветра", 1.4F, 0.0F, 4.0F, 0.1F).visible(() -> modes.isEnabled("Сакура"));
+    public final CheckBox sakuraPhysics = sakura.checkbox("Физика Сакуры", true).visible(() -> modes.isEnabled("Сакура"));
+    public final CheckBox sakuraNaturalColor = sakura.checkbox("Естественный цвет", true).visible(() -> modes.isEnabled("Сакура"));
 
-    public final CheckBox checkBlocks = checkbox("Скрывать за блоками", true);
-    public final CheckBox checkEntities = checkbox("Скрывать за сущностями", true);
+    public final MultiSetting culling = multi("Отсечение", true);
+    public final CheckBox checkBlocks = culling.checkbox("Скрывать за блоками", true);
+    public final CheckBox checkEntities = culling.checkbox("Скрывать за сущностями", true);
 
     private final ParticleWorldRenderer particleWorldRenderer = new ParticleWorldRenderer();
     private int occlusionFrame;
@@ -418,7 +427,7 @@ public final class WorldParticles extends Module {
         float currentRadius = glowRadius.getValue();
         float bBoost = glowBrightness.getValue();
 
-        Vec3 predPos = PredictUtils.realPredict(mc.player);
+        Vec3 predPos = PredictUtils.predict(mc.player);
         boolean isMoving = playerMotion.horizontalDistanceSqr() > 0.004;
 
         int needed = targetCount - glowParticles.size();

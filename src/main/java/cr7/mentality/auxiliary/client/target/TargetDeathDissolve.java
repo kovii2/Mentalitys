@@ -4,8 +4,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import cr7.mentality.auxiliary.render.world.particles.ParticlesWorldRenderer;
-import cr7.mentality.auxiliary.render.world.particles.ParticlesWorldRenderer.Sprite;
+import cr7.mentality.auxiliary.render.impl.particles.ParticlesWorldRenderer;
+import cr7.mentality.auxiliary.render.impl.particles.ParticlesWorldRenderer.Sprite;
 
 import java.util.ArrayList;
 import java.util.Iterator;

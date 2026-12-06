@@ -12,7 +12,8 @@ public final class PacketEvent extends Event {
 
     public enum Type {
         SEND,
-        RECEIVE
+        RECEIVE;
+
     }
 
     private final Type type;

@@ -1,6 +1,6 @@
 package cr7.mentality.kitty.display.mainmenu.tabs;
 
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.display.mainmenu.PanelLapState;
 import cr7.mentality.kitty.display.mainmenu.panels.AutoBuyTabRenderer;
 

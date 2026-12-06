@@ -8,10 +8,9 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.ChamsRenderer;
+import cr7.mentality.auxiliary.render.impl.module.ChamsRenderer;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
-import cr7.mentality.kitty.module.settings.impl.*;
 
 
 public final class Chams extends Module {

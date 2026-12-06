@@ -6,10 +6,10 @@ import net.minecraft.world.item.ItemStack;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 

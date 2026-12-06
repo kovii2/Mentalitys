@@ -137,7 +137,7 @@ public class ElytraHvH extends Module {
             airTicks++;
         }
 
-        target = Targets.findTarget(searchRange.getValue(), targets);
+        target = Targets.findTarget(searchRange.getValue(),targets);
 
         if (target != null && !throughWalls.getValue()) {
             boolean canSee = RayTraceUtils.canSeePoint(player.getEyePosition(), target.getEyePosition())
@@ -385,7 +385,7 @@ public class ElytraHvH extends Module {
 
         targetPitch = Math.max(-30.0f, Math.min(targetPitch, -12.0f));
 
-        RotationHandler.setRotation(targetYaw, targetPitch);
+        RotationHandler.setRotation(new Angle(targetYaw, targetPitch));
     }
 
     private void setupRandomEscape(LocalPlayer player) {

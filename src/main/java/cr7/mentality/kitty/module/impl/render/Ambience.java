@@ -2,78 +2,79 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.cw.ShaderSky;
+import cr7.mentality.auxiliary.render.impl.module.ShaderSky;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.CheckBox;
 import cr7.mentality.kitty.module.settings.impl.ColorSetting;
-import cr7.mentality.kitty.module.settings.impl.HeaderSetting;
 import cr7.mentality.kitty.module.settings.impl.ModeSetting;
+import cr7.mentality.kitty.module.settings.impl.MultiSetting;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
 
 public class Ambience extends Module {
     public static Ambience INSTANCE;
 
     public static final String[] SKY_MODES = new String[]{
-            "Starry Sky", "Nebula", "Plasma", "Caustic"
+            "Starry Sky", "Nebula", "Plasma", "Caustic", "Aurora"
     };
 
-    private final HeaderSetting fogHeader = header("Custom Fog");
-    private final CheckBox customFog = checkbox("Fog", true);
-    private final SliderSetting fogStart = slider("Distance start", 5.0f, 0.0f, 100.0f, 1.0f).visible(customFog::getValue);
-    private final SliderSetting fogEnd = slider("Distance end", 40.0f, 5.0f, 256.0f, 1.0f).visible(customFog::getValue);
-    private final CheckBox themeColor = checkbox("Color Fog from Theme", false).visible(customFog::getValue);
-    private final ColorSetting fogColor = color("Color Fog", 0xFF8A55FF).visible(() -> customFog.getValue() && !themeColor.getValue());
+    private final MultiSetting customFog = multi("Fog", true);
+    private final SliderSetting fogStart = customFog.slider("Distance start", 5.0f, 0.0f, 100.0f, 1.0f);
+    private final SliderSetting fogEnd = customFog.slider("Distance end", 40.0f, 5.0f, 256.0f, 1.0f);
+    private final CheckBox themeColor = customFog.checkbox("Color Fog from Theme", false);
+    private final ColorSetting fogColor = customFog.color("Color Fog", 0xFF8A55FF).visible(() -> !themeColor.getValue());
 
-    private final HeaderSetting volFogHeader = header("Volume Fog");
-    public final CheckBox useVolumetricFog = checkbox("Volume Fog", false);
-    public final CheckBox volFogTheme = checkbox("Color Volume from Theme", true).visible(useVolumetricFog::getValue);
-    public final ColorSetting volFogColor = color("Color Fog", ColorUtil.rgba(255, 100, 180, 255)).visible(() -> useVolumetricFog.getValue() && !volFogTheme.getValue());
-    public final SliderSetting volFogDensity = slider("Density", 0.8f, 0.1f, 1.0f, 0.05f).visible(useVolumetricFog::getValue);
-    public final SliderSetting volFogThickness = slider("Thickness", 0.6f, 0.0f, 1.0f, 0.05f).visible(useVolumetricFog::getValue);
-    public final SliderSetting volFogHeight = slider("Height", 15.0f, 2.0f, 60.0f, 1.0f).visible(useVolumetricFog::getValue);
+    public final MultiSetting useVolumetricFog = multi("Volume Fog", false);
+    public final CheckBox volFogTheme = useVolumetricFog.checkbox("Color Volume from Theme", true);
+    public final ColorSetting volFogColor = useVolumetricFog.color("Color Fog", ColorUtil.rgba(255, 100, 180, 255)).visible(() -> !volFogTheme.getValue());
+    public final SliderSetting volFogDensity = useVolumetricFog.slider("Density", 0.8f, 0.1f, 1.0f, 0.05f);
+    public final SliderSetting volFogThickness = useVolumetricFog.slider("Thickness", 0.6f, 0.0f, 1.0f, 0.05f);
+    public final SliderSetting volFogHeight = useVolumetricFog.slider("Height", 15.0f, 2.0f, 60.0f, 1.0f);
 
-    private final HeaderSetting lightningHeader = header("Lightning");
-    public final CheckBox lightning = checkbox("Lightning", true);
-    public final CheckBox lightningTheme = checkbox("Color Lightning from Theme", false).visible(lightning::getValue);
-    public final ColorSetting lightningColor = color("Color", ColorUtil.rgba(210, 235, 255, 255)).visible(() -> lightning.getValue() && !lightningTheme.getValue());
-    public final SliderSetting lightningFrequency = slider("Frequency", 7.0f, 1.5f, 30.0f, 0.5f).visible(lightning::getValue);
-    public final SliderSetting lightningIntensity = slider("Intensity Lightning", 1.8f, 0.2f, 4.0f, 0.1f).visible(lightning::getValue);
+    public final MultiSetting lightning = multi("Lightning", true);
+    public final CheckBox lightningTheme = lightning.checkbox("Color Lightning from Theme", false);
+    public final ColorSetting lightningColor = lightning.color("Color", ColorUtil.rgba(210, 235, 255, 255)).visible(() -> !lightningTheme.getValue());
+    public final SliderSetting lightningFrequency = lightning.slider("Frequency", 7.0f, 1.5f, 30.0f, 0.5f);
+    public final SliderSetting lightningIntensity = lightning.slider("Intensity Lightning", 1.8f, 0.2f, 4.0f, 0.1f);
 
-    private final HeaderSetting shadrsk = header("Shader Sky");
-    public final CheckBox skys = checkbox("Shader Sky", false);
-    public final ModeSetting custsky = mode("Sky mode", "Starry Sky", SKY_MODES).visible(skys::getValue);
-    public final CheckBox thusm = checkbox("Color Sky from Theme", false).visible(skys::getValue);
+    public final MultiSetting skys = multi("Shader Sky", false);
+    public final ModeSetting custsky = skys.mode("Sky mode", "Starry Sky", SKY_MODES);
+    public final CheckBox thusm = skys.checkbox("Color Sky from Theme", false);
 
-    public final ColorSetting skyColor = color("Sky Color", ColorUtil.rgba(70, 140, 255, 255)).visible(() -> skys.getValue() && !thusm.getValue());
-    public final ColorSetting skySecondaryColor = color("Sky Secondary Color", ColorUtil.rgba(145, 65, 255, 255)).visible(() -> skys.getValue() && !thusm.getValue());
+    public final ColorSetting skyColor = skys.color("Sky Color", ColorUtil.rgba(70, 140, 255, 255)).visible(() -> !thusm.getValue());
+    public final ColorSetting skySecondaryColor = skys.color("Sky Secondary Color", ColorUtil.rgba(145, 65, 255, 255)).visible(() -> !thusm.getValue());
 
-    public final SliderSetting skyScale = slider("Sky Scale", 1.0f, 0.25f, 4.0f, 0.05f).visible(skys::getValue);
-    public final SliderSetting skySpeed = slider("Sky Speed", 0.85f, 0.1f, 4.0f, 0.05f).visible(skys::getValue);
-    public final ModeSetting skyQuality = mode("Quality", "Mid", "Low", "Mid", "Powerful").visible(skys::getValue);
+    public final SliderSetting skyScale = skys.slider("Sky Scale", 1.0f, 0.25f, 4.0f, 0.05f);
+    public final SliderSetting skySpeed = skys.slider("Sky Speed", 0.85f, 0.1f, 4.0f, 0.05f);
+    public final ModeSetting skyQuality = skys.mode("Quality", "Mid", "Low", "Mid", "Powerful");
 
-    private final HeaderSetting saturatin = header("Extract");
-    public final CheckBox sta = checkbox("Saturation", false);
-    public final SliderSetting sts = slider("Intensity satur", 1, -1, 2, 0.05f).visible(sta::getValue);
-    public final CheckBox extr = checkbox("LightMapExtract", false).visible(() -> !skys.get());
-    public final CheckBox themse = checkbox("Color Light for Theme", false).visible(extr::get);
-    public final ColorSetting exts1 = color("Custom 1 color", ColorUtil.WHITE).visible(() -> !themse.get() && extr.get());
-    public final ColorSetting exts2 = color("Custom 2 color", ColorUtil.BLUE).visible(() -> !themse.get() && extr.get());
+    public final MultiSetting sta = multi("Saturation", false);
+    public final SliderSetting sts = sta.slider("Intensity satur", 1, -1, 2, 0.05f);
+    public final MultiSetting extr = multi("LightMapExtract", false).visible(() -> !skys.get());
+    public final CheckBox themse = extr.checkbox("Color Light for Theme", false);
+    public final ColorSetting exts1 = extr.color("Custom 1 color", ColorUtil.WHITE).visible(() -> !themse.get());
+    public final ColorSetting exts2 = extr.color("Custom 2 color", ColorUtil.BLUE).visible(() -> !themse.get());
 
-    private final HeaderSetting pidl = header("Puddles");
-    public final CheckBox puddles = checkbox("Puddles", true);
-    public final SliderSetting puddleCoverage = slider("Puddle Coverage", 0.65F, 0.1F, 1.0F, 0.05F).visible(puddles::getValue);
-    public final SliderSetting puddleWaveSpeed = slider("Wave Speed", 1.2F, 0.1F, 3.0F, 0.1F).visible(puddles::getValue);
-    public final SliderSetting puddleWaveStrength = slider("Wave Ripples", 0.6F, 0.0F, 2.0F, 0.05F).visible(puddles::getValue);
-    public final SliderSetting puddleReflect = slider("Reflectivity", 0.9F, 0.1F, 1.0F, 0.05F).visible(puddles::getValue);
-    public final SliderSetting puddleScale = slider("Puddle Scale", 0.25F, 0.05F, 0.8F, 0.05F).visible(puddles::getValue);
-    public final ModeSetting puddleQuality = mode("Quality", "Mid", "Low", "Mid", "Powerful").visible(puddles::getValue);
+    public final MultiSetting puddles = multi("Puddles", true);
+    public final SliderSetting puddleCoverage = puddles.slider("Puddle Coverage", 0.65F, 0.1F, 1.0F, 0.05F);
+    public final SliderSetting puddleWaveSpeed = puddles.slider("Wave Speed", 1.2F, 0.1F, 3.0F, 0.1F);
+    public final SliderSetting puddleWaveStrength = puddles.slider("Wave Ripples", 0.6F, 0.0F, 2.0F, 0.05F);
+    public final SliderSetting puddleReflect = puddles.slider("Reflectivity", 0.9F, 0.1F, 1.0F, 0.05F);
+    public final SliderSetting puddleScale = puddles.slider("Puddle Scale", 0.25F, 0.05F, 0.8F, 0.05F);
+    public final ModeSetting puddleQuality = puddles.mode("Quality", "Mid", "Low", "Mid", "Powerful");
 
-    private final HeaderSetting timeHeader = header("Time Change");
-    private final CheckBox customTime = checkbox("Time Change", true);
-    private final ModeSetting timeMode = mode("Time", "Day", "Dawn", "Day", "Evening", "Night", "Custom").visible(customTime::getValue);
-    private final SliderSetting timeSlider = slider("Custom Time", 6000.0f, 0.0f, 24000.0f, 500.0f)
-            .visible(() -> customTime.getValue() && timeMode.getValue().equalsIgnoreCase("Custom"));
+    public final MultiSetting winterSnow = multi("Snow", false);
+    public final ModeSetting winterQuality = winterSnow.mode("Quality", "Mid", "Low", "Mid", "Powerful");
+    public final SliderSetting winterHeight = winterSnow.slider("Height", 0.14F, 0.04F, 0.26F, 0.01F);
+    public final SliderSetting winterStrength = winterSnow.slider("Strength", 0.7F, 0.1F, 2.0F, 0.05F);
+    public final SliderSetting winterSpeed = winterSnow.slider("Speed", 1.0F, 0.2F, 3.0F, 0.1F);
+    public final CheckBox winterFootprints = winterSnow.checkbox("Footprints", true);
+    public final ModeSetting winterWeather = winterSnow.mode("Weather", "Snowfall", "Clear", "Snowfall", "Blizzard");
+
+    private final MultiSetting customTime = multi("Time Change", true);
+    private final ModeSetting timeMode = customTime.mode("Time", "Day", "Dawn", "Day", "Evening", "Night", "Custom");
+    private final SliderSetting timeSlider = customTime.slider("Custom Time", 6000.0f, 0.0f, 24000.0f, 500.0f)
+            .visible(() -> timeMode.getValue().equalsIgnoreCase("Custom"));
 
     public Ambience() {
         super("Ambience", "Так же Прекрассно как и песни animegirl88/sekairotten/отравленный", Category.RENDER);
@@ -138,6 +139,38 @@ public class Ambience extends Module {
 
     public boolean isCustomTimeEnabled() {
         return isState() && customTime.getValue();
+    }
+
+    public boolean usesWinter() {
+        return isState() && this.winterSnow.getValue();
+    }
+
+    public float getWinterHeight() {
+        return this.winterHeight.getValue();
+    }
+
+    public float getWinterStrength() {
+        return this.winterStrength.getValue();
+    }
+
+    public float getWinterSpeed() {
+        return this.winterSpeed.getValue();
+    }
+
+    public boolean usesWinterFootprints() {
+        return this.winterFootprints.getValue();
+    }
+
+    public int winterQualityLevel() {
+        return qualityLevel(this.winterQuality.getValue());
+    }
+
+    public int winterWeatherIndex() {
+        return switch (this.winterWeather.getValue().toLowerCase()) {
+            case "snowfall" -> 1;
+            case "blizzard" -> 2;
+            default -> 0;
+        };
     }
 
     public long getCustomDayTime() {

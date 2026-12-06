@@ -3,7 +3,7 @@ package cr7.mentality.enjoy.mixin.render;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import cr7.mentality.auxiliary.render.world.module.IChamsState;
+import cr7.mentality.auxiliary.render.state.IChamsState;
 
 
 @Mixin(LivingEntityRenderState.class)

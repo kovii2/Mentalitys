@@ -48,7 +48,6 @@ float fbm(vec2 p) {
 }
 
 
-// Low — два октавы вместо четырёх, разница в маске луж почти не видна.
 float puddleNoise(vec2 p, int quality) {
     if (quality <= 0) {
         return noise(p) * 0.6667 + noise(p * 2.37) * 0.3333;
@@ -134,7 +133,6 @@ void main() {
 
     int quality = int(PuddleQuality.x + 0.5);
 
-    // Дальние пиксели всё равно полностью затухают — отсекаем их до шумов и трассировки.
     float dist = length(viewPos);
     float distFade = clamp(1.0 - (dist - 48.0) / 64.0, 0.0, 1.0);
     if (distFade <= 0.0) {
@@ -175,8 +173,6 @@ void main() {
 
     vec3 reflectRay = normalize(reflect(viewDir, perturbedViewNormal));
     vec4 ssrHit = vec4(0.0);
-    // Low — SSR не трассируем вообще (только фейковое отражение), Mid — как было,
-    // Powerful — больше шагов и большая дистанция луча.
     if (quality > 0 && reflectRay.z < -0.05) {
         int steps = quality >= 2 ? 64 : 32;
         float distance = quality >= 2 ? 40.0 : 28.0;
@@ -193,8 +189,6 @@ void main() {
     vec3 finalReflection;
     float reflectionMix;
     if (quality <= 0) {
-        // Low: вместо трассировки — один дешёвый тап по кадру выше лужи (небо/стены),
-        // иначе пол просто темнел без всякой имитации отражения.
         vec2 mirrorUv = clamp(uv + vec2(ripples.x * 2.0 + ripples.y * 0.5, -0.06 - 0.10 * NdotV),
                 vec2(0.002), vec2(0.998));
         finalReflection = texture(SceneSampler, mirrorUv).rgb * 1.12;

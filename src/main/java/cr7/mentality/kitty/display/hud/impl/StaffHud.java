@@ -1,18 +1,16 @@
 package cr7.mentality.kitty.display.hud.impl;
 
-import com.google.gson.JsonObject;
 import cr7.mentality.kitty.module.settings.EnumChoice;
 import cr7.mentality.kitty.module.settings.impl.EnumSetting;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.world.level.GameType;
-import org.lwjgl.glfw.GLFW;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.StaffUtils;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
@@ -146,7 +144,7 @@ public final class StaffHud extends HudElement implements IMinecraft {
             float badgeW = 16.0F;
             float badgeH = 8.5F;
             float badgeX = rx + rw - badgeW;
-            float badgeY = ry + (rh - badgeH) / 2.0F;
+            float badgeY = ry + (rh - badgeH) /1.4f;
 
             Render2D.drawRoundedRect(badgeX, badgeY, badgeW, badgeH, 2.0F, ColorUtil.rgba(235, 75, 75, 45));
             Fonts.drawCenteredString(Fonts.SF_MEDIUM, "Spec", badgeX + badgeW / 2.0F, badgeY + 1.2F, 5.5F, ColorUtil.rgba(255, 95, 95, 230));

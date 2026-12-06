@@ -8,8 +8,8 @@ import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
@@ -33,7 +33,7 @@ public final class ArrayListHud extends HudElement implements IMinecraft {
     private final CheckBox renderCategory = checkbox("Render", true);
     private final CheckBox utility = checkbox("util", true);
 
-    private static final float ROW_H = 13.0F;
+    private static final float ROW_H = 13;
     private static final float PADDING_LEFT = 4.5F;
     private static final float PADDING_RIGHT = 5.0F;
     private static final float FONT_SIZE = 7.2F;
@@ -250,8 +250,8 @@ public final class ArrayListHud extends HudElement implements IMinecraft {
             float tTop = (r.ry - listStartY) / listTotalH;
             float tBottom = (r.ry + r.rh - listStartY) / listTotalH;
 
-            int rowTopCol = lerpColor(globalBgTop, globalBgBottom, tTop);
-            int rowBottomCol = lerpColor(globalBgTop, globalBgBottom, tBottom);
+            int rowTopCol = ColorUtil.lerp(globalBgTop, globalBgBottom, tTop);
+            int rowBottomCol = ColorUtil.lerp(globalBgTop, globalBgBottom, tBottom);
 
             Render2D.drawRoundedRectComplex(
                     r.rx, r.ry, r.rw, r.rh,

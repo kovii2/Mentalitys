@@ -16,7 +16,7 @@ public final class SwingAnimation extends Module {
 
     public static SwingAnimation INSTANCE;
 
-    public final ModeSetting mode = mode("Режим", "Smooth", "Smooth", "Block", "BlockHit", "Pander", "StraightDown", "Akrien", "Touch", "Self", "Self2", "Flat", "BlockAttacks");
+    public final ModeSetting mode = mode("Режим", "Smooth", "Smooth", "Block", "BlockHit", "Pander", "StraightDown", "Akrien", "Touch", "Self", "Self2", "Flat", "BlockAttacks","None");
     public final ModeSetting easing = mode("Интерполяция", "QuadInOut", Easings.NAMES);
     public final SliderSetting strength = slider("Сила", 1.0F, 0.1F, 3.0F, 0.05F);
     public final SliderSetting speed = slider("Скорость", 1.0F, 0.2F, 3.0F, 0.05F);

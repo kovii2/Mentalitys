@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.state.ItemEntityRenderState;
 import net.minecraft.world.phys.AABB;
-import cr7.mentality.auxiliary.render.world.module.IItemPhysicsState;
+import cr7.mentality.auxiliary.render.state.IItemPhysicsState;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.CheckBox;

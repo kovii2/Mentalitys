@@ -7,9 +7,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import cr7.mentality.auxiliary.render.pipline.Pipelines;
-import cr7.mentality.auxiliary.render.world.particles.ParticleSpawn;
-import cr7.mentality.auxiliary.render.pipline.PiplinePost;
+import cr7.mentality.kitty.render.Pipelines;
+import cr7.mentality.auxiliary.render.impl.particles.ParticleSpawn;
+import cr7.mentality.auxiliary.render.impl.PiplinePost;
 
 @Mixin(RenderPipelines.class)
 public abstract class RenderPipelinesMixin {
@@ -55,9 +55,14 @@ public abstract class RenderPipelinesMixin {
         register(PiplinePost.WORLD_SKY_CAUSTIC);
         register(PiplinePost.WORLD_SKY_NEBULA);
         register(PiplinePost.WORLD_SKY_PLASMA);
+        register(PiplinePost.WORLD_SKY_CLOUDS_AURORA);
+        register(PiplinePost.WORLD_SKY_AURORA);
         register(PiplinePost.WORLD_VOLUMETRIC_FOG);
         register(PiplinePost.WORLD_LIGHTNING);
         register(PiplinePost.WORLD_SATURATION);
         register(PiplinePost.WORLD_PUDDLES);
+        register(PiplinePost.WORLD_WINTER);
+        register(PiplinePost.WORLD_SNOW);
+        register(PiplinePost.WORLD_SNOW_FLAKE);
     }
 }

@@ -1,5 +1,6 @@
 package cr7.mentality.cc.rotations;
 
+import cr7.mentality.cc.Angle;
 import cr7.mentality.cc.AuraRotation;
 import cr7.mentality.cc.RotationHandler;
 import net.minecraft.client.player.LocalPlayer;
@@ -65,6 +66,6 @@ public final class Sosiski implements AuraRotation {
         pitchVelocity *= 0.82f;
         float finalYaw = currentYaw + stepYaw;
         float finalPitch = Mth.clamp(currentPitch + stepPitch, -90.0F, 90.0F);
-        RotationHandler.setRotation(finalYaw, finalPitch);
+        RotationHandler.setRotation(new Angle(finalYaw, finalPitch), RotationHandler.OWNER_AURA);
     }
 }

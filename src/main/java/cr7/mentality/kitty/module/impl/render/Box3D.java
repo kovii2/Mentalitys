@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.MeshData;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.render.Render3D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render3DEvent;
 import cr7.mentality.kitty.module.Category;

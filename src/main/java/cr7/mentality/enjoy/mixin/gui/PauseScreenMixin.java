@@ -22,9 +22,11 @@ import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
+import cr7.mentality.kitty.display.kidscry2day.SettingsScreen;
 
 import java.lang.reflect.Field;
 import java.net.URI;
@@ -47,6 +49,7 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Unique private Button tgButton;
     @Unique private Button dsButton;
+    @Unique private Button settingsButton;
 
     @Unique private float screenAlpha = 0.0F;
     @Unique private boolean closing = false;
@@ -70,6 +73,13 @@ public abstract class PauseScreenMixin extends Screen {
         this.readyToClose = false;
         this.pendingAction = null;
         this.hoverAnims.clear();
+        String optionsLabel = Component.translatable("menu.options").getString();
+        for (GuiEventListener child : this.children()) {
+            if (child instanceof Button button && button != this.disconnectButton
+                    && button.getMessage().getString().equals(optionsLabel)) {
+                button.setMessage(Component.literal("Настройки"));
+            }
+        }
 
         int minY = Integer.MAX_VALUE;
         int maxY = Integer.MIN_VALUE;
@@ -102,7 +112,7 @@ public abstract class PauseScreenMixin extends Screen {
 
             int socSize = 22;
             int gap = 8;
-            int totalSocW = (socSize * 2) + gap;
+            int totalSocW = (socSize * 3) + (gap * 2);
 
             int startSocX = discX + (discW - totalSocW) / 2;
             int startSocY = discY + discH + 8;
@@ -115,8 +125,18 @@ public abstract class PauseScreenMixin extends Screen {
                     .bounds(startSocX + socSize + gap, startSocY, socSize, socSize)
                     .build();
 
+            this.settingsButton = Button.builder(Component.literal("Настройки"), b -> {
+                this.closing = true;
+                this.pendingAction = () -> {
+                    if (this.minecraft != null) {
+                        this.minecraft.setScreenAndShow(new SettingsScreen(this, this.minecraft.options));
+                    }
+                };
+            }).bounds(startSocX + (socSize + gap) * 2, startSocY, socSize, socSize).build();
+
             this.addRenderableWidget(this.tgButton);
             this.addRenderableWidget(this.dsButton);
+            this.addRenderableWidget(this.settingsButton);
         }
 
         wrapButtonActions();
@@ -165,7 +185,8 @@ public abstract class PauseScreenMixin extends Screen {
 
             int topButtonY = screenHeight;
             for (GuiEventListener child : this.children()) {
-                if (child instanceof AbstractWidget w && w != this.tgButton && w != this.dsButton && !(w instanceof StringWidget)) {
+                if (child instanceof AbstractWidget w && w != this.tgButton && w != this.dsButton
+                        && w != this.settingsButton && !(w instanceof StringWidget)) {
                     topButtonY = Math.min(topButtonY, w.getY());
                 }
             }
@@ -213,6 +234,15 @@ public abstract class PauseScreenMixin extends Screen {
                         continue;
                     }
 
+                    if (widget == this.settingsButton) {
+                        if (hProgress > 0.01F) {
+                            Render2D.drawRoundedOutline(wx, wy, ww, wh, 4.5F, 0.8F, ColorUtil.multiplyAlpha(accent, this.screenAlpha * hProgress));
+                        }
+                        Fonts.drawIcon(IconUse.GEAR, wx + 4.5F, wy + 4.5F, 13.0F,
+                                ColorUtil.multiplyAlpha(ColorUtil.lerp(Theme.TEXT_MAIN, accent, hProgress), this.screenAlpha));
+                        continue;
+                    }
+
                     if (ww > 28) {
                         int textCol = !active ? 0xFF656778 : ColorUtil.lerp(Theme.TEXT_MAIN, ColorUtil.WHITE, hProgress);
                         String text = Localization.get(widget.getMessage().getString());
@@ -229,7 +259,7 @@ public abstract class PauseScreenMixin extends Screen {
 
         for (GuiEventListener child : this.children()) {
             if (child instanceof AbstractWidget widget && widget.visible && widget.getWidth() <= 28) {
-                if (widget != this.tgButton && widget != this.dsButton) {
+                if (widget != this.tgButton && widget != this.dsButton && widget != this.settingsButton) {
                     widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 }
             }
@@ -253,7 +283,8 @@ public abstract class PauseScreenMixin extends Screen {
     @Unique
     private void wrapButtonActions() {
         for (GuiEventListener child : this.children()) {
-            if (child instanceof Button button && button != this.tgButton && button != this.dsButton && button != this.disconnectButton) {
+            if (child instanceof Button button && button != this.tgButton && button != this.dsButton
+                    && button != this.settingsButton && button != this.disconnectButton) {
                 try {
                     for (Field f : Button.class.getDeclaredFields()) {
                         if (Button.OnPress.class.isAssignableFrom(f.getType())) {

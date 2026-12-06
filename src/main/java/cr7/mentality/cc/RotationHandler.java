@@ -41,6 +41,10 @@ public final class RotationHandler implements IMinecraft {
 
     @Getter private static State state = State.IDLE;
     @Getter private static int currentPriority = Priority.MIN.getLevel();
+    @Getter private static Object activeOwner;
+
+    public static final Object OWNER_AURA = new Object();
+    public static final Object OWNER_CRYSTAL = new Object();
 
     @Getter private static float freeYaw;
     @Getter private static float freePitch;
@@ -92,33 +96,11 @@ public final class RotationHandler implements IMinecraft {
         return getRotate().toVector();
     }
 
-    public static boolean apply(float yawDelta, float pitchDelta) {
-        return apply(yawDelta, pitchDelta, Priority.MIN.getLevel());
-    }
 
-    public static boolean apply(float yawDelta, float pitchDelta, Priority priority) {
-        return apply(yawDelta, pitchDelta, priority.getLevel());
-    }
 
-    public static boolean apply(float yawDelta, float pitchDelta, int priority) {
-        LocalPlayer player = mc.player;
+    public static boolean apply(float yawDelta, float pitchDelta, int priority, Object owner) {
+        LocalPlayer player = beginRotation(priority, owner);
         if (player == null) return false;
-
-        if (isActive() && priority < currentPriority) {
-            return false;
-        }
-
-        currentPriority = priority;
-
-        if (state == State.IDLE) {
-            freeYaw = player.getYRot();
-            freePitch = player.getXRot();
-            serverYaw = player.getYRot();
-            serverPitch = player.getXRot();
-        }
-        state = State.ACTIVE;
-
-        rememberRenderAngles(player);
 
         serverYaw = serverYaw + yawDelta;
         serverPitch = Mth.clamp(serverPitch + pitchDelta, -90.0F, 90.0F);
@@ -127,57 +109,16 @@ public final class RotationHandler implements IMinecraft {
         return true;
     }
 
-    public static boolean setRotation(Angle angle) {
-        return angle != null && setRotation(angle.getYaw(), angle.getPitch(), Priority.MIN.getLevel());
+    private static boolean canTake(int priority, Object owner) {
+        if (!isActive()) return true;
+        if (owner != null && owner == activeOwner) return true;
+        if (activeOwner == null && owner == null) return priority >= currentPriority;
+        return priority > currentPriority;
     }
 
-    public static boolean setRotation(Angle angle, Priority priority) {
-        return angle != null && setRotation(angle.getYaw(), angle.getPitch(), priority.getLevel());
-    }
-
-    public static boolean setRotation(Angle angle, int priority) {
-        return angle != null && setRotation(angle.getYaw(), angle.getPitch(), priority);
-    }
-
-    public static boolean lookAt(Vec3 targetVec) {
-        return setRotation(Angle.fromVec(targetVec));
-    }
-
-    public static boolean lookAt(Vec3 targetVec, Priority priority) {
-        return setRotation(Angle.fromVec(targetVec), priority);
-    }
-
-    public static boolean lookAt(Vec3 targetVec, float minPitch, float maxPitch) {
-        return setRotation(Angle.fromVec(targetVec).clampPitch(minPitch, maxPitch));
-    }
-
-    public static boolean lookAt(Vec3 targetVec, float minPitch, float maxPitch, Priority priority) {
-        return setRotation(Angle.fromVec(targetVec).clampPitch(minPitch, maxPitch), priority);
-    }
-
-    public static boolean setRotation(float yaw, float pitch, int priority, String correction, LivingEntity target) {
-        moveCorrection = correction;
-        targetEntity = target;
-        return setRotation(yaw, pitch, priority);
-    }
-
-    public static boolean setRotation(float yaw, float pitch) {
-        return setRotation(yaw, pitch, Priority.MIN.getLevel());
-    }
-
-    public static boolean setRotation(float yaw, float pitch, Priority priority) {
-        return setRotation(yaw, pitch, priority.getLevel());
-    }
-
-    public static boolean setRotation(float yaw, float pitch, int priority) {
+    private static LocalPlayer beginRotation(int priority, Object owner) {
         LocalPlayer player = mc.player;
-        if (player == null) return false;
-
-        if (isActive() && priority < currentPriority) {
-            return false;
-        }
-
-        currentPriority = priority;
+        if (player == null || !canTake(priority, owner)) return null;
 
         if (state == State.IDLE) {
             freeYaw = player.getYRot();
@@ -186,6 +127,47 @@ public final class RotationHandler implements IMinecraft {
             serverPitch = player.getXRot();
         }
         state = State.ACTIVE;
+        currentPriority = priority;
+        activeOwner = owner;
+
+        rememberRenderAngles(player);
+        return player;
+    }
+
+    public static boolean setRotation(Angle angle) {
+        return setRotation(angle, Priority.MIN.getLevel());
+    }
+
+    public static boolean setRotation(Angle angle, Priority priority) {
+        return setRotation(angle, priority.getLevel());
+    }
+
+    public static boolean setRotation(Angle angle, Object owner) {
+        return setRotation(angle, Priority.MIN.getLevel(), owner);
+    }
+
+    public static boolean setRotation(Angle angle, Priority priority, Object owner) {
+        return setRotation(angle, priority.getLevel(), owner);
+    }
+
+    public static boolean lookAt(Vec3 targetVec) {
+        return setRotation(Angle.fromVec(targetVec));
+    }
+
+
+    public static boolean setRotation(Angle angle, int priority, String correction, LivingEntity target) {
+        moveCorrection = correction;
+        targetEntity = target;
+        return setRotation(angle, priority);
+    }
+
+    public static boolean setRotation(Angle angle, int priority, Object owner) {
+        if (angle == null) return false;
+
+        float yaw = angle.getYaw();
+        float pitch = angle.getPitch();
+        LocalPlayer player = beginRotation(priority, owner);
+        if (player == null) return false;
 
         float targetPitch = Mth.clamp(pitch, -90.0F, 90.0F);
         float deltaYaw = Mth.wrapDegrees(yaw - serverYaw);
@@ -198,7 +180,9 @@ public final class RotationHandler implements IMinecraft {
             deltaPitch = (float) (Math.round((double) deltaPitch / gcdStep) * gcdStep);
         }
 
-        apply(deltaYaw, deltaPitch, priority);
+        serverYaw = serverYaw + deltaYaw;
+        serverPitch = Mth.clamp(serverPitch + deltaPitch, -90.0F, 90.0F);
+        applyAnglesToPlayer(player, serverYaw, serverPitch);
         return true;
     }
 
@@ -241,7 +225,12 @@ public final class RotationHandler implements IMinecraft {
     }
 
     public static void disengage(String mode) {
+        disengage(mode, null);
+    }
+
+    public static void disengage(String mode, Object owner) {
         if (state == State.IDLE) return;
+        if (owner != null && owner != activeOwner) return;
 
         switch (mode.toLowerCase()) {
             case "instant", "camera" -> clear();
@@ -285,6 +274,7 @@ public final class RotationHandler implements IMinecraft {
         state = State.IDLE;
         hasLastAngle = false;
         currentPriority = Priority.MIN.getLevel();
+        activeOwner = null;
         moveCorrection = "Default";
         targetEntity = null;
 

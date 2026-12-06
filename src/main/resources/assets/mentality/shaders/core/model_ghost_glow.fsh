@@ -1,8 +1,5 @@
 #version 330
 
-// Emissive silhouette for the ElytraPredict prediction model. The skin is used
-// only for its cutout coverage: dark pixels must still emit light instead of
-// disappearing from the additive pass.
 layout(std140) uniform DynamicTransforms {
     mat4 ModelViewMat;
     vec4 ColorModulator;

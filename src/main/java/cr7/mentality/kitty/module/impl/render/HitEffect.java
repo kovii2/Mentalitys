@@ -1,23 +1,20 @@
 package cr7.mentality.kitty.module.impl.render;
 
-import cr7.mentality.auxiliary.render.world.module.hitmodels.HitGhostModelRenderer;
+import cr7.mentality.auxiliary.render.impl.module.hitmodels.HitGhostModelRenderer;
 import cr7.mentality.enjoy.event.list.LevelRenderPostEvent;
 import cr7.mentality.kitty.module.settings.impl.*;
 import lombok.Getter;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.AttackEvent;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
-import cr7.mentality.kitty.module.settings.impl.*;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.HitEffectRenderer;
+import cr7.mentality.auxiliary.render.impl.module.HitEffectRenderer;
 
 import java.util.List;
 

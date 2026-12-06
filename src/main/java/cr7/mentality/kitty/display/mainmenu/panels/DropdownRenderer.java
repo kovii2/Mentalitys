@@ -7,18 +7,19 @@ import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.math.anim.EaseAnimation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.display.mainmenu.PanelLapState;
-import cr7.mentality.kitty.display.mainmenu.tabs.AccountsTab;
-import cr7.mentality.kitty.display.mainmenu.tabs.AutoBuyTab;
+import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.pupue.BindModeModal;
+import cr7.mentality.kitty.display.mainmenu.tabs.PanelSections;
 import cr7.mentality.kitty.display.mainmenu.tabs.PanelTab;
-import cr7.mentality.kitty.display.mainmenu.tabs.SettingsTab;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
 import cr7.mentality.kitty.sosiski.config.Configurable;
+import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.lwjgl.glfw.GLFW;
@@ -33,8 +34,9 @@ public final class DropdownRenderer implements Configurable {
     public static DropdownRenderer INSTANCE;
     private static JsonObject cachedLayoutJson = null;
 
-    public enum MainSection { MAIN, OTHER }
+    public enum MainSection { MAIN, UI, OTHER }
 
+    @Getter
     private MainSection activeSection = MainSection.MAIN;
     private final EaseAnimation topNavAnim = new EaseAnimation(240L, EaseAnimation.Easing.EASE_OUT_CUBIC);
     private float navPillX = 0.0F, navTargetX = 0.0F;
@@ -57,12 +59,8 @@ public final class DropdownRenderer implements Configurable {
         } catch (Throwable ignored) {}
     }
 
-    public MainSection getActiveSection() {
-        return activeSection;
-    }
-
     public void triggerFind(PanelLapState state) {
-        if (activeSection == MainSection.OTHER) return;
+        if (activeSection != MainSection.MAIN) return;
 
         lastCtrlFTime = System.currentTimeMillis();
         searchOpen = !searchOpen;
@@ -77,7 +75,7 @@ public final class DropdownRenderer implements Configurable {
     }
 
     public boolean isSearchOpen() {
-        return searchOpen && activeSection != MainSection.OTHER;
+        return searchOpen && activeSection == MainSection.MAIN;
     }
 
     public void closeSearch() {
@@ -172,6 +170,7 @@ public final class DropdownRenderer implements Configurable {
     private final List<CategoryColumn> columns = new ArrayList<>();
     private final List<TabWindow> tabWindows = new ArrayList<>();
     private boolean initialized = false;
+    private float uiX = 0.0F, uiY = 62.0F, uiW = 320.0F, uiH = 300.0F;
 
     @FunctionalInterface
     private interface SubPillConsumer {
@@ -244,10 +243,16 @@ public final class DropdownRenderer implements Configurable {
         }
 
         float winX = (screenWidth - 325.0F) / 2.0F, winY = (screenHeight - 265.0F) / 2.0F;
-        tabWindows.add(new TabWindow(new cr7.mentality.kitty.display.mainmenu.tabs.CosmeticsTab(), winX - 60.0F, winY + 45.0F));
-        tabWindows.add(new TabWindow(new AutoBuyTab(), winX, winY));
-        tabWindows.add(new TabWindow(new AccountsTab(), winX - 25.0F, winY - 20.0F));
-        tabWindows.add(new TabWindow(new SettingsTab(), winX + 25.0F, winY + 20.0F));
+        for (PanelTab tab : PanelSections.windows()) {
+            float offsetX = 0.0F, offsetY = 0.0F;
+            switch (tab.getTab()) {
+                case COSMETICS -> { offsetX = -60.0F; offsetY = 45.0F; }
+                case ACCOUNTS -> { offsetX = -25.0F; offsetY = -20.0F; }
+                case SETTINGS -> { offsetX = 25.0F; offsetY = 20.0F; }
+                default -> { }
+            }
+            tabWindows.add(new TabWindow(tab, winX + offsetX, winY + offsetY));
+        }
 
         updateNavPillTarget(screenWidth);
         navPillX = navTargetX;
@@ -264,8 +269,12 @@ public final class DropdownRenderer implements Configurable {
     }
 
     private void updateNavPillTarget(int screenWidth) {
-        float barX = (screenWidth - 150.0F) / 2.0F;
-        navTargetX = (activeSection == MainSection.MAIN) ? (barX + 3.0F) : (barX + 57.0F);
+        float barX = (screenWidth - 192.0F) / 2.0F;
+        navTargetX = switch (activeSection) {
+            case MAIN -> barX + 3.0F;
+            case UI -> barX + 53.0F;
+            case OTHER -> barX + 103.0F;
+        };
     }
 
     public void render(Minecraft mc, GuiGraphicsExtractor extractor, PanelLapState state, int screenWidth, int screenHeight, int mouseX, int mouseY, float openProgress) {
@@ -276,16 +285,16 @@ public final class DropdownRenderer implements Configurable {
             navPillX = navTargetX;
         }
 
-        if (activeSection == MainSection.OTHER && searchOpen) {
+        if (activeSection != MainSection.MAIN && searchOpen) {
             closeSearch();
             state.setSearchFocused(false);
-        } else if (state.isSearchFocused() && !searchOpen && activeSection != MainSection.OTHER) {
+        } else if (state.isSearchFocused() && !searchOpen && activeSection == MainSection.MAIN) {
             searchOpen = true;
             searchFocused = true;
         }
 
         float alpha = openProgress;
-        float searchTarget = (searchOpen && activeSection != MainSection.OTHER) ? 1.0F : 0.0F;
+        float searchTarget = (searchOpen && activeSection == MainSection.MAIN) ? 1.0F : 0.0F;
         if (searchSlideAnim.getDestination() != searchTarget) {
             searchSlideAnim.animate(searchSlideAnim.getValue(), searchTarget, searchOpen ? 220L : 200L, EaseAnimation.Easing.EASE_OUT_CUBIC);
         }
@@ -316,6 +325,10 @@ public final class DropdownRenderer implements Configurable {
         renderTopNavigation(screenWidth, mouseX, mouseY, alpha, openProgress);
 
         float secAlpha = alpha * sectionFade.getValue();
+        if (activeSection == MainSection.UI) {
+            renderUiSection(state, screenWidth, screenHeight, mouseX, mouseY, secAlpha);
+        }
+
         if (activeSection == MainSection.MAIN) {
             for (CategoryColumn col : columns) {
                 col.update();
@@ -341,7 +354,7 @@ public final class DropdownRenderer implements Configurable {
 
         renderResetDragButton(screenWidth, screenHeight, mouseX, mouseY, alpha);
 
-        if (activeSection != MainSection.OTHER && searchSlideAnim.getValue() > 0.01F) {
+        if (activeSection == MainSection.MAIN && searchSlideAnim.getValue() > 0.01F) {
             renderSearchBoxAndResults(state, screenWidth, screenHeight, mouseX, mouseY, alpha);
         }
         renderTooltip(state, screenWidth, screenHeight, alpha);
@@ -349,18 +362,18 @@ public final class DropdownRenderer implements Configurable {
 
     private void renderTopNavigation(int screenWidth, int mouseX, int mouseY, float alpha, float openProgress) {
         float searchVal = searchSlideAnim.getValue();
-        if (searchVal >= 0.99F && activeSection != MainSection.OTHER) return;
+        if (searchVal >= 0.99F && activeSection == MainSection.MAIN) return;
 
-        float navAlpha = alpha * (1.0F - (activeSection == MainSection.OTHER ? 0.0F : searchVal));
-        float barH = 18.0F, itemW = 54.0F, searchBtnW = 34.0F;
-        float barW = (itemW * 2.0F) + searchBtnW + 8.0F;
+        float navAlpha = alpha * (1.0F - (activeSection == MainSection.MAIN ? searchVal : 0.0F));
+        float barH = 18.0F, itemW = 50.0F, searchBtnW = 34.0F;
+        float barW = (itemW * 3.0F) + searchBtnW + 8.0F;
         float barX = (screenWidth - barW) / 2.0F;
-        float barY = 10.0F - (35.0F * (activeSection == MainSection.OTHER ? 0.0F : searchVal));
+        float barY = 10.0F - (35.0F * (activeSection == MainSection.MAIN ? searchVal : 0.0F));
 
         Render2D.drawBlur(barX, barY, barW, barH, 6.0F, ColorUtil.multiplyAlpha(0x800C0E15, navAlpha), navAlpha);
         Render2D.drawRoundedRect(barX, barY, barW, barH, 5.0F, ColorUtil.multiplyAlpha(0x8511131C, navAlpha));
 
-        float mX = barX + 3.0F, oX = mX + itemW, sX = oX + itemW + 2.0F;
+        float mX = barX + 3.0F, uX = mX + itemW, oX = uX + itemW, sX = oX + itemW + 2.0F;
         updateNavPillTarget(screenWidth);
 
         if (openProgress < 0.05F) navPillX = navTargetX;
@@ -369,12 +382,13 @@ public final class DropdownRenderer implements Configurable {
         Render2D.drawRoundedRect(navPillX, barY + 2.0F, itemW, barH - 4.0F, 3.5F, ColorUtil.multiplyAlpha(ColorUtil.lerp(0x35282B3D, Theme.getAccentColor(), 0.18F), navAlpha));
 
         Fonts.drawCenteredString(Fonts.SF_MEDIUM, Localization.get("Main"), mX + (itemW / 2.0F), barY + 4.5F, 8.0F, ColorUtil.multiplyAlpha(activeSection == MainSection.MAIN ? 0xFFFFFFFF : 0xFF8A90A2, navAlpha));
+        Fonts.drawCenteredString(Fonts.SF_MEDIUM, Localization.get("Ui"), uX + (itemW / 2.0F), barY + 4.5F, 8.0F, ColorUtil.multiplyAlpha(activeSection == MainSection.UI ? 0xFFFFFFFF : 0xFF8A90A2, navAlpha));
         Fonts.drawCenteredString(Fonts.SF_MEDIUM, Localization.get("Other"), oX + (itemW / 2.0F), barY + 4.5F, 8.0F, ColorUtil.multiplyAlpha(activeSection == MainSection.OTHER ? 0xFFFFFFFF : 0xFF8A90A2, navAlpha));
 
-        boolean isOther = activeSection == MainSection.OTHER;
-        boolean searchHover = !isOther && mouseX >= sX && mouseX <= sX + searchBtnW && mouseY >= barY && mouseY <= barY + barH;
+        boolean canFind = activeSection == MainSection.MAIN;
+        boolean searchHover = canFind && mouseX >= sX && mouseX <= sX + searchBtnW && mouseY >= barY && mouseY <= barY + barH;
         if (searchHover) Render2D.drawRoundedRect(sX, barY + 2.0F, searchBtnW, barH - 4.0F, 3.0F, ColorUtil.multiplyAlpha(0x18FFFFFF, navAlpha));
-        int findColor = isOther ? 0xFF4A4E5E : (searchHover ? 0xFFFFFFFF : 0xFF8A90A2);
+        int findColor = canFind ? (searchHover ? 0xFFFFFFFF : 0xFF8A90A2) : 0xFF4A4E5E;
         Fonts.drawCenteredString(Fonts.SF_MEDIUM, "Find", sX + (searchBtnW / 2.0F), barY + 4.5F, 7.5F, ColorUtil.multiplyAlpha(findColor, navAlpha));
 
         if (activeSection == MainSection.OTHER) {
@@ -613,6 +627,8 @@ public final class DropdownRenderer implements Configurable {
         if (action == GLFW.GLFW_RELEASE) {
             for (CategoryColumn col : columns) col.dragging = false;
             for (TabWindow win : tabWindows) { win.dragging = false; win.tab.mouseReleased(mouseX, mouseY, button); }
+            PanelTab uiTab = PanelSections.get(PanelLapState.Tab.INTERFACE);
+            if (uiTab != null) uiTab.mouseReleased(mouseX, mouseY, button);
             for (Module m : Client.INSTANCE.moduleManager.getModules()) {
                 if (m.isExpanded()) for (SettingRenderer<?> sr : m.getSettingRenderers()) sr.mouseReleased(mouseX, mouseY, button);
             }
@@ -623,7 +639,7 @@ public final class DropdownRenderer implements Configurable {
         int screenWidth = mc.getWindow().getGuiScaledWidth();
         int screenHeight = mc.getWindow().getGuiScaledHeight();
 
-        if (activeSection != MainSection.OTHER && searchSlideAnim.getValue() > 0.1F) {
+        if (activeSection == MainSection.MAIN && searchSlideAnim.getValue() > 0.1F) {
             float boxW = 194.0F, boxH = 20.0F, boxX = (screenWidth - boxW) / 2.0F;
             float curBoxY = 10.0F - ((1.0F - searchSlideAnim.getValue()) * 32.0F);
 
@@ -671,14 +687,22 @@ public final class DropdownRenderer implements Configurable {
             return true;
         }
 
-        float barW = 150.0F, barX = (screenWidth - barW) / 2.0F;
+        float barW = 192.0F, barX = (screenWidth - barW) / 2.0F;
         if (searchSlideAnim.getValue() < 0.2F && mouseX >= barX && mouseX <= barX + barW && mouseY >= 10.0F && mouseY <= 28.0F) {
-            if (mouseX <= barX + 57.0F) {
+            if (mouseX <= barX + 53.0F) {
                 if (activeSection != MainSection.MAIN) {
                     activeSection = MainSection.MAIN;
                     sectionFade.animate(0.2F, 1.0F, 220L, EaseAnimation.Easing.EASE_OUT_QUAD);
                 }
-            } else if (mouseX <= barX + 111.0F) {
+            } else if (mouseX <= barX + 103.0F) {
+                if (activeSection != MainSection.UI) {
+                    activeSection = MainSection.UI;
+                    closeSearch();
+                    state.setSearchFocused(false);
+                    state.resetScroll();
+                    sectionFade.animate(0.2F, 1.0F, 220L, EaseAnimation.Easing.EASE_OUT_QUAD);
+                }
+            } else if (mouseX <= barX + 153.0F) {
                 if (activeSection != MainSection.OTHER) {
                     activeSection = MainSection.OTHER;
                     closeSearch();
@@ -686,9 +710,19 @@ public final class DropdownRenderer implements Configurable {
                     sectionFade.animate(0.2F, 1.0F, 220L, EaseAnimation.Easing.EASE_OUT_QUAD);
                 }
             } else {
-                if (activeSection != MainSection.OTHER) {
+                if (activeSection == MainSection.MAIN) {
                     triggerFind(state);
                 }
+            }
+            return true;
+        }
+
+        if (activeSection == MainSection.UI) {
+            PanelTab uiTab = PanelSections.get(PanelLapState.Tab.INTERFACE);
+            if (uiTab != null) {
+                uiTab.mouseClicked(state, uiX + 6.0F, uiY + 24.0F, uiW - 12.0F, uiH - 28.0F,
+                        mouseX, mouseY, button);
+                return true;
             }
             return true;
         }
@@ -778,7 +812,7 @@ public final class DropdownRenderer implements Configurable {
                                 if (expanding) revealExpandedModule(col, m, screenHeight);
                             }
                         } else if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
-                            m.setBinding(true);
+                            PanelRefractions.openModal(new BindModeModal(m, mouseX + 12.0F, mouseY + 12.0F));
                         }
                         return true;
                     }
@@ -895,8 +929,71 @@ public final class DropdownRenderer implements Configurable {
         }
     }
 
+    public boolean isMouseOverGui(int mouseX, int mouseY) {
+        int screenWidth = mc.getWindow().getGuiScaledWidth();
+        int screenHeight = mc.getWindow().getGuiScaledHeight();
+
+        if (mouseX >= screenWidth - 78.0F && mouseX <= screenWidth - 10.0F
+                && mouseY >= screenHeight - 27.0F && mouseY <= screenHeight - 10.0F) {
+            return true;
+        }
+
+        float navW = (50.0F * 3.0F) + 34.0F + 8.0F, navX = (screenWidth - navW) / 2.0F;
+        float navY = 10.0F - (35.0F * (activeSection == MainSection.MAIN ? searchSlideAnim.getValue() : 0.0F));
+        if (mouseX >= navX - 4.0F && mouseX <= navX + navW + 4.0F
+                && mouseY >= navY - 4.0F && mouseY <= navY + 22.0F) {
+            return true;
+        }
+
+        if (activeSection == MainSection.MAIN && searchSlideAnim.getValue() > 0.1F) {
+            float boxW = 194.0F, boxX = (screenWidth - boxW) / 2.0F;
+            float boxY = 10.0F - ((1.0F - searchSlideAnim.getValue()) * 32.0F);
+            if (mouseX >= boxX - 3.0F && mouseX <= boxX + boxW + 3.0F
+                    && mouseY >= boxY - 3.0F && mouseY <= boxY + 200.0F) {
+                return true;
+            }
+        }
+
+        if (activeSection == MainSection.UI) {
+            return mouseX >= uiX - 3.0F && mouseX <= uiX + uiW + 3.0F
+                    && mouseY >= uiY - 3.0F && mouseY <= uiY + uiH + 3.0F;
+        }
+
+        if (activeSection == MainSection.OTHER) {
+            float subBarW = (tabWindows.size() * 60.0F) + 6.0F, subBarX = (screenWidth - subBarW) / 2.0F;
+            if (mouseX >= subBarX - 4.0F && mouseX <= subBarX + subBarW + 4.0F
+                    && mouseY >= navY + 18.0F && mouseY <= navY + 39.0F) {
+                return true;
+            }
+            for (TabWindow win : tabWindows) {
+                if (!win.open) continue;
+                if (mouseX >= win.x && mouseX <= win.x + win.width
+                        && mouseY >= win.y && mouseY <= win.y + win.height) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        for (CategoryColumn col : columns) {
+            if (mouseX >= col.x - 2.0F && mouseX <= col.x + col.width + 2.0F
+                    && mouseY >= col.y - 2.0F && mouseY <= screenHeight - 8.0F) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void handleScroll(PanelLapState state, double deltaY, int mouseX, int mouseY) {
-        if (activeSection != MainSection.OTHER && searchSlideAnim.getValue() > 0.4F && state.getSearchQuery() != null && !state.getSearchQuery().trim().isEmpty()) {
+        if (activeSection == MainSection.UI) {
+            PanelTab uiTab = PanelSections.get(PanelLapState.Tab.INTERFACE);
+            if (uiTab != null && mouseX >= uiX && mouseX <= uiX + uiW && mouseY >= uiY && mouseY <= uiY + uiH) {
+                uiTab.handleScroll(state, deltaY);
+            }
+            return;
+        }
+
+        if (activeSection == MainSection.MAIN && searchSlideAnim.getValue() > 0.4F && state.getSearchQuery() != null && !state.getSearchQuery().trim().isEmpty()) {
             float boxX = (mc.getWindow().getGuiScaledWidth() - 194.0F) / 2.0F;
             if (mouseX >= boxX && mouseX <= boxX + 194.0F) {
                 targetSearchScroll = Math.max(0.0F, Math.min(targetSearchScroll - ((float) deltaY * 18.0F), maxSearchScroll));
@@ -923,6 +1020,7 @@ public final class DropdownRenderer implements Configurable {
         } else {
             for (CategoryColumn col : columns) {
                 if (mouseX >= col.x && mouseX <= col.x + col.width && mouseY >= col.y) {
+                    if (scrollExpandedSettings(col, deltaY, mouseX, mouseY)) return;
                     col.targetScroll = Math.max(0.0F, Math.min(col.targetScroll - ((float) deltaY * 18.0F), col.maxScroll));
                     return;
                 }
@@ -930,11 +1028,64 @@ public final class DropdownRenderer implements Configurable {
         }
     }
 
+    private boolean scrollExpandedSettings(CategoryColumn col, double deltaY, int mouseX, int mouseY) {
+        int screenHeight = mc.getWindow().getGuiScaledHeight();
+        float headerH = 20.0F;
+        int subCount = col.subCategories.size();
+        float subHeaderH = (subCount > 4 ? 2 : (subCount > 0 ? 1 : 0)) * 15.0F;
+        float topOffset = headerH + subHeaderH;
+        float modH = 16.0F, modGap = 2.0F, contentH = 4.0F;
+
+        for (Module m : getFilteredCategoryModules(col, "")) {
+            contentH += modH + (m.getExpandAnim().getValue() * ModuleRenderUtil.getSettingsTotalHeight(m)) + modGap;
+        }
+
+        float visibleBodyH = visibleBodyHeight(contentH, col.y, topOffset, screenHeight);
+        float curY = col.y + topOffset + 2.0F - col.scroll;
+
+        for (Module m : getFilteredCategoryModules(col, "")) {
+            float totalSetH = ModuleRenderUtil.getSettingsTotalHeight(m);
+            float expandProgress = m.getExpandAnim().getValue();
+            if (m.isExpanded() && expandProgress > 0.05F) {
+                float btnX = col.x + 3.0F, btnW = col.width - 6.0F;
+                if (mouseX >= btnX && mouseX <= btnX + btnW
+                        && mouseY >= curY + modH && mouseY <= curY + modH + totalSetH) {
+                    if (ModuleRenderUtil.scrollSettingsList(m, btnX, curY + modH + 1.0F, btnW, mouseX, mouseY, deltaY)) {
+                        return true;
+                    }
+                }
+            }
+            curY += modH + (expandProgress * totalSetH) + modGap;
+        }
+        return false;
+    }
+
+    private void renderUiSection(PanelLapState state, int screenWidth, int screenHeight,
+                                 int mouseX, int mouseY, float alpha) {
+        PanelTab tab = PanelSections.get(PanelLapState.Tab.INTERFACE);
+        if (tab == null) return;
+        state.setHoveredModule(null);
+
+        uiW = Math.min(200.0F, screenWidth - 40.0F);
+        uiH = Math.min(300.0F, screenHeight - 90.0F);
+        uiX = (screenWidth - uiW) / 2.0F;
+
+        Render2D.drawBlur(uiX, uiY, uiW, uiH, 6.0F, ColorUtil.multiplyAlpha(0x800C0E15, alpha), alpha);
+        Render2D.drawRoundedRect(uiX, uiY, uiW, uiH, 6.0F, ColorUtil.multiplyAlpha(0xE611131C, alpha));
+        Fonts.drawString(Fonts.SF_MEDIUM, Localization.get(tab.getName()), uiX + 8.0F, uiY + 5.5F, 8.5F,
+                ColorUtil.multiplyAlpha(0xFFE2E6F2, alpha));
+        Render2D.drawRect(uiX + 8.0F, uiY + 18.0F, uiW - 16.0F, 0.5F, ColorUtil.multiplyAlpha(0x18FFFFFF, alpha));
+
+        Render2D.pushScissor(uiX, uiY + 20.0F, uiW, uiH - 24.0F);
+        tab.render(state, uiX + 6.0F, uiY + 24.0F, uiW - 12.0F, uiH - 28.0F, mouseX, mouseY, alpha);
+        Render2D.popScissor();
+    }
+
     private List<Module> getAllMatchingModules(String query) {
         if (query == null || query.trim().isEmpty()) return Collections.emptyList();
         String q = query.trim().toLowerCase();
         return Client.INSTANCE.moduleManager.getModules().stream()
-                .filter(m -> m.getCategory() != Category.COSMETICS)
+                .filter(m -> m.getCategory() != Category.COSMETICS && !m.isHidden())
                 .filter(m -> m.getName().toLowerCase().contains(q) || m.getCategory().getDisplayName().toLowerCase().contains(q))
                 .collect(Collectors.toList());
     }

@@ -2,7 +2,7 @@ package cr7.mentality.kitty.display.hud.descrimention;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.math.anim.EaseAnimation;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.font.Fonts;
 
 import java.util.ArrayList;
 import java.util.List;

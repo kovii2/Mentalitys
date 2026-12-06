@@ -2,7 +2,7 @@ package cr7.mentality.kitty.module.impl.render.trails;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import cr7.mentality.auxiliary.render.world.module.hitmodels.ModelRenderer;
+import cr7.mentality.auxiliary.render.impl.module.hitmodels.ModelRenderer;
 import cr7.mentality.enjoy.event.Event;
 import cr7.mentality.enjoy.event.list.LevelRenderPostEvent;
 import cr7.mentality.kitty.module.impl.render.Trails;

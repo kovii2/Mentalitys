@@ -1,7 +1,7 @@
 package cr7.mentality.kitty.display.mainmenu.tabs;
 
 import cr7.mentality.IMinecraft;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.display.mainmenu.PanelLapState;
 import cr7.mentality.kitty.display.mainmenu.panels.ModuleRenderUtil;
 import cr7.mentality.kitty.module.settings.SettingHolder;
@@ -14,6 +14,7 @@ public abstract class PanelTab extends SettingHolder implements IMinecraft {
     protected final PanelLapState.Tab tab;
     protected final String name;
     protected final IconUse icon;
+    protected boolean dropdownWindow = true;
 
     public PanelTab(PanelLapState.Tab tab, String name, IconUse icon) {
         this.tab = tab;

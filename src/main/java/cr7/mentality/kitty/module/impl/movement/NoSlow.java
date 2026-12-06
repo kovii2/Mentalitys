@@ -37,7 +37,7 @@ public final class NoSlow extends Module {
 
     public final ModeSetting mode = mode("Mode", "Huita", "Huita", "Tick", "FunTime", "Vanilla");
     public final ModeSetting ftWeapon = mode("FT Weapon", "Crossbow", "Crossbow", "Bow", "Both").visible(() -> mode.is("FunTime"));
-    public final MultiModeSetting items = multiMode("Items", "Food/Potions", "Bow", "CrossBow", "Shield").visible(() -> !mode.is("FunTime") ||!mode.is("Huita"));
+    public final MultiModeSetting items = multiMode("Items", "Food/Potions", "Bow", "CrossBow", "Shield").visible(() -> !mode.is("Huita") ,()->!mode.is("FunTime"));
     public final CheckBox sprint = checkbox("Keep Sprint", true);
 
     private int grimTickCounter = 0;

@@ -2,7 +2,7 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.s.WorldUpdateRenderer;
+import cr7.mentality.auxiliary.render.impl.module.s.WorldUpdateRenderer;
 import cr7.mentality.enjoy.event.Event;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.AttackEvent;
@@ -18,8 +18,6 @@ import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import org.joml.Matrix4f;
-import org.joml.Matrix4fc;
 
 public class ScanWorld extends Module {
     public static ScanWorld instance;

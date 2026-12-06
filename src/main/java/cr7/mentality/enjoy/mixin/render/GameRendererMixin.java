@@ -29,8 +29,8 @@ import cr7.mentality.enjoy.event.list.Render3DEvent;
 import cr7.mentality.kitty.module.impl.render.HandShader;
 import cr7.mentality.kitty.module.impl.utility.Removals;
 import cr7.mentality.enjoy.RenderExtend;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.renders.MenuBacks;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.kitty.render.util.MenuBacks;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 

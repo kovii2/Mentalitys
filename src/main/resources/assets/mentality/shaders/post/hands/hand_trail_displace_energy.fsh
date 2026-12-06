@@ -16,11 +16,6 @@ float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
-vec4 historyAt(vec2 coord) {
-    if (any(lessThan(coord, vec2(0.0))) || any(greaterThan(coord, vec2(1.0)))) return vec4(0.0);
-    return texture(TrailSampler, coord);
-}
-
 void main() {
     vec2 pixel = 1.0 / max(TextureSize, vec2(1.0));
     float time = Params.y;
@@ -33,13 +28,13 @@ void main() {
     vec2 flow = Offset + vec2(electricFlow * pixel.x * 2.2, Offset.y * uv.y);
     vec2 source = uv - flow;
 
-    vec4 history = historyAt(source) * 0.38;
-    history += historyAt(source + vec2(pixel.x * 1.4, 0.0)) * 0.17;
-    history += historyAt(source - vec2(pixel.x * 1.4, 0.0)) * 0.17;
-    history += historyAt(source + vec2(0.0, pixel.y * 1.2)) * 0.12;
-    history += historyAt(source - vec2(0.0, pixel.y * 1.2)) * 0.12;
-    history += historyAt(source + vec2(pixel.x, pixel.y)) * 0.02;
-    history += historyAt(source - vec2(pixel.x, pixel.y)) * 0.02;
+    vec4 history = texture(TrailSampler, source) * 0.38;
+    history += texture(TrailSampler, source + vec2(pixel.x * 1.4, 0.0)) * 0.17;
+    history += texture(TrailSampler, source - vec2(pixel.x * 1.4, 0.0)) * 0.17;
+    history += texture(TrailSampler, source + vec2(0.0, pixel.y * 1.2)) * 0.12;
+    history += texture(TrailSampler, source - vec2(0.0, pixel.y * 1.2)) * 0.12;
+    history += texture(TrailSampler, source + vec2(pixel.x, pixel.y)) * 0.02;
+    history += texture(TrailSampler, source - vec2(pixel.x, pixel.y)) * 0.02;
 
     float frameScale = clamp(delta * 60.0, 0.0, 6.0);
     float retention = pow(clamp(1.0 - Params.x, 0.70, 0.999), frameScale);
@@ -48,8 +43,8 @@ void main() {
     float alphaScale = oldAlpha > 0.0001 ? newAlpha / oldAlpha : 0.0;
 
     vec2 chroma = vec2(pixel.x * (0.7 + abs(waveA) * 0.8), 0.0);
-    float red = historyAt(source + chroma).r;
-    float blue = historyAt(source - chroma).b;
+    float red = texture(TrailSampler, source + chroma).r;
+    float blue = texture(TrailSampler, source - chroma).b;
     vec3 spectral = mix(history.rgb, vec3(red, history.g, blue), 0.16);
 
     float pulse = 0.965 + 0.035 * sin(time * 7.0 + uv.y * 31.0);

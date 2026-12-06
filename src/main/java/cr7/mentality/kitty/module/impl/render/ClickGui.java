@@ -3,7 +3,7 @@ package cr7.mentality.kitty.module.impl.render;
 import com.google.gson.JsonObject;
 import cr7.mentality.auxiliary.client.sounds.MySoundEvents;
 import cr7.mentality.auxiliary.client.sounds.SoundUtil;
-import cr7.mentality.auxiliary.render.Render2D;
+import cr7.mentality.kitty.render.sys2d.Render2D;
 import cr7.mentality.kitty.display.hud.descrimention.HudDraggable;
 import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
 import cr7.mentality.kitty.module.Category;
@@ -59,7 +59,7 @@ public class ClickGui extends Module {
     }
 
     public ClickGui() {
-        super("ClickGUI", "Хуйня а не меню ", Category.UTILITY, GLFW.GLFW_KEY_RIGHT_SHIFT);
+        super("ClickGUI", "Хуйня а не меню ", Category.UTILITY, GLFW.GLFW_KEY_P);
         sub("Misc");
         INSTANCE = this;
     }

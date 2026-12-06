@@ -13,22 +13,6 @@ import static cr7.mentality.IMinecraft.mc;
 
 public class PredictUtils {
 
-    public static boolean isElytraActive(LivingEntity target) {
-        AuraModule aura = AuraModule.INSTANCE;
-        return aura != null
-                && aura.isEnabled()
-                && ElytraTarget.INSTANCE != null
-                && ElytraTarget.INSTANCE.isEnabled()
-                && mc.player != null
-                && mc.level != null
-                && target instanceof Player
-                && target != mc.player
-                && target.level() == mc.level
-                && target.isAlive()
-                && !target.isRemoved()
-                && mc.player.isFallFlying()
-                && target.isFallFlying();
-    }
 
     public static Vec3 predict(LivingEntity target) {
         if (target == null || mc.player == null || mc.level == null) {
@@ -97,78 +81,37 @@ public class PredictUtils {
 
         return curPos.add(movement.multiply(0.99F, 0.98F, 0.99F));
     }
-    public static Vec3 realPredict(LivingEntity entity) {
-        if (mc.player == null) return entity.position();
-        Vec3 predict = predictElytra(entity, 0);
-        float minusTicks = Mth.clamp((float) mc.player.getEyePosition().distanceTo(predict) / 100.0F, 0.0F, 12.0F);
-        return predictElytra(entity, minusTicks);
-    }
-    public static Vec3 predictElytra(LivingEntity entity, float minusTicks) {
-        if (!(entity instanceof Player player) || mc.player == null) return entity.position();
 
-        Vec3 basePos = new Vec3(
-                Mth.lerp(1.0F, player.xo, player.getX()),
-                Mth.lerp(1.0F, player.yo, player.getY()),
-                Mth.lerp(1.0F, player.zo, player.getZ())
-        );
+    public static Vec3 predictElytra(Vec3 velocity, Vec3 look, float pitch, double gravity, boolean slowFalling) {
+        float pitchRadians = pitch * (float) (Math.PI / 180.0);
+        double lookHorizontal = Math.sqrt(look.x * look.x + look.z * look.z);
+        double horizontalSpeed = velocity.horizontalDistance();
+        double lift = Math.cos(pitchRadians);
+        lift = lift * lift * Math.min(1.0D, look.length() / 0.4D);
 
-        Vec3 velocity = new Vec3(
-                player.getX() - player.xo,
-                player.getY() - player.yo,
-                player.getZ() - player.zo
-        );
-
-        float ticks = (float) (mc.player.getEyePosition().distanceTo(entity.getBoundingBox().getCenter()) * minusTicks) + 3.0F;
-
-
-        float deltaYaw = Mth.wrapDegrees(player.getYRot() - player.yRotO);
-        float deltaPitch = Mth.wrapDegrees(player.getXRot() - player.xRotO);
-
-        Vec3 predictedPos = basePos;
-        int intTicks = (int) ticks;
-        float frac = ticks - intTicks;
-
-        for (int i = 0; i < intTicks; i++) {
-            double speed = velocity.length();
-            if (speed > 0.001) {
-                double velYaw = Math.atan2(-velocity.x, velocity.z);
-                double velPitch = -Math.atan2(velocity.y, Math.hypot(velocity.x, velocity.z));
-
-                velYaw += Math.toRadians(deltaYaw);
-                velPitch += Math.toRadians(deltaPitch);
-
-                velPitch = Mth.clamp(velPitch, -Math.PI / 2.0, Math.PI / 2.0);
-
-                velocity = new Vec3(
-                        -Math.sin(velYaw) * Math.cos(velPitch) * speed,
-                        -Math.sin(velPitch) * speed,
-                        Math.cos(velYaw) * Math.cos(velPitch) * speed
-                );
-            }
-            predictedPos = predictedPos.add(velocity);
+        if (velocity.y <= 0.0D && slowFalling) {
+            gravity = Math.min(gravity, 0.01D);
         }
 
-        if (frac > 0) {
-            double speed = velocity.length();
-            if (speed > 0.001) {
-                double velYaw = Math.atan2(-velocity.x, velocity.z);
-                double velPitch = -Math.atan2(velocity.y, Math.hypot(velocity.x, velocity.z));
-
-                velYaw += Math.toRadians(deltaYaw * frac);
-                velPitch += Math.toRadians(deltaPitch * frac);
-
-                velPitch = Mth.clamp(velPitch, -Math.PI / 2.0, Math.PI / 2.0);
-
-                velocity = new Vec3(
-                        -Math.sin(velYaw) * Math.cos(velPitch) * speed,
-                        -Math.sin(velPitch) * speed,
-                        Math.cos(velYaw) * Math.cos(velPitch) * speed
-                );
-            }
-            predictedPos = predictedPos.add(velocity.scale(frac));
+        Vec3 result = velocity.add(0.0D, gravity * (-1.0D + lift * 0.75D), 0.0D);
+        if (result.y < 0.0D && lookHorizontal > 0.0D) {
+            double convert = result.y * -0.1D * lift;
+            result = result.add(look.x * convert / lookHorizontal, convert, look.z * convert / lookHorizontal);
         }
 
-        return predictedPos;
-    }
+        if (pitchRadians < 0.0F && lookHorizontal > 0.0D) {
+            double convert = horizontalSpeed * -Mth.sin(pitchRadians) * 0.04D;
+            result = result.add(-look.x * convert / lookHorizontal, convert * 3.2D, -look.z * convert / lookHorizontal);
+        }
 
+        if (lookHorizontal > 0.0D) {
+            result = result.add(
+                    (look.x / lookHorizontal * horizontalSpeed - result.x) * 0.1D,
+                    0.0D,
+                    (look.z / lookHorizontal * horizontalSpeed - result.z) * 0.1D
+            );
+        }
+
+        return result.multiply(0.99F, 0.98F, 0.99F);
+    }
 }

@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import cr7.mentality.auxiliary.render.world.module.IChamsState;
+import cr7.mentality.auxiliary.render.state.IChamsState;
 import cr7.mentality.kitty.module.impl.render.Chams;
 import cr7.mentality.kitty.module.impl.render.EntityTransparency;
 import cr7.mentality.kitty.module.impl.render.GlowESP;
@@ -35,6 +34,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -53,6 +53,18 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
     @Unique
     private static final Map<LivingEntityRenderState, Boolean> mentality$HAS_ARMOR = new WeakHashMap<>();
+
+    @Unique
+    private static final Map<RenderType, Boolean> mentality$OUTLINE_TYPES = new ConcurrentHashMap<>();
+
+    @Unique
+    private SubmitNodeCollector mentality$delegate;
+
+    @Unique
+    private LivingEntityRenderState mentality$delegateState;
+
+    @Unique
+    private SubmitNodeCollector mentality$delegatingProxy;
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V", at = @At("TAIL"))
     private void onExtractRenderState(T entity, S state, float partialTicks, CallbackInfo ci) {
@@ -141,22 +153,44 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
             return collector;
         }
 
+        mentality$delegate = collector;
+        mentality$delegateState = state;
+        if (mentality$delegatingProxy == null) {
+            mentality$delegatingProxy = mentality$createProxy();
+        }
+        return mentality$delegatingProxy;
+    }
+
+    @Unique
+    private SubmitNodeCollector mentality$createProxy() {
+        EntityModel<?> ownerModel = this.model;
         return (SubmitNodeCollector) Proxy.newProxyInstance(
                 SubmitNodeCollector.class.getClassLoader(),
                 new Class<?>[]{SubmitNodeCollector.class},
-                (proxy, method, args) -> {
+                (p, method, args) -> {
+                    SubmitNodeCollector target = mentality$delegate;
+                    LivingEntityRenderState targetState = mentality$delegateState;
+                    if (target == null || targetState == null) {
+                        return null;
+                    }
+
                     String mName = method.getName();
+                    float currentAlpha = ((IChamsState) targetState).mentality$getTransparencyAlpha();
+                    boolean translucency = currentAlpha < 0.99F && currentAlpha > 0.01F;
+                    GlowESP currentGlow = GlowESP.INSTANCE;
+                    boolean glow = currentGlow != null && currentGlow.isEnabled()
+                            && currentGlow.hideBodyUnderArmor.getValue() && targetState.outlineColor != 0;
 
                     if ("submitModel".equals(mName) && args != null && args.length >= 4) {
-                        if (glowActive && args[0] == this.model) {
-                            if (args[3] instanceof RenderType rt && rt.toString().toLowerCase().contains("outline")) {
-                                if (Boolean.TRUE.equals(mentality$HAS_ARMOR.get(state))) {
+                        if (glow && args[0] == ownerModel) {
+                            if (args[3] instanceof RenderType rt && mentality$isOutlineRenderType(rt)) {
+                                if (Boolean.TRUE.equals(mentality$HAS_ARMOR.get(targetState))) {
                                     return null;
                                 }
                             }
                         }
 
-                        if (hasTransp && args.length >= 7) {
+                        if (translucency && args.length >= 7) {
                             if (args[3] instanceof RenderType rt && !rt.hasBlending()) {
                                 RenderType translucentRt = mentality$getTranslucentRenderType(rt);
                                 if (translucentRt != null) {
@@ -167,16 +201,16 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
                             if (args[6] instanceof Integer currentColor) {
                                 int currentA = (currentColor >> 24) & 0xFF;
                                 if (currentA == 0) currentA = 255;
-                                int newA = Math.max(0, Math.min(255, (int) (currentA * alpha)));
+                                int newA = Math.max(0, Math.min(255, (int) (currentA * currentAlpha)));
                                 args[6] = (currentColor & 0x00FFFFFF) | (newA << 24);
                             }
                         }
                     }
-                    else if (hasTransp && "submitItem".equals(mName) && args != null && args.length >= 3) {
-                        mentality$applyItemAlpha(args[2], alpha);
+                    else if (translucency && "submitItem".equals(mName) && args != null && args.length >= 3) {
+                        mentality$applyItemAlpha(args[2], currentAlpha);
                     }
 
-                    return method.invoke(collector, args);
+                    return method.invoke(target, args);
                 }
         );
     }
@@ -225,6 +259,18 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
         poseStack.popPose();
         ci.cancel();
+    }
+
+    @Unique
+    private static boolean mentality$isOutlineRenderType(RenderType rt) {
+        Boolean cached = mentality$OUTLINE_TYPES.get(rt);
+        if (cached != null) return cached;
+
+        String simple = rt.getClass().getSimpleName().toLowerCase(Locale.ROOT);
+        boolean outline = simple.contains("outline") || rt.toString().toLowerCase(Locale.ROOT).contains("outline");
+        if (mentality$OUTLINE_TYPES.size() > 512) mentality$OUTLINE_TYPES.clear();
+        mentality$OUTLINE_TYPES.put(rt, outline);
+        return outline;
     }
 
     @Unique

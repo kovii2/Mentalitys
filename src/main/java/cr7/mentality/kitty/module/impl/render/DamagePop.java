@@ -2,8 +2,8 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.world.GlowUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.auxiliary.render.impl.GlowUtil;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.AttackEvent;
 import cr7.mentality.enjoy.event.list.GameTickEvent;
@@ -232,7 +232,7 @@ public final class DamagePop extends Module {
             String val = (Math.abs(damage - (int) damage) < 0.05F)
                     ? String.valueOf((int) damage)
                     : String.format(Locale.US, "%.1f", damage);
-            return isCrit ? val + "!" : val;
+            return  val;
         }
     }
 }

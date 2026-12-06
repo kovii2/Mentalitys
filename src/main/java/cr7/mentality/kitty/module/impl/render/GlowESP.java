@@ -2,7 +2,7 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.GlowRenderer;
+import cr7.mentality.auxiliary.render.impl.module.GlowRenderer;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.*;

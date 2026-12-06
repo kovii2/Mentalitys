@@ -42,7 +42,7 @@ public class SpeedTargetSpeed extends Choice {
            return;
        }
 
-        LivingEntity target = Targets.getTarget();
+        LivingEntity target = Targets.getCurrentTarget();
         if (target == null || !target.isAlive() || target.isDeadOrDying() || target.isRemoved()) {
             return;
         }

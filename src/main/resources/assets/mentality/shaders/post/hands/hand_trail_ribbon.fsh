@@ -6,7 +6,6 @@ in vec2 uv;
 out vec4 finalColor;
 
 uniform sampler2D BloomSampler;
-uniform sampler2D MaskSampler;
 
 layout(std140) uniform TrailRibbon {
     vec4 Params;
@@ -16,33 +15,24 @@ layout(std140) uniform TrailRibbon {
 };
 
 void main() {
-    // Ленты — только по контуру руки, без заливки самой ладони.
-    float hand = texture(MaskSampler, uv).a;
-    if (hand < 0.02) discard;
-    if (hand > 0.92) discard;
-
     vec4 bloom = texture(BloomSampler, uv);
-    float coverage = bloom.a;
-    float mask = coverage * smoothstep(0.02, 0.5, hand);
-    if (mask < 0.003) discard;
+    float mask = bloom.a;
+    if (mask < 0.003 || mask > 0.98) discard;
 
     float time = Params.y;
     float width = clamp(Params.w, 0.25, 1.5);
-    float itemColor = RibbonParams.w;
-
     vec2 position = uv * vec2(RibbonParams.y, 1.0);
     float bend = sin(position.y * 19.0 - time * 2.3
             + sin(position.x * 8.0 + time) * 1.2) * RibbonParams.x;
     float contour = mask * 21.0 + bend * 0.65;
     float ribbon = pow(0.5 + 0.5 * cos(contour), 5.0 / width);
-    float outside = 1.0 - smoothstep(0.30, 0.80, hand);
-    float halo = smoothstep(0.003, 0.045, mask) * (1.0 - smoothstep(0.6, 0.98, mask)) * outside;
+    float halo = smoothstep(0.003, 0.045, mask) * (1.0 - smoothstep(0.6, 0.98, mask));
     float flow = 0.82 + 0.18 * sin(position.y * 22.0 - time * 4.0 + contour * 0.4);
     float gradient = 0.5 + 0.5 * sin(position.y * 5.0 - time * 0.8 + mask * 3.0);
 
     vec3 color = mix(GlowColor1.rgb, GlowColor2.rgb, gradient);
     float colorAlpha = mix(GlowColor1.a, GlowColor2.a, gradient);
-    if (itemColor > 0.5) {
+    if (RibbonParams.z > 0.5) {
         color = handsBloomColor(bloom);
         colorAlpha = 1.0;
     }

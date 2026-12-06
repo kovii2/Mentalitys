@@ -17,8 +17,24 @@ public class Animation {
         this.speed = speed;
     }
 
+    private long lastUpdateNanos;
+    private boolean clockStarted;
+
+
     public void update() {
-        this.value = MathUtil.lerp(this.value, this.target, this.speed);
+        long now = System.nanoTime();
+        if (!this.clockStarted) {
+            this.clockStarted = true;
+            this.lastUpdateNanos = now;
+            this.value = MathUtil.lerp(this.value, this.target, this.speed);
+        } else {
+            float delta = (now - this.lastUpdateNanos) / 1.0E9F;
+            this.lastUpdateNanos = now;
+            if (delta <= 0.0F) return;
+            delta = Math.min(delta, 0.1F);
+            double remaining = Math.max(0.0D, 1.0D - this.speed);
+            this.value += (this.target - this.value) * (1.0F - (float) Math.pow(remaining, delta * 60.0D));
+        }
         if (Math.abs(this.target - this.value) < 0.0001F) {
             this.value = this.target;
         }

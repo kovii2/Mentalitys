@@ -2,23 +2,25 @@ package cr7.mentality.kitty.display.mainmenu.tabs;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.IsometricPlayerRenderer;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
-import cr7.mentality.auxiliary.render.renders.menuhelper.CosmeticPreviewRenderState;
-import cr7.mentality.auxiliary.render.renders.menuhelper.IsometricPlayerRenderState;
+import cr7.mentality.auxiliary.render.impl.models.IsometricPlayerRenderer;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
+import cr7.mentality.kitty.render.util.impl.CosmeticPreviewRenderState;
+import cr7.mentality.kitty.render.util.impl.IsometricPlayerRenderState;
 import cr7.mentality.enjoy.RenderExtend;
 import cr7.mentality.kitty.display.mainmenu.PanelLapState;
-import cr7.mentality.kitty.display.mainmenu.popup.CosmeticAddModal;
+import cr7.mentality.kitty.display.mainmenu.panels.ModuleRenderUtil;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.pupue.CosmeticAddModal;
 import cr7.mentality.kitty.module.impl.render.CustomKnife;
+import cr7.mentality.kitty.module.settings.Setting;
+import cr7.mentality.kitty.module.settings.SettingRenderer;
 import cr7.mentality.kitty.module.impl.render.cosmetic.CapeCosmetic;
 import cr7.mentality.kitty.module.impl.render.cosmetic.ImageFiles;
 import cr7.mentality.kitty.module.impl.render.cosmetic.PlayerModelCosmetic;
 import cr7.mentality.kitty.module.impl.render.cosmetic.SkinCosmetic;
 import cr7.mentality.kitty.module.impl.render.cosmetic.WearableModule;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -51,7 +53,6 @@ public class CosmeticsTab extends PanelTab {
     private static final String[] CAPE_MODES = {"Нет", "Fbg", "Bk", "Свой"};
 
     private static final float CHIP_H = 14.0F;
-    private static final float BIND_H = 15.0F;
     private static final float GAP = 3.0F;
     private static final int COLUMNS = 3;
     private static final int SKIN_INPUT_LIMIT = 200;
@@ -62,6 +63,8 @@ public class CosmeticsTab extends PanelTab {
     private boolean skinSelectAll = false;
     private long lastRenderNanos;
     private float sectionAnim = 1.0F;
+    private List<SettingRenderer<?>> knifeRenderers = List.of();
+    private float knifeSettingsHeight = 0.0F;
 
     public CosmeticsTab() {
         super(PanelLapState.Tab.COSMETICS, "Cosmetics", IconUse.PLAYER);
@@ -181,28 +184,29 @@ public class CosmeticsTab extends PanelTab {
         }
     }
 
-    private static float extraTop(int section) {
-        return section == SECTION_KNIVES ? BIND_H + 4.0F : 0.0F;
+    private float extraTop(int section) {
+        return section == SECTION_KNIVES ? knifeSettingsHeight + 6.0F : 0.0F;
     }
 
     private static float modelCardHeight(float width) {
         return Math.max(34.0F, Math.min(52.0F, cellHeight(width)));
     }
 
-    private static float previewHeight(int section, float height) {
+    private float previewHeight(int section, float height) {
         float free = height - CHIP_H - 12.0F - extraTop(section);
-        return Math.max(60.0F, Math.min(112.0F, free * 0.40F));
+        float ratio = section == SECTION_KNIVES ? 0.28F : 0.40F;
+        return Math.max(56.0F, Math.min(112.0F, free * ratio));
     }
 
-    private static float previewTop(float y, int section) {
+    private float previewTop(float y, int section) {
         return y + CHIP_H + 4.0F + extraTop(section);
     }
 
-    private static float gridTop(float y, float height, int section) {
+    private float gridTop(float y, float height, int section) {
         return previewTop(y, section) + previewHeight(section, height) + 4.0F;
     }
 
-    private static float gridHeight(float y, float height, int section) {
+    private float gridHeight(float y, float height, int section) {
         return Math.max(24.0F, y + height - gridTop(y, height, section));
     }
 
@@ -243,7 +247,10 @@ public class CosmeticsTab extends PanelTab {
         }
 
         if (section == SECTION_KNIVES) {
-            drawInspectBind(startX, startY + CHIP_H + 4.0F, totalWidth, mouseX, mouseY, alpha);
+            knifeRenderers = buildKnifeRenderers();
+            knifeSettingsHeight = ModuleRenderUtil.getSettingsTotalHeight(knifeRenderers);
+            ModuleRenderUtil.renderSettingsList(knifeRenderers, startX, startY + CHIP_H + 4.0F, totalWidth,
+                    mouseX, mouseY, alpha);
         }
 
         float previewY = previewTop(startY, section);
@@ -595,24 +602,18 @@ public class CosmeticsTab extends PanelTab {
         return Math.min(size, rows * 2);
     }
 
-    private static void drawInspectBind(float x, float y, float width, int mouseX, int mouseY, float alpha) {
+    private static List<SettingRenderer<?>> buildKnifeRenderers() {
         CustomKnife knife = CustomKnife.INSTANCE;
-        boolean binding = knife != null && knife.isBindingInspect();
-        boolean hovered = inside(mouseX, mouseY, x, y, width, BIND_H);
-        int bg = binding ? Theme.getAccentWithAlpha(70) : (hovered ? 0xFF1B1D28 : 0xFF14161F);
-        Render2D.drawRoundedRect(x, y, width, BIND_H, 3.0F, ColorUtil.multiplyAlpha(bg, alpha));
-
-        String label = Fonts.SF_MEDIUM.trimToWidth("Бинд осмотра", width - 66.0F, 8.0F);
-        Fonts.drawString(Fonts.SF_MEDIUM, label, x + 6.0F, y + 3.5F, 8.0F,
-                ColorUtil.multiplyAlpha(hovered || binding ? ColorUtil.WHITE : Theme.TEXT_MUTED, alpha));
-
-        String key = knife == null ? "NONE" : (binding ? "..." : knife.inspectKey.getDisplayValue());
-        float keyW = Fonts.SF_MEDIUM.getWidth(key, 7.5F) + 10.0F;
-        float keyX = x + width - keyW - 4.0F;
-        Render2D.drawRoundedRect(keyX, y + 2.5F, keyW, BIND_H - 5.0F, 2.0F,
-                ColorUtil.multiplyAlpha(binding ? Theme.getAccentColor() : 0x50202230, alpha));
-        Fonts.drawCenteredString(Fonts.SF_MEDIUM, key, keyX + keyW / 2.0F, y + 5.0F, 7.5F,
-                ColorUtil.multiplyAlpha(binding ? ColorUtil.WHITE : Theme.TEXT_MUTED, alpha));
+        if (knife == null) return List.of();
+        List<SettingRenderer<?>> out = new ArrayList<>();
+        for (SettingRenderer<?> renderer : knife.getSettingRenderers()) {
+            Setting<?> setting = renderer.getSetting();
+            if (setting != knife.inspectKey && setting != knife.onlyWeapon && setting != knife.hideOffhand) {
+                continue;
+            }
+            out.add(renderer);
+        }
+        return out;
     }
 
     private static void drawModel(GuiGraphicsExtractor extractor, WearableModule.Item item,
@@ -710,10 +711,12 @@ public class CosmeticsTab extends PanelTab {
             }
         }
 
-        if (section == SECTION_KNIVES && inside(mouseX, mouseY, x, y + CHIP_H + 4.0F, width, BIND_H)) {
-            CustomKnife knife = CustomKnife.INSTANCE;
-            if (knife != null) knife.beginInspectBind();
-            return true;
+        if (section == SECTION_KNIVES) {
+            float settingsTop = y + CHIP_H + 4.0F;
+            if (ModuleRenderUtil.clickSettingsList(knifeRenderers, x, settingsTop, width, mouseX, mouseY, button,
+                    settingsTop, settingsTop + knifeSettingsHeight)) {
+                return true;
+            }
         }
 
         if (section == SECTION_SKIN) {
@@ -947,6 +950,11 @@ public class CosmeticsTab extends PanelTab {
     }
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (section == SECTION_KNIVES) {
+            for (SettingRenderer<?> renderer : knifeRenderers) {
+                renderer.keyPressed(keyCode, scanCode, modifiers);
+            }
+        }
         if (!isTyping()) return false;
 
         boolean ctrl = (modifiers & GLFW.GLFW_MOD_CONTROL) != 0 || (modifiers & GLFW.GLFW_MOD_SUPER) != 0;
@@ -1022,6 +1030,6 @@ public class CosmeticsTab extends PanelTab {
     @Override
     public void handleScroll(PanelLapState state, double deltaY) {
         if (section == SECTION_SKIN || section == SECTION_CAPE) return;
-        state.scroll((float) deltaY * 26.0F);
+        state.scroll((float) deltaY * (section == SECTION_KNIVES ? 40.0F : 26.0F));
     }
 }

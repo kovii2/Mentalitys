@@ -3,11 +3,11 @@ package cr7.mentality.kitty.display.mainmenu;
 import lombok.Getter;
 import lombok.Setter;
 import cr7.mentality.kitty.display.mainmenu.popup.Modal;
-import cr7.mentality.kitty.display.mainmenu.popup.ModuleSettingsModal;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.pupue.ModuleSettingsModal;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.font.Fonts;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -15,7 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Getter
 @Setter
 public final class PanelLapState {
-    public enum Tab { CATEGORY, COSMETICS, ACCOUNTS, SETTINGS, AUTOBUY }
+    public enum Tab { CATEGORY, INTERFACE, COSMETICS, ACCOUNTS, SETTINGS, AUTOBUY }
 
     private final Animation openAnimation = new Animation(0.0F, 0.16F);
     private final Animation categoryAnim = new Animation(1.0F, 0.35F);
@@ -188,50 +188,23 @@ public final class PanelLapState {
         this.accountAddOpen = false;
         resetScroll();
     }
-
-    public void openCosmeticsTab() {
-        if (this.currentTab != Tab.COSMETICS) {
-            this.currentTab = Tab.COSMETICS;
-            this.categoryDirection = 1;
-            this.categoryAnim.setValue(0.7F);
-            this.categoryAnim.setTarget(1.0F);
-            this.accountAddOpen = false;
-            resetScroll();
-        }
+    public void openTab(Tab tab) {
+        if (this.currentTab == tab) return;
+        this.currentTab = tab;
+        this.searchFocused = false;
+        this.searchQuery = "";
+        this.categoryDirection = 1;
+        this.categoryAnim.setValue(0.7F);
+        this.categoryAnim.setTarget(1.0F);
+        this.accountAddOpen = false;
+        resetScroll();
     }
 
-    public void openAccountsTab() {
-        if (this.currentTab != Tab.ACCOUNTS) {
-            this.currentTab = Tab.ACCOUNTS;
-            this.categoryDirection = 1;
-            this.categoryAnim.setValue(0.7F);
-            this.categoryAnim.setTarget(1.0F);
-            this.accountAddOpen = false;
-            resetScroll();
-        }
-    }
-
-    public void openSettingsTab() {
-        if (this.currentTab != Tab.SETTINGS) {
-            this.currentTab = Tab.SETTINGS;
-            this.categoryDirection = 1;
-            this.categoryAnim.setValue(0.7F);
-            this.categoryAnim.setTarget(1.0F);
-            this.accountAddOpen = false;
-            resetScroll();
-        }
-    }
-
-    public void openAutoBuyTab() {
-        if (this.currentTab != Tab.AUTOBUY) {
-            this.currentTab = Tab.AUTOBUY;
-            this.categoryDirection = 1;
-            this.categoryAnim.setValue(0.7F);
-            this.categoryAnim.setTarget(1.0F);
-            this.accountAddOpen = false;
-            resetScroll();
-        }
-    }
+    public void openCosmeticsTab() { openTab(Tab.COSMETICS); }
+    public void openInterfaceTab() { openTab(Tab.INTERFACE); }
+    public void openAccountsTab() { openTab(Tab.ACCOUNTS); }
+    public void openSettingsTab() { openTab(Tab.SETTINGS); }
+    public void openAutoBuyTab() { openTab(Tab.AUTOBUY); }
 
     public void suspend() {
         this.open = false;

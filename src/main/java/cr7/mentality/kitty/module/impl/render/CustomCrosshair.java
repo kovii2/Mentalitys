@@ -1,11 +1,11 @@
 package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.Client;
-import cr7.mentality.auxiliary.render.Render2D;
+import cr7.mentality.kitty.render.sys2d.Render2D;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
-import cr7.mentality.kitty.display.mainmenu.popup.CrosshairEditorModal;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.module.CrosshairEditorModal;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.ButtonSetting;

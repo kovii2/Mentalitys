@@ -1,6 +1,6 @@
 package cr7.mentality.enjoy.mixin.gui;
 
-import cr7.mentality.kitty.display.mainmenu.title.CustomTitleScreen;
+import cr7.mentality.kitty.display.kidscry2day.CustomTitleScreen;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;

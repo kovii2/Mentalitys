@@ -11,8 +11,6 @@ layout(std140) uniform WorldParticleUniforms {
 };
 
 void main() {
-    // Спад яркости в bloom.png лежит в альфе (RGB там белый), поэтому берём a * rgb:
-    // .r давал ровный диск без градиента, и на Vulkan/GL он выглядел по-разному.
     vec4 texel = texture(BloomSampler, uv);
     float intensity = texel.a * max(max(texel.r, texel.g), texel.b);
     float strength = intensity * tint.a;

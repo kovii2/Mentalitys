@@ -1,6 +1,5 @@
 #version 330 core
 
-// Vulkan требует, чтобы все не-сэмплерные uniform'ы лежали в блоке (std140).
 layout(std140) uniform MenuBackgroundUniforms {
     vec4 ColorA;
     vec4 ColorB;

@@ -3,9 +3,11 @@ package cr7.mentality.kitty.module.impl.combat;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.player.InventoryUtil;
+import cr7.mentality.auxiliary.player.MoveUtility;
 import cr7.mentality.auxiliary.player.SwapManager;
 import cr7.mentality.auxiliary.player.TaskUtil;
 import cr7.mentality.auxiliary.render.Render3D;
+import cr7.mentality.cc.Angle;
 import cr7.mentality.cc.RotationHandler;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.EntityAddEvent;
@@ -183,7 +185,7 @@ public final class  TargetPearl extends Module {
 
     private void executeSilentThrow(LocalPlayer player, Vec3 targetLanding, float yaw, float pitch) {
         boolean inHands = player.getMainHandItem().is(Items.ENDER_PEARL) || player.getOffhandItem().is(Items.ENDER_PEARL);
-        boolean willDelaySwap = !inHands && (player.isSprinting() || isPlayerMoving(player));
+        boolean willDelaySwap = !inHands && (player.isSprinting() || MoveUtility.isMoving());
 
         if (!willDelaySwap) {
             applySilentRotation(player, yaw, pitch);
@@ -191,7 +193,7 @@ public final class  TargetPearl extends Module {
             restoreSilentRotation(player);
         } else {
             int delay = SwapManager.INSTANCE.isGroundMode() ? 2 : 1;
-            RotationHandler.setRotation(yaw, pitch, RotationHandler.Priority.HIGHEST);
+            RotationHandler.setRotation(new Angle(yaw, pitch), RotationHandler.Priority.HIGHEST);
 
             TaskUtil.addTask(delay, () -> {
                 LocalPlayer p = player();
@@ -213,7 +215,7 @@ public final class  TargetPearl extends Module {
     }
 
     private void applySilentRotation(LocalPlayer player, float yaw, float pitch) {
-        RotationHandler.setRotation(yaw, pitch, RotationHandler.Priority.HIGHEST);
+        RotationHandler.setRotation(new Angle(yaw, pitch), RotationHandler.Priority.HIGHEST);
 
         this.savedRealYaw = player.getYRot();
         this.savedRealPitch = player.getXRot();
@@ -223,11 +225,7 @@ public final class  TargetPearl extends Module {
         player.setYRot(yaw);
         player.setXRot(pitch);
 
-        if (mc.getConnection() != null) {
-            mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(
-                    yaw, pitch, player.onGround(), player.horizontalCollision
-            ));
-        }
+
     }
 
     private void restoreSilentRotation(LocalPlayer player) {
@@ -239,14 +237,7 @@ public final class  TargetPearl extends Module {
         RotationHandler.disengage("Fast");
     }
 
-    private boolean isPlayerMoving(LocalPlayer player) {
-        return player.input != null && (
-                player.input.keyPresses.forward() ||
-                        player.input.keyPresses.backward() ||
-                        player.input.keyPresses.left() ||
-                        player.input.keyPresses.right()
-        );
-    }
+
 
 
 

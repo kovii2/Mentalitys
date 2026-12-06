@@ -1,5 +1,7 @@
 #version 330 core
 
+#moj_import <mentality:hands_item_color.glsl>
+
 in vec2 uv;
 out vec4 finalColor;
 
@@ -50,6 +52,9 @@ void main() {
 
     float handFactor = smoothstep(0.40, 0.60, uv.x);
     vec4 flameColor = mix(ColorLeft, ColorRight, handFactor);
+    if (CompositeParams.y > 0.5) {
+        flameColor.rgb = handsItemColor(vec4(texture(MaskSampler, uv).rgb, 1.0));
+    }
 
     float glow = pow(clamp(field, 0.0, 1.0), 1.0);
     float flicker = 0.92 + 0.08 * vnoise(vec2(time * 3.0, uv.x * 9.0));

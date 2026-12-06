@@ -6,8 +6,10 @@ import org.lwjgl.glfw.GLFW;
 import cr7.mentality.Client;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.persiki.KeyUtil;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.auxiliary.client.clients.TextInput;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.display.mainmenu.panels.DropdownRenderer;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.pupue.BindModeModal;
 import cr7.mentality.kitty.display.mainmenu.tabs.CosmeticsTab;
 import cr7.mentality.kitty.display.mainmenu.panels.PanelsRenderer;
 import cr7.mentality.kitty.module.Category;
@@ -49,6 +51,12 @@ public final class PanelLapSuperimposition {
                 state.setActiveModal(null);
             }
         }
+    }
+
+    public boolean isMouseOverGui(PanelLapState state, int mouseX, int mouseY) {
+        return isDropdownMode()
+                ? dropdownRenderer.isMouseOverGui(mouseX, mouseY)
+                : panelsRenderer.isMouseOverGui(state, mouseX, mouseY);
     }
 
     public void handleScroll(PanelLapState state, double deltaY, int mouseX, int mouseY) {
@@ -100,6 +108,7 @@ public final class PanelLapSuperimposition {
             if (m.isBinding()) {
                 m.getBind().setSingle(KeyUtil.fromMouseButton(button));
                 m.setBinding(false);
+                PanelRefractions.openModal(new BindModeModal(m, mouseX + 10.0F, mouseY + 10.0F));
                 if (tracked) heldButtons[button] = true;
                 return true;
             }
@@ -134,21 +143,16 @@ public final class PanelLapSuperimposition {
                 state.setAccountAddQuery("");
                 return true;
             }
-            if (key == GLFW.GLFW_KEY_BACKSPACE && !state.getAccountAddQuery().isEmpty()) {
-                state.setAccountAddQuery(state.getAccountAddQuery().substring(0, state.getAccountAddQuery().length() - 1));
+            if (key == GLFW.GLFW_KEY_BACKSPACE) {
+                state.setAccountAddQuery(TextInput.backspace(state.getAccountAddQuery()));
                 return true;
             }
             if ((modifiers & GLFW.GLFW_MOD_CONTROL) != 0 && key == GLFW.GLFW_KEY_V) {
-                String paste = mc.keyboardHandler.getClipboard();
-                if (paste != null) {
-                    paste = paste.replaceAll("[^a-zA-Z0-9_]", "");
-                    String res = state.getAccountAddQuery() + paste;
-                    if (res.length() > 16) res = res.substring(0, 16);
-                    state.setAccountAddQuery(res);
-                }
+                state.setAccountAddQuery(TextInput.append(state.getAccountAddQuery(),
+                        TextInput.sanitizeNickname(mc.keyboardHandler.getClipboard()), 16));
                 return true;
             }
-            return true;
+            return false;
         }
 
         if (CosmeticsTab.INSTANCE != null
@@ -178,6 +182,9 @@ public final class PanelLapSuperimposition {
                 } else {
                     m.getBind().setSingle(key);
                     m.setBinding(false);
+                    int mouseX = (int) Math.round(mc.mouseHandler.getScaledXPos(mc.getWindow()));
+                    int mouseY = (int) Math.round(mc.mouseHandler.getScaledYPos(mc.getWindow()));
+                    PanelRefractions.openModal(new BindModeModal(m, mouseX + 10.0F, mouseY + 10.0F));
                 }
                 return true;
             }
@@ -191,7 +198,7 @@ public final class PanelLapSuperimposition {
                 if (dropdownRenderer.getActiveSection() != DropdownRenderer.MainSection.OTHER) {
                     dropdownRenderer.triggerFind(state);
                 }
-            } else {
+            } else if (state.getCurrentTab() == PanelLapState.Tab.CATEGORY) {
                 state.setSearchFocused(true);
             }
             return true;
@@ -209,8 +216,8 @@ public final class PanelLapSuperimposition {
                 state.setSearchFocused(false);
                 return true;
             }
-            if (key == GLFW.GLFW_KEY_BACKSPACE && state.getSearchQuery() != null && !state.getSearchQuery().isEmpty()) {
-                state.setSearchQuery(state.getSearchQuery().substring(0, state.getSearchQuery().length() - 1));
+            if (key == GLFW.GLFW_KEY_BACKSPACE) {
+                state.setSearchQuery(TextInput.backspace(state.getSearchQuery()));
                 state.resetScroll();
                 return true;
             }
@@ -234,9 +241,7 @@ public final class PanelLapSuperimposition {
         }
 
         if (state.isAccountAddOpen()) {
-            if (state.getAccountAddQuery().length() < 16 && (Character.isLetterOrDigit(codePoint) || codePoint == '_')) {
-                state.setAccountAddQuery(state.getAccountAddQuery() + (char) codePoint);
-            }
+            state.setAccountAddQuery(TextInput.appendCodePoint(state.getAccountAddQuery(), codePoint, 16));
             return;
         }
 

@@ -1,14 +1,19 @@
 package cr7.mentality.kitty.display.hud;
 
+import cr7.mentality.Client;
 import cr7.mentality.IMinecraft;
+import cr7.mentality.auxiliary.client.clients.Theme;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.module.impl.render.Interface;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.MouseInputEvent;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.descrimention.HudConfig;
+import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
 import cr7.mentality.kitty.display.hud.descrimention.HudDraggable;
 import cr7.mentality.kitty.display.hud.descrimention.HudSnapHelper;
 import cr7.mentality.kitty.display.hud.impl.*;
@@ -57,6 +62,13 @@ public final class HudManager implements IMinecraft {
     private float contextMenuY = 0.0F;
     private final Animation menuFadeAnim = new Animation(0.0F, 0.22F);
 
+    private int tuningSlider = 0;
+    private boolean tuningDragging = false;
+    private float tuningDragOffsetX = 0.0F, tuningDragOffsetY = 0.0F;
+    private float tuningX = Float.NaN, tuningY = Float.NaN, tuningW = 112.0F, tuningH = 40.0F;
+    private float alphaBarX = 0.0F, alphaBarY = 0.0F, alphaBarW = 0.0F;
+    private float satBarX = 0.0F, satBarY = 0.0F, satBarW = 0.0F;
+
     private float lastScreenWidth = -1;
     private float lastScreenHeight = -1;
     private float lastHudScale = -1;
@@ -99,6 +111,11 @@ public final class HudManager implements IMinecraft {
     }
 
     public boolean isDraggableScreenOpen() {
+        if (mc.gui != null && mc.gui.screen() instanceof ChatScreen) return true;
+        return PanelRefractions.isOpen();
+    }
+
+    private boolean isChatEditMode() {
         return mc.gui != null && mc.gui.screen() instanceof ChatScreen;
     }
 
@@ -129,6 +146,11 @@ public final class HudManager implements IMinecraft {
 
     public void renderHud(Render2DEvent event) {
         if (mc == null || mc.getWindow() == null) return;
+
+        if (Client.INSTANCE != null && Client.INSTANCE.moduleManager != null) {
+            Interface ui = Client.INSTANCE.moduleManager.anInterface;
+            if (ui != null) ui.applyHudState();
+        }
 
         float screenW = mc.getWindow().getGuiScaledWidth();
         float screenH = mc.getWindow().getGuiScaledHeight();
@@ -231,6 +253,43 @@ public final class HudManager implements IMinecraft {
         } else if (animVal <= 0.01F && !contextMenuOpen) {
             contextMenuElement = null;
         }
+
+
+    }
+
+
+    private int tuningSliderAt(double mouseX, double mouseY) {
+        if (mouseY >= alphaBarY - 5.0F && mouseY <= alphaBarY + 7.0F
+                && mouseX >= alphaBarX - 4.0F && mouseX <= alphaBarX + alphaBarW + 4.0F) {
+            return 1;
+        }
+        if (mouseY >= satBarY - 5.0F && mouseY <= satBarY + 7.0F
+                && mouseX >= satBarX - 4.0F && mouseX <= satBarX + satBarW + 4.0F) {
+            return 2;
+        }
+        return 0;
+    }
+
+    private static boolean strokeInside(double mouseX, double mouseY, float x, float y, float w, float h) {
+        return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+    }
+
+    private void applyTuningValue(int slider, double mouseX) {
+        float barX = slider == 1 ? alphaBarX : satBarX;
+        float barW = slider == 1 ? alphaBarW : satBarW;
+        if (barW <= 0.0F) return;
+        float pct = Mth.clamp((float) ((mouseX - barX) / barW), 0.0F, 1.0F);
+        if (slider == 1) setHudalpha(pct);
+        else setHudSaturation(pct);
+        syncTuningToInterface();
+    }
+
+    private void syncTuningToInterface() {
+        if (Client.INSTANCE == null || Client.INSTANCE.moduleManager == null) return;
+        Interface ui = Client.INSTANCE.moduleManager.anInterface;
+        if (ui == null) return;
+        ui.proz.setValue(hudalpha);
+        ui.saturation.setValue(hudSaturation);
     }
 
     private void updateElementDragging(HudElement target, double mouseX, double mouseY, float screenW, float screenH) {
@@ -295,6 +354,9 @@ public final class HudManager implements IMinecraft {
         float screenW = mc.getWindow().getGuiScaledWidth();
         float screenH = mc.getWindow().getGuiScaledHeight();
 
+        boolean overGui = PanelRefractions.isMouseOverGui((int) Math.round(mouseX), (int) Math.round(mouseY));
+
+
         if (contextMenuOpen && contextMenuElement != null && event.getAction() == GLFW.GLFW_PRESS && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             if (contextMenuElement.handleContextMenuClick(contextMenuX, contextMenuY, mouseX, mouseY, event.getButton())) {
                 HudConfig.save();
@@ -304,7 +366,7 @@ public final class HudManager implements IMinecraft {
             contextMenuOpen = false;
         }
 
-        if (event.getAction() == GLFW.GLFW_PRESS && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && !overGui) {
             for (int i = elements.size() - 1; i >= 0; i--) {
                 HudElement el = elements.get(i);
                 if (!el.isEnabled()) continue;
@@ -326,7 +388,7 @@ public final class HudManager implements IMinecraft {
             return;
         }
 
-        if (event.getAction() == GLFW.GLFW_PRESS && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT && !overGui) {
             for (int i = elements.size() - 1; i >= 0; i--) {
                 HudElement el = elements.get(i);
                 if (!el.isEnabled()) continue;

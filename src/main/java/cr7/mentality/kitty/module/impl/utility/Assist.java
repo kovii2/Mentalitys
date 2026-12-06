@@ -45,7 +45,7 @@ import cr7.mentality.enjoy.event.list.MouseInputEvent;
 import cr7.mentality.enjoy.event.list.PacketEvent;
 import cr7.mentality.enjoy.event.list.PlayerTickEvent;
 import cr7.mentality.kitty.display.mainmenu.PanelRefractions;
-import cr7.mentality.kitty.display.mainmenu.popup.ServerHelperModal;
+import cr7.mentality.kitty.display.mainmenu.popup.impl.module.ServerHelperModal;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
 import cr7.mentality.kitty.module.settings.impl.BindSetting;

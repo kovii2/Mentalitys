@@ -6,7 +6,6 @@ in vec2 uv;
 out vec4 finalColor;
 
 uniform sampler2D BloomSampler;
-uniform sampler2D MaskSampler;
 
 layout(std140) uniform TrailEnergy {
     vec4 Params;
@@ -16,31 +15,21 @@ layout(std140) uniform TrailEnergy {
 };
 
 void main() {
-    // Шлейф живёт только у руки: внутри ладони его нет (это контур, как у огня),
-    // а по всему экрану он не расходится, потому что запирается по чёткой маске.
-    float hand = texture(MaskSampler, uv).a;
-    if (hand < 0.015) discard;
-    if (hand > 0.92) discard;
-
     vec4 bloom = texture(BloomSampler, uv);
-    float coverage = bloom.a;
-    float mask = coverage * smoothstep(0.015, 0.45, hand);
+    float mask = bloom.a;
     if (mask < 0.001) discard;
 
     float time = EnergyParams.x;
     float strength = EnergyParams.y;
     float pulseStrength = EnergyParams.z;
-    float itemColor = EnergyParams.w;
-
     float exposure = Params.x * strength;
     float halo = smoothstep(0.002, 0.24, mask);
     float body = smoothstep(0.10, 0.58, mask);
     float core = smoothstep(0.38, 0.92, mask * exposure);
 
     float gradient = smoothstep(0.18, 0.92, uv.y);
-    vec3 bloomTint = handsBloomColor(bloom);
-    vec3 color1 = itemColor > 0.5 ? bloomTint : GlowColor1.rgb;
-    vec3 color2 = itemColor > 0.5 ? color1 : GlowColor2.rgb;
+    vec3 color1 = Params.y > 0.5 ? handsBloomColor(bloom) : GlowColor1.rgb;
+    vec3 color2 = Params.y > 0.5 ? color1 : GlowColor2.rgb;
     vec3 baseColor = mix(color1, color2, gradient);
     vec3 outerColor = mix(color2, baseColor, 0.35);
 
@@ -58,12 +47,9 @@ void main() {
     color = mix(color, min(baseColor * 1.22, vec3(1.0)), core * 0.72);
     color += mix(baseColor, color1, 0.55) * filament * 0.42;
 
-    // Контур: гасим всё, что приходится на саму руку, оставляя ореол снаружи.
-    float outside = 1.0 - smoothstep(0.30, 0.80, hand);
-
     float sourceAlpha = clamp(
             (halo * 0.22 + body * 0.38 + core * 0.34 + filament * 0.12)
-                    * exposure * pulse * outside,
+                    * exposure * pulse,
             0.0, 0.94
     );
     float frameScale = clamp(Params.w * 60.0, 0.0, 6.0);

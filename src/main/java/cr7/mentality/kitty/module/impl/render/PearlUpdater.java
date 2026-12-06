@@ -2,7 +2,7 @@ package cr7.mentality.kitty.module.impl.render;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.world.module.s.PearlBlockWaveRenderer;
+import cr7.mentality.auxiliary.render.impl.module.s.PearlBlockWaveRenderer;
 import cr7.mentality.enjoy.event.Event;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.LevelRenderPostEvent;

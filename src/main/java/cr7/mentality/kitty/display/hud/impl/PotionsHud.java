@@ -1,6 +1,5 @@
 package cr7.mentality.kitty.display.hud.impl;
 
-import com.google.gson.JsonObject;
 import cr7.mentality.kitty.module.settings.EnumChoice;
 import cr7.mentality.kitty.module.settings.impl.EnumSetting;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -9,13 +8,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import org.lwjgl.glfw.GLFW;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
@@ -120,7 +118,7 @@ public final class PotionsHud extends HudElement implements IMinecraft {
                 String timeStr;
                 if (instance.isInfiniteDuration()) {
                     fraction = 1.0F;
-                    timeStr = "∞";
+                    timeStr = "** : **";
                 } else {
                     int duration = instance.getDuration();
                     int max = Math.max(duration, maxDurations.getOrDefault(spriteId, 0));

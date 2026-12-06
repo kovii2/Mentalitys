@@ -47,7 +47,7 @@ public abstract class Choice extends SettingHolder implements IMinecraft, EventL
     }
 
 
-    protected SliderSetting slider(String name, float def, float min, float max, float inc) {
+    public SliderSetting slider(String name, float def, float min, float max, float inc) {
         return register(new SliderSetting(name, def, min, max, inc));
     }
 
@@ -58,7 +58,7 @@ public abstract class Choice extends SettingHolder implements IMinecraft, EventL
     }
 
 
-    protected CheckBox checkbox(String name, boolean def) {
+    public CheckBox checkbox(String name, boolean def) {
         return register(new CheckBox(name, def));
     }
 
@@ -69,7 +69,7 @@ public abstract class Choice extends SettingHolder implements IMinecraft, EventL
     }
 
 
-    protected ModeSetting mode(String name, String def, String... modes) {
+    public ModeSetting mode(String name, String def, String... modes) {
         return register(new ModeSetting(name, def, modes));
     }
 
@@ -80,7 +80,7 @@ public abstract class Choice extends SettingHolder implements IMinecraft, EventL
     }
 
 
-    protected ColorSetting color(String name, int def) {
+    public ColorSetting color(String name, int def) {
         return register(new ColorSetting(name, def));
     }
 

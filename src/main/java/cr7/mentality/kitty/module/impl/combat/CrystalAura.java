@@ -5,6 +5,7 @@ import cr7.mentality.auxiliary.client.clients.Targets;
 import cr7.mentality.auxiliary.network.NetworkUtils;
 import cr7.mentality.auxiliary.player.PlayerUtil;
 import cr7.mentality.auxiliary.render.Render3D;
+import cr7.mentality.cc.Angle;
 import cr7.mentality.cc.RotationHandler;
 import cr7.mentality.cc.utils.RayTraceUtils;
 import cr7.mentality.enjoy.event.EventTarget;
@@ -37,8 +38,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class CrystalAura extends Module {
     public static CrystalAura INSTANCE;
@@ -52,8 +55,9 @@ public final class CrystalAura extends Module {
 
     private final HeaderSetting logicHeader = header("Логика боя");
     public final CheckBox useAnchors = checkbox("Якори", false);
-    public final CheckBox autoKrot = checkbox("Копать (", true);
+    public final CheckBox autoKrot = checkbox("Копать", true);
     public final CheckBox restoreSlot = checkbox("Возвращать слот", true);
+    public final SliderSetting placeDelay = slider("Задержка кристалла", 0.0f, 0.0f, 5.0f, 1.0f);
 
     public PlaceData placeData;
     public PlaceData prevData;
@@ -64,6 +68,8 @@ public final class CrystalAura extends Module {
     private int miningToolSlot = -1;
     private BlockPos pendingObsidianPos = null;
     private int obsidianCooldown = 0;
+    private int crystalPlaceCooldown = 0;
+    private Vec3 activeHitVec = null;
     public PlayerUtil playerUtil;
 
     private static BlockPos renderBasePos = null;
@@ -73,7 +79,7 @@ public final class CrystalAura extends Module {
 
     public record PlaceInfo(BlockPos neighbor, Direction face, Vec3 hitVec, RotationData rotation) {}
 
-    private record BreakCandidate(BlockPos blockToMine, int cost, double damage, Direction face, RotationData rot) {}
+    private record BreakCandidate(BlockPos blockToMine, int cost, double damage, Direction face, RotationData rot, Vec3 hitVec) {}
 
     public CrystalAura() {
         super("CrystalAura", "Бебе", Category.COMBAT);
@@ -87,11 +93,14 @@ public final class CrystalAura extends Module {
         this.placeData = null;
         this.prevData = null;
         this.rotation = null;
+        this.activeHitVec = null;
         this.pendingObsidianPos = null;
         this.obsidianCooldown = 0;
+        this.crystalPlaceCooldown = 0;
         renderBasePos = null;
         renderCrystalPos = null;
-        RotationHandler.disengage("sharp");
+        Targets.reset();
+        RotationHandler.disengage("sharp", RotationHandler.OWNER_CRYSTAL);
     }
 
     private void resetMining() {
@@ -118,9 +127,8 @@ public final class CrystalAura extends Module {
             renderCrystalPos = null;
         }
 
-        if (this.obsidianCooldown > 0) {
-            this.obsidianCooldown--;
-        }
+        if (this.obsidianCooldown > 0) this.obsidianCooldown--;
+        if (this.crystalPlaceCooldown > 0) this.crystalPlaceCooldown--;
 
         if (this.pendingObsidianPos != null && mc.level.getBlockState(this.pendingObsidianPos).is(Blocks.OBSIDIAN)) {
             this.pendingObsidianPos = null;
@@ -131,7 +139,8 @@ public final class CrystalAura extends Module {
             resetMining();
             this.placeData = null;
             this.rotation = null;
-            RotationHandler.disengage("sharp");
+            this.activeHitVec = null;
+            RotationHandler.disengage("sharp", RotationHandler.OWNER_CRYSTAL);
             return;
         }
 
@@ -147,14 +156,12 @@ public final class CrystalAura extends Module {
         if (crystalAttack.damage() >= this.minDamage.getValue()) {
             finalData = crystalAttack;
         }
-
-        if (finalData == null && crystalSlot != -1) {
+        if (finalData == null && crystalSlot != -1 && this.crystalPlaceCooldown <= 0) {
             PlaceData placeCrystal = findPlaceCrystal(target);
             if (placeCrystal != null && placeCrystal.damage() >= this.minDamage.getValue()) {
                 finalData = placeCrystal;
             }
         }
-
         if (finalData == null && this.startedMining && this.currentMiningPos != null && this.autoKrot.get()) {
             PlaceData breakData = findSmartBreak(target);
             if (breakData != null) {
@@ -211,7 +218,8 @@ public final class CrystalAura extends Module {
             if (this.startedMining) resetMining();
             this.placeData = null;
             this.rotation = null;
-            RotationHandler.disengage("sharp");
+            this.activeHitVec = null;
+            RotationHandler.disengage("sharp", RotationHandler.OWNER_CRYSTAL);
             return;
         }
 
@@ -219,8 +227,8 @@ public final class CrystalAura extends Module {
         this.prevData = finalData;
 
         if (finalData.rotation() != null) {
-            RotationHandler.setRotation(finalData.rotation().getYaw(), finalData.rotation().getPitch(), RotationHandler.Priority.HIGHEST);
             this.rotation = finalData.rotation();
+            RotationHandler.setRotation(new Angle(finalData.rotation().getYaw(), finalData.rotation().getPitch()), RotationHandler.Priority.HIGHEST, RotationHandler.OWNER_CRYSTAL);
         }
 
         float curYaw = RotationHandler.getServerYaw();
@@ -230,7 +238,7 @@ public final class CrystalAura extends Module {
         if (finalData.rotation() != null) {
             float yawDiff = Math.abs(Mth.wrapDegrees(curYaw - finalData.rotation().getYaw()));
             float pitchDiff = Math.abs(curPitch - finalData.rotation().getPitch());
-            if (yawDiff > 35.0f || pitchDiff > 35.0f) {
+            if (yawDiff > 8.0f || pitchDiff > 8.0f) {
                 rotationReady = false;
             }
         }
@@ -239,7 +247,7 @@ public final class CrystalAura extends Module {
             if (this.startedMining) resetMining();
             if (finalData.entity() != null && rotationReady) {
                 Vec3 eye = mc.player.getEyePosition();
-                Vec3 nearest = getNearestPoint(eye, finalData.entity().getBoundingBox());
+                Vec3 nearest = getAccurateCrystalHitVec((EndCrystal) finalData.entity());
                 boolean canSee = mc.player.hasLineOfSight(finalData.entity());
                 double maxRange = canSee ? 4.5 : this.wallRange.getValue();
 
@@ -279,9 +287,9 @@ public final class CrystalAura extends Module {
             return;
         }
 
-        Vec3 hitVec = RayTraceUtils.getHitVec(finalData.pos(), finalData.face());
+        Vec3 hitVec = this.activeHitVec != null ? this.activeHitVec : RayTraceUtils.getHitVec(finalData.pos(), finalData.face());
         double hitDistSq = mc.player.getEyePosition().distanceToSqr(hitVec);
-        boolean canSee = canSeeHitVec(hitVec, finalData.pos());
+        boolean canSee = RayTraceUtils.canSeeHitVec(hitVec, finalData.pos());
         double maxDist = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
 
         if (hitDistSq > maxDist * maxDist) {
@@ -303,6 +311,7 @@ public final class CrystalAura extends Module {
             setRender(finalData.pos().relative(finalData.face()), null, new Color(60, 90, 255));
         } else if (finalData.action() == Action.CRYSTAL) {
             setRender(finalData.pos(), finalData.pos().above(), new Color(185, 75, 255));
+            this.crystalPlaceCooldown = this.placeDelay.getValue().intValue();
         } else if (finalData.action() == Action.ANCHOR_BOOM) {
             setRender(finalData.pos(), null, new Color(255, 170, 0));
         }
@@ -330,6 +339,7 @@ public final class CrystalAura extends Module {
         BlockPos bestBasePos = null;
         Direction bestFace = null;
         RotationData bestRot = null;
+        Vec3 bestHitVec = null;
         double bestScore = -99999.0;
         double finalDamage = 0.0;
 
@@ -347,7 +357,8 @@ public final class CrystalAura extends Module {
 
                     BlockPos obsidianPos = new BlockPos(targetPos.getX() + x, currentY, targetPos.getZ() + z);
 
-                    if (!mc.level.getBlockState(obsidianPos).canBeReplaced()) continue;
+                    BlockState obsState = mc.level.getBlockState(obsidianPos);
+                    if (!obsState.canBeReplaced() || !obsState.getFluidState().isEmpty()) continue;
 
                     BlockPos crystalPos = obsidianPos.above();
                     if (!mc.level.getBlockState(crystalPos).isAir()) continue;
@@ -389,6 +400,7 @@ public final class CrystalAura extends Module {
                         bestBasePos = place.neighbor();
                         bestFace = place.face();
                         bestRot = place.rotation();
+                        bestHitVec = place.hitVec();
                     }
                 }
             }
@@ -397,9 +409,14 @@ public final class CrystalAura extends Module {
                 break;
             }
         }
+        if (bestBasePos == null || bestFace == null) {
+            return null;
+        }
 
+        this.activeHitVec = bestHitVec;
         return new PlaceData(bestBasePos, bestFace, finalDamage, bestRot, Action.OBSIDIAN, null, null);
     }
+
     public PlaceData findPlaceCrystal(Player target) {
         int targetFeetY = Mth.floor(target.getBoundingBox().minY);
         BlockPos targetPos = BlockPos.containing(target.getX(), targetFeetY, target.getZ());
@@ -407,6 +424,7 @@ public final class CrystalAura extends Module {
         BlockPos bestPos = null;
         Direction bestFace = null;
         RotationData bestRot = null;
+        Vec3 bestHitVec = null;
         double bestScore = -99999.0;
         double finalDamage = 0.0;
         Vec3 eye = mc.player.getEyePosition();
@@ -420,7 +438,8 @@ public final class CrystalAura extends Module {
 
                     if (state.is(Blocks.OBSIDIAN) || state.is(Blocks.BEDROCK)) {
                         BlockPos placePos = checkPos.above();
-                        if (!mc.level.getBlockState(placePos).isAir()) continue;
+                        BlockState placeState = mc.level.getBlockState(placePos);
+                        if (!placeState.isAir() || !placeState.getFluidState().isEmpty()) continue;
 
                         AABB crystalBox = new AABB(
                                 checkPos.getX(), checkPos.getY() + 1.0, checkPos.getZ(),
@@ -430,45 +449,93 @@ public final class CrystalAura extends Module {
                             continue;
                         }
 
-                        Pair<RotationData, Direction> face = RayTraceUtils.getBestVisibleFace(checkPos, mc.player, false);
-                        if (face != null) {
-                            Vec3 hitVec = RayTraceUtils.getHitVec(checkPos, face.getSecond());
-                            double distSq = eye.distanceToSqr(hitVec);
-                            boolean canSee = canSeeHitVec(hitVec, checkPos);
-                            double maxD = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
+                        Pair<Direction, Vec3> facePair = getCrystalPlacementFace(checkPos);
+                        if (facePair == null) continue;
 
-                            if (distSq > maxD * maxD) continue;
+                        Direction face = facePair.getFirst();
+                        Vec3 hitVec = facePair.getSecond();
 
-                            Vec3 crystalCenter = Vec3.atBottomCenterOf(placePos);
-                            float damage = SelfExplosion.getDamageIgnoringBlockAt(crystalCenter, target, simPos, targetPos, true);
-                            if (damage < this.minDamage.getValue()) continue;
+                        double distSq = eye.distanceToSqr(hitVec);
+                        boolean canSee = RayTraceUtils.canSeeHitVec(hitVec, checkPos);
+                        double maxD = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
+                        if (distSq > maxD * maxD) continue;
 
-                            float self = SelfExplosion.getDamageIgnoringBlock(crystalCenter, mc.player, targetPos, true);
-                            if (self > this.maxSelfDamage.getValue()) continue;
+                        Vec3 crystalCenter = Vec3.atBottomCenterOf(placePos);
+                        float damage = SelfExplosion.getDamageIgnoringBlockAt(crystalCenter, target, simPos, targetPos, true);
+                        if (damage < this.minDamage.getValue()) continue;
 
-                            double distToTargetFeet = Math.sqrt(checkPos.distToCenterSqr(simPos.x, targetFeetY, simPos.z));
-                            double distToPlayer = Math.sqrt(distSq);
+                        float self = SelfExplosion.getDamageIgnoringBlock(crystalCenter, mc.player, targetPos, true);
+                        if (self > this.maxSelfDamage.getValue()) continue;
 
-                            double feetBonus = (placePos.getY() == targetFeetY) ? 35.0 : (placePos.getY() < targetFeetY ? 12.0 : -15.0);
-                            double proximityBonus = Math.max(0.0, 3.5 - distToTargetFeet) * 3.5;
+                        double distToTargetFeet = Math.sqrt(checkPos.distToCenterSqr(simPos.x, targetFeetY, simPos.z));
+                        double distToPlayer = Math.sqrt(distSq);
 
-                            double score = (damage * 2.2) - (self * 1.4) + feetBonus + proximityBonus - (distToPlayer * 0.4);
+                        double feetBonus = (placePos.getY() == targetFeetY) ? 35.0 : (placePos.getY() < targetFeetY ? 12.0 : -15.0);
+                        double proximityBonus = Math.max(0.0, 3.5 - distToTargetFeet) * 3.5;
 
-                            if (score > bestScore) {
-                                bestScore = score;
-                                finalDamage = damage;
-                                bestPos = checkPos;
-                                bestFace = face.getSecond();
-                                bestRot = face.getFirst();
-                            }
+                        double score = (damage * 2.2) - (self * 1.4) + feetBonus + proximityBonus - (distToPlayer * 0.4);
+
+                        if (score > bestScore) {
+                            bestScore = score;
+                            finalDamage = damage;
+                            bestPos = checkPos;
+                            bestFace = face;
+                            bestRot = new RotationData(hitVec, eye);
+                            bestHitVec = hitVec;
                         }
                     }
                 }
             }
         }
-        return new PlaceData(bestPos, bestFace, finalDamage, bestRot, Action.CRYSTAL, null, null);
+
+        if (bestPos != null) {
+            this.activeHitVec = bestHitVec;
+            return new PlaceData(bestPos, bestFace, finalDamage, bestRot, Action.CRYSTAL, null, null);
+        }
+        return null;
     }
 
+    private Pair<Direction, Vec3> getCrystalPlacementFace(BlockPos obsidianPos) {
+        Vec3 eye = mc.player.getEyePosition();
+        List<Direction> facesToCheck = new ArrayList<>();
+
+        if (eye.y >= obsidianPos.getY() + 1.0) {
+            facesToCheck.add(Direction.UP);
+        }
+
+        Direction[] horizontals = new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+        Arrays.sort(horizontals, Comparator.comparingDouble(d -> eye.distanceToSqr(RayTraceUtils.getHitVec(obsidianPos, d))));
+        facesToCheck.addAll(Arrays.asList(horizontals));
+
+        if (eye.y < obsidianPos.getY() + 1.0) {
+            facesToCheck.add(Direction.UP);
+        }
+
+        for (Direction face : facesToCheck) {
+            Vec3 faceCenter = RayTraceUtils.getHitVec(obsidianPos, face);
+            Vec3 toEye = eye.subtract(faceCenter);
+            double dot = toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ();
+            if (dot <= 0.02) continue;
+
+            Vec3 hitVec = getJitteredHitVecOnFace(obsidianPos, face);
+            if (RayTraceUtils.canSeeHitVec(hitVec, obsidianPos)) {
+                return Pair.of(face, hitVec);
+            }
+        }
+
+        if (this.wallRange.getValue() > 0) {
+            for (Direction face : facesToCheck) {
+                Vec3 faceCenter = RayTraceUtils.getHitVec(obsidianPos, face);
+                Vec3 toEye = eye.subtract(faceCenter);
+                double dot = toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ();
+                if (dot <= 0.02) continue;
+
+                Vec3 hitVec = getJitteredHitVecOnFace(obsidianPos, face);
+                return Pair.of(face, hitVec);
+            }
+        }
+        return null;
+    }
 
     private boolean hasFastShovel() {
         if (mc.player == null) return false;
@@ -511,13 +578,8 @@ public final class CrystalAura extends Module {
             return false;
         }
 
-        if (isShovelBlock(state)) {
-            return hasFastShovel();
-        }
-
-        if (isPickaxeBlock(state)) {
-            return hasFastPickaxe();
-        }
+        if (isShovelBlock(state)) return hasFastShovel();
+        if (isPickaxeBlock(state)) return hasFastPickaxe();
 
         return false;
     }
@@ -526,9 +588,11 @@ public final class CrystalAura extends Module {
         if (this.currentMiningPos != null) {
             BlockState curState = mc.level.getBlockState(this.currentMiningPos);
             if (!curState.isAir() && isBreakable(curState) && mc.player.getEyePosition().distanceToSqr(Vec3.atCenterOf(this.currentMiningPos)) <= 20.25) {
-                Pair<RotationData, Direction> face = RayTraceUtils.getBestVisibleFace(this.currentMiningPos, mc.player, false);
-                Direction f = face != null ? face.getSecond() : this.currentMiningFace;
-                RotationData r = face != null ? face.getFirst() : new RotationData(Vec3.atCenterOf(this.currentMiningPos), mc.player.getEyePosition());
+                Pair<Direction, Vec3> facePair = getBlockFaceAndHitVec(this.currentMiningPos);
+                Direction f = facePair != null ? facePair.getFirst() : this.currentMiningFace;
+                Vec3 hit = facePair != null ? facePair.getSecond() : RayTraceUtils.getHitVec(this.currentMiningPos, f);
+                this.activeHitVec = hit;
+                RotationData r = new RotationData(hit, mc.player.getEyePosition());
                 return new PlaceData(this.currentMiningPos, f, 20.0, r, Action.BREAK, null, this.currentMiningPos);
             } else {
                 resetMining();
@@ -546,7 +610,7 @@ public final class CrystalAura extends Module {
 
         List<BreakCandidate> candidates = new ArrayList<>();
 
-        BlockPos[] feetPerimeter = new BlockPos[] {
+        BlockPos[] feetPerimeter = new BlockPos[]{
                 targetFeetPos.north(), targetFeetPos.south(), targetFeetPos.east(), targetFeetPos.west(),
                 targetFeetPos.north().east(), targetFeetPos.north().west(),
                 targetFeetPos.south().east(), targetFeetPos.south().west()
@@ -590,7 +654,7 @@ public final class CrystalAura extends Module {
                 if (topReady && bottomBreakable) {
                     blockToMine = bottomPos;
                     cost = 1;
-                } else if (topBreakable && bottomState.canBeReplaced()) {
+                } else if (topBreakable && bottomState.canBeReplaced() && bottomState.getFluidState().isEmpty()) {
                     blockToMine = topPos;
                     cost = 1;
                 } else if (topBreakable && bottomBreakable) {
@@ -601,19 +665,18 @@ public final class CrystalAura extends Module {
 
             if (blockToMine == null) continue;
 
-            Pair<RotationData, Direction> face = RayTraceUtils.getBestVisibleFace(blockToMine, mc.player, false);
-            if (face == null && blockToMine.equals(bottomPos) && topState.isAir()) {
-                Vec3 topCenter = Vec3.atCenterOf(bottomPos).add(0, 0.5, 0);
-                face = Pair.of(new RotationData(topCenter, eye), Direction.UP);
-            }
+            Pair<Direction, Vec3> facePair = getBlockFaceAndHitVec(blockToMine);
+            if (facePair == null) continue;
 
-            if (face == null) continue;
+            Direction hitDirection = facePair.getFirst();
+            Vec3 hitVec = facePair.getSecond();
 
-            Vec3 hitVec = RayTraceUtils.getHitVec(blockToMine, face.getSecond());
             double distSq = eye.distanceToSqr(hitVec);
-            boolean canSee = canSeeHitVec(hitVec, blockToMine);
+            boolean canSee = RayTraceUtils.canSeeHitVec(hitVec, blockToMine);
             double maxD = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
             if (distSq > maxD * maxD) continue;
+
+            RotationData rot = new RotationData(hitVec, eye);
 
             Vec3 crystalPos = Vec3.atBottomCenterOf(topPos);
             float damage = SelfExplosion.getDamageIgnoringBlocksAndGhostsAt(
@@ -624,7 +687,7 @@ public final class CrystalAura extends Module {
             );
 
             if (damage >= this.minDamage.getValue() && self <= this.maxSelfDamage.getValue()) {
-                candidates.add(new BreakCandidate(blockToMine, cost, damage, face.getSecond(), face.getFirst()));
+                candidates.add(new BreakCandidate(blockToMine, cost, damage, hitDirection, rot, hitVec));
             }
         }
 
@@ -635,6 +698,7 @@ public final class CrystalAura extends Module {
                 .thenComparingDouble(c -> eye.distanceToSqr(Vec3.atCenterOf(c.blockToMine()))));
 
         BreakCandidate best = candidates.get(0);
+        this.activeHitVec = best.hitVec();
         return new PlaceData(best.blockToMine(), best.face(), best.damage(), best.rot(), Action.BREAK, null, best.blockToMine());
     }
 
@@ -647,24 +711,21 @@ public final class CrystalAura extends Module {
             BlockPos neighbor = targetPos.relative(dir);
             BlockState state = mc.level.getBlockState(neighbor);
 
-            if (!state.isSolid() || state.isAir()) continue;
+            if (state.isAir() || state.canBeReplaced() || !state.getFluidState().isEmpty()) continue;
 
             Direction face = dir.getOpposite();
-            Vec3 hitVec = Vec3.atCenterOf(neighbor).add(
-                    face.getStepX() * 0.5,
-                    face.getStepY() * 0.5,
-                    face.getStepZ() * 0.5
-            );
+            if (!state.isFaceSturdy(mc.level, neighbor, face)) continue;
 
+            Vec3 hitVec = getJitteredHitVecOnFace(neighbor, face);
             double distSq = eye.distanceToSqr(hitVec);
-            boolean canSee = canSeeHitVec(hitVec, neighbor);
+            boolean canSee = RayTraceUtils.canSeeHitVec(hitVec, neighbor);
             double maxDist = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
 
             if (distSq > maxDist * maxDist) continue;
 
             Vec3 toEye = eye.subtract(hitVec);
             double dot = toEye.x * face.getStepX() + toEye.y * face.getStepY() + toEye.z * face.getStepZ();
-            if (dot < -0.1) continue;
+            if (dot <= 0.02) continue;
 
             if (distSq < minDistanceSq) {
                 minDistanceSq = distSq;
@@ -685,7 +746,7 @@ public final class CrystalAura extends Module {
         List<Entity> crystals = mc.level.getEntities((Entity) null, mc.player.getBoundingBox().inflate(6.0), e -> e instanceof EndCrystal && e.isAlive());
         for (Entity entity : crystals) {
             EndCrystal end = (EndCrystal) entity;
-            Vec3 nearest = getNearestPoint(eye, end.getBoundingBox());
+            Vec3 nearest = getAccurateCrystalHitVec(end);
             double distSq = eye.distanceToSqr(nearest);
 
             boolean canSee = mc.player.hasLineOfSight(end);
@@ -715,6 +776,7 @@ public final class CrystalAura extends Module {
         BlockPos bestPos = null;
         Direction bestFace = null;
         RotationData bestRot = null;
+        Vec3 bestHitVec = null;
         double bestDamage = 0.0;
         boolean charged = false;
         BlockPos targetPos = target.blockPosition();
@@ -727,11 +789,12 @@ public final class CrystalAura extends Module {
                     BlockState state = mc.level.getBlockState(checkPos);
 
                     if (state.is(Blocks.RESPAWN_ANCHOR)) {
-                        Pair<RotationData, Direction> face = RayTraceUtils.getBestVisibleFace(checkPos, mc.player, false);
-                        if (face != null) {
-                            Vec3 hitVec = RayTraceUtils.getHitVec(checkPos, face.getSecond());
+                        Pair<Direction, Vec3> facePair = getBlockFaceAndHitVec(checkPos);
+                        if (facePair != null) {
+                            Direction face = facePair.getFirst();
+                            Vec3 hitVec = facePair.getSecond();
                             double distSq = eye.distanceToSqr(hitVec);
-                            boolean canSee = canSeeHitVec(hitVec, checkPos);
+                            boolean canSee = RayTraceUtils.canSeeHitVec(hitVec, checkPos);
                             double maxD = canSee ? this.placeRange.getValue() : this.wallRange.getValue();
                             if (distSq > maxD * maxD) continue;
 
@@ -741,8 +804,9 @@ public final class CrystalAura extends Module {
 
                             if (damage >= this.minDamage.getValue() && self <= this.maxSelfDamage.getValue() && damage > bestDamage) {
                                 bestPos = checkPos;
-                                bestFace = face.getSecond();
-                                bestRot = face.getFirst();
+                                bestFace = face;
+                                bestRot = new RotationData(hitVec, eye);
+                                bestHitVec = hitVec;
                                 bestDamage = damage;
                                 charged = isCharged;
                             }
@@ -751,6 +815,9 @@ public final class CrystalAura extends Module {
                 }
             }
         }
+        if (bestPos != null) {
+            this.activeHitVec = bestHitVec;
+        }
         return new PlaceData(bestPos, bestFace, bestDamage, bestRot, !charged ? Action.CHARGE : Action.ANCHOR_BOOM, null, null);
     }
 
@@ -758,6 +825,7 @@ public final class CrystalAura extends Module {
         BlockPos bestPos = null;
         Direction bestFace = null;
         RotationData bestRot = null;
+        Vec3 bestHitVec = null;
         double bestDamage = 0.0;
         BlockPos targetPos = target.blockPosition();
 
@@ -765,8 +833,9 @@ public final class CrystalAura extends Module {
             for (int y = -1; y <= 1; y++) {
                 for (int z = -2; z <= 2; z++) {
                     BlockPos checkPos = targetPos.offset(x, y, z);
+                    BlockState anchorState = mc.level.getBlockState(checkPos);
 
-                    if (mc.level.getBlockState(checkPos).canBeReplaced() && !RayTraceUtils.isEntityBlocking(new AABB(checkPos))) {
+                    if (anchorState.canBeReplaced() && anchorState.getFluidState().isEmpty() && !RayTraceUtils.isEntityBlocking(new AABB(checkPos))) {
                         PlaceInfo info = getStrictPlaceInfo(checkPos);
                         if (info != null) {
                             float damage = ExplosionDamage.getDamageIgnoringBlockAt(Vec3.atCenterOf(checkPos), target, this.playerUtil.pos, checkPos, true);
@@ -776,6 +845,7 @@ public final class CrystalAura extends Module {
                                 bestPos = info.neighbor();
                                 bestFace = info.face();
                                 bestRot = info.rotation();
+                                bestHitVec = info.hitVec();
                                 bestDamage = damage;
                             }
                         }
@@ -783,24 +853,94 @@ public final class CrystalAura extends Module {
                 }
             }
         }
+        if (bestPos != null) {
+            this.activeHitVec = bestHitVec;
+        }
         return new PlaceData(bestPos, bestFace, bestDamage, bestRot, Action.ANCHOR, null, null);
     }
 
-    private boolean canSeeHitVec(Vec3 hitVec, BlockPos pos) {
+    private Pair<Direction, Vec3> getBlockFaceAndHitVec(BlockPos pos) {
         Vec3 eye = mc.player.getEyePosition();
-        Vec3 dir = eye.subtract(hitVec).normalize().scale(0.01);
-        Vec3 testVec = hitVec.add(dir);
-        BlockHitResult ray = mc.level.clip(new ClipContext(eye, testVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
-        return ray.getType() == BlockHitResult.Type.MISS || ray.getBlockPos().equals(pos);
+        Direction bestFace = null;
+        Vec3 bestHit = null;
+        double minD = Double.MAX_VALUE;
+
+        for (Direction f : Direction.values()) {
+            Vec3 center = RayTraceUtils.getHitVec(pos, f);
+            Vec3 toEye = eye.subtract(center);
+            if (toEye.x * f.getStepX() + toEye.y * f.getStepY() + toEye.z * f.getStepZ() <= 0.02) continue;
+
+            Vec3 hit = getJitteredHitVecOnFace(pos, f);
+            if (RayTraceUtils.canSeeHitVec(hit, pos)) {
+                double d = eye.distanceToSqr(hit);
+                if (d < minD) {
+                    minD = d;
+                    bestFace = f;
+                    bestHit = hit;
+                }
+            }
+        }
+        if (bestFace != null) {
+            return Pair.of(bestFace, bestHit);
+        }
+        return null;
     }
 
-    private Vec3 getNearestPoint(Vec3 eye, AABB box) {
-        return new Vec3(
-                Mth.clamp(eye.x, box.minX, box.maxX),
-                Mth.clamp(eye.y, box.minY, box.maxY),
-                Mth.clamp(eye.z, box.minZ, box.maxZ)
-        );
+
+    private Vec3 getJitteredHitVecOnFace(BlockPos pos, Direction face) {
+        double r1 = ThreadLocalRandom.current().nextDouble(0.25, 0.75);
+        double r2 = ThreadLocalRandom.current().nextDouble(0.25, 0.75);
+
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+
+        switch (face) {
+            case DOWN -> {
+                x += r1;
+                z += r2;
+            }
+            case UP -> {
+                x += r1;
+                y += 1.0;
+                z += r2;
+            }
+            case NORTH -> {
+                x += r1;
+                y += r2;
+            }
+            case SOUTH -> {
+                x += r1;
+                y += r2;
+                z += 1.0;
+            }
+            case WEST -> {
+                y += r1;
+                z += r2;
+            }
+            case EAST -> {
+                x += 1.0;
+                y += r1;
+                z += r2;
+            }
+        }
+        return new Vec3(x, y, z);
     }
+
+    private Vec3 getAccurateCrystalHitVec(EndCrystal crystal) {
+        AABB box = crystal.getBoundingBox().deflate(0.12);
+        Vec3 eye = mc.player.getEyePosition();
+
+        double x = Mth.clamp(eye.x, box.minX, box.maxX);
+        double y = Mth.clamp(eye.y, box.minY, box.maxY);
+        double z = Mth.clamp(eye.z, box.minZ, box.maxZ);
+
+        double maxJitter = Math.min(0.06, (box.maxY - box.minY) * 0.2);
+        y = Mth.clamp(y + ThreadLocalRandom.current().nextDouble(-maxJitter, maxJitter), box.minY, box.maxY);
+
+        return new Vec3(x, y, z);
+    }
+
 
     @EventTarget
     public void onContinueAttack(ContinueAttackEvent e) {
@@ -814,12 +954,8 @@ public final class CrystalAura extends Module {
                 mc.player.getInventory().setSelectedSlot(this.miningToolSlot);
             }
 
-            mc.hitResult = new BlockHitResult(
-                    RayTraceUtils.getHitVec(this.currentMiningPos, this.currentMiningFace),
-                    this.currentMiningFace,
-                    this.currentMiningPos,
-                    false
-            );
+            Vec3 hit = this.activeHitVec != null ? this.activeHitVec : RayTraceUtils.getHitVec(this.currentMiningPos, this.currentMiningFace);
+            mc.hitResult = new BlockHitResult(hit, this.currentMiningFace, this.currentMiningPos, false);
         }
     }
 
@@ -827,19 +963,15 @@ public final class CrystalAura extends Module {
     public void onStartAttack(StartAttackEvent e) {
         if (this.currentMiningPos != null && this.placeData != null && this.placeData.action() == Action.BREAK) {
             mc.missTime = 0;
-            mc.hitResult = new BlockHitResult(
-                    RayTraceUtils.getHitVec(this.currentMiningPos, this.currentMiningFace),
-                    this.currentMiningFace,
-                    this.currentMiningPos,
-                    false
-            );
+            Vec3 hit = this.activeHitVec != null ? this.activeHitVec : RayTraceUtils.getHitVec(this.currentMiningPos, this.currentMiningFace);
+            mc.hitResult = new BlockHitResult(hit, this.currentMiningFace, this.currentMiningPos, false);
         }
     }
 
     @EventTarget
     public void onRotationUpdate(RotationUpdateEvent event) {
         if (this.rotation != null) {
-            RotationHandler.setRotation(this.rotation.getYaw(), this.rotation.getPitch(), RotationHandler.Priority.HIGHEST);
+            RotationHandler.setRotation(new Angle(this.rotation.getYaw(), this.rotation.getPitch()), RotationHandler.Priority.HIGHEST, RotationHandler.OWNER_CRYSTAL);
         }
     }
 

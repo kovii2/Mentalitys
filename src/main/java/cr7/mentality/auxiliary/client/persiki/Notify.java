@@ -2,7 +2,7 @@ package cr7.mentality.auxiliary.client.persiki;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.kitty.display.hud.impl.NotificationHud;
 
 

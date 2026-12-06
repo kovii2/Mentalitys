@@ -2,7 +2,7 @@ package cr7.mentality.kitty.module.impl.render;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
-import cr7.mentality.auxiliary.render.renders.models.BedrockModelParser;
+import cr7.mentality.auxiliary.render.impl.models.ModelParser;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.AttackEvent;
 import cr7.mentality.enjoy.event.list.GameTickEvent;
@@ -14,12 +14,15 @@ import cr7.mentality.kitty.module.settings.impl.BindSetting;
 import cr7.mentality.kitty.module.settings.impl.CheckBox;
 import cr7.mentality.kitty.module.settings.impl.ModeSetting;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
+import lombok.Getter;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
@@ -54,8 +57,8 @@ public final class CustomKnife extends Cosmetic {
     public final SliderSetting posY = slider("Смещение Y", 0.0F, -2.0F, 2.0F, 0.05F);
     public final SliderSetting posZ = slider("Смещение Z", 0.0F, -2.0F, 2.0F, 0.05F);
 
-    private static final Map<String, BedrockModelParser.Model> LOADED_MODELS = new HashMap<>();
-    private static final Map<String, Map<String, BedrockModelParser.Animation>> LOADED_ANIMS = new HashMap<>();
+    private static final Map<String, ModelParser.Model> LOADED_MODELS = new HashMap<>();
+    private static final Map<String, Map<String, ModelParser.Animation>> LOADED_ANIMS = new HashMap<>();
     private static final Map<String, Identifier> LOADED_TEXTURES = new HashMap<>();
 
     private static Field selectedSlotField = null;
@@ -77,12 +80,10 @@ public final class CustomKnife extends Cosmetic {
     }
 
     private static final String IDLE_CLIP = "static_idle";
+    private static final float BASE_OFFSET_X = -0.20f;
 
+    @Getter
     private boolean bindingInspect = false;
-
-    public boolean isBindingInspect() {
-        return bindingInspect;
-    }
 
     public void beginInspectBind() {
         this.bindingInspect = true;
@@ -162,7 +163,10 @@ public final class CustomKnife extends Cosmetic {
         int currentSlot = getSelectedSlot();
         ItemStack currentHeld = mc.player.getMainHandItem();
 
-        if (currentSlot != lastSlot || (!currentHeld.isEmpty() && !ItemStack.isSameItemSameComponents(currentHeld, lastHeldStack))) {
+        boolean heldChanged = currentHeld.getItem() != lastHeldStack.getItem()
+                || currentHeld.getCount() != lastHeldStack.getCount();
+
+        if (currentSlot != lastSlot || heldChanged) {
             lastSlot = currentSlot;
             lastHeldStack = currentHeld.copy();
             playClip("draw");
@@ -192,7 +196,7 @@ public final class CustomKnife extends Cosmetic {
             ItemStack held = player.getMainHandItem();
             if (held.isEmpty()) return false;
             String desc = held.getItem().getDescriptionId().toLowerCase();
-            return desc.contains("sword") || desc.contains("axe") || desc.contains("blade") || desc.contains("knife");
+            return held.is(ItemTags.SWORDS) || held.is(ItemTags.AXES);
         }
         return false;
     }
@@ -206,18 +210,16 @@ public final class CustomKnife extends Cosmetic {
         clipTime += delta;
 
         KnifeEntry entry = resolveEntry(knife.getValue());
-        BedrockModelParser.Model model = getOrLoadModel(entry.modelKey);
-        Map<String, BedrockModelParser.Animation> anims = getOrLoadAnims(entry.modelKey);
+        ModelParser.Model model = getOrLoadModel(entry.modelKey);
+        Map<String, ModelParser.Animation> anims = getOrLoadAnims(entry.modelKey);
         Identifier texLoc = getOrLoadTexture(entry.textureKey);
 
         if (model == null || texLoc == null) return;
 
         model.hideBone("righthand_pos");
-        if (hideOffhand.getValue()) {
-            model.hideBone("lefthand_pos");
-        }
+        model.hideBone("lefthand_pos");
 
-        BedrockModelParser.Animation anim = findClip(anims, activeClip);
+        ModelParser.Animation anim = findClip(anims, activeClip);
 
         if (!isIdleClip(activeClip) && (anim == null || clipTime >= anim.length)) {
             playClip(IDLE_CLIP);
@@ -230,48 +232,61 @@ public final class CustomKnife extends Cosmetic {
         }
 
         final float finalAnimTime = curAnimTime;
-        final BedrockModelParser.Animation finalAnim = anim;
+        final ModelParser.Animation finalAnim = anim;
+
+        boolean leftHanded = player.getMainArm() == HumanoidArm.LEFT;
 
         poseStack.pushPose();
-        float s = scale.getValue();
-        poseStack.translate(posX.getValue(), posY.getValue(), posZ.getValue());
-        Vector3f view = resolveViewPivot(model);
-        if (view != null) {
-            poseStack.translate(-view.x / 16.0F, -view.y / 16.0F, -view.z / 16.0F);
+        if (leftHanded) {
+            poseStack.scale(-1.0F, 1.0F, 1.0F);
         }
-
-        poseStack.scale(s, s, s);
-
+        applyLocalTransform(poseStack, model);
         submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texLoc), (pose, buffer) -> {
             PoseStack innerStack = new PoseStack();
             innerStack.last().pose().set(pose.pose());
             innerStack.last().normal().set(pose.normal());
-            model.render(innerStack, finalAnim, finalAnimTime, buffer, lightCoords);
+            model.render(innerStack, finalAnim, finalAnimTime, buffer, lightCoords, leftHanded);
         });
+        poseStack.popPose();
 
-        renderArms(player, model, finalAnim, finalAnimTime, poseStack, submitNodeCollector, lightCoords);
-
+        poseStack.pushPose();
+        applyLocalTransform(poseStack, model);
+        renderArms(player, model, finalAnim, finalAnimTime, poseStack, submitNodeCollector, lightCoords, leftHanded);
         poseStack.popPose();
     }
 
-    private void renderArms(AbstractClientPlayer player, BedrockModelParser.Model model,
-                            BedrockModelParser.Animation anim, float animTime,
-                            PoseStack poseStack, SubmitNodeCollector collector, int light) {
+    private void applyLocalTransform(PoseStack poseStack, ModelParser.Model model) {
+        poseStack.translate(posX.getValue() + BASE_OFFSET_X, posY.getValue(), posZ.getValue());
+        Vector3f view = resolveViewPivot(model);
+        if (view != null) {
+            poseStack.translate(-view.x / 16.0F, -view.y / 16.0F, -view.z / 16.0F);
+        }
+        float s = scale.getValue();
+        poseStack.scale(s, s, s);
+    }
+
+    private void renderArms(AbstractClientPlayer player, ModelParser.Model model,
+                            ModelParser.Animation anim, float animTime,
+                            PoseStack poseStack, SubmitNodeCollector collector, int light, boolean mirrored) {
         AvatarRenderer renderer = mc.getEntityRenderDispatcher().getPlayerRenderer(player);
         if (renderer == null) return;
         Identifier skin = player.getSkin().body().texturePath();
 
-        renderArm(model, "righthand_pos", true, anim, animTime, player, renderer, skin, poseStack, collector, light);
+        renderArm(model, "righthand_pos", !mirrored, mirrored, anim, animTime, player, renderer, skin, poseStack, collector, light);
         if (hideOffhand.getValue()) {
-            renderArm(model, "lefthand_pos", false, anim, animTime, player, renderer, skin, poseStack, collector, light);
+            renderArm(model, "lefthand_pos", mirrored, mirrored, anim, animTime, player, renderer, skin, poseStack, collector, light);
         }
     }
 
-    private void renderArm(BedrockModelParser.Model model, String boneName, boolean right,
-                           BedrockModelParser.Animation anim, float animTime,
+    private void renderArm(ModelParser.Model model, String boneName, boolean right, boolean mirrored,
+                           ModelParser.Animation anim, float animTime,
                            AbstractClientPlayer player, AvatarRenderer renderer, Identifier skin,
                            PoseStack poseStack, SubmitNodeCollector collector, int light) {
         Matrix4f hand = model.boneWorld(boneName, anim, animTime, new Matrix4f());
+        if (mirrored) {
+            Matrix4f flip = new Matrix4f().scaling(-1.0F, 1.0F, 1.0F);
+            hand = new Matrix4f(flip).mul(hand).mul(flip);
+        }
         poseStack.pushPose();
         poseStack.mulPose(hand);
         poseStack.translate(right ? -0.0625F : 0.0625F, 0.0F, 0.0F);
@@ -294,32 +309,32 @@ public final class CustomKnife extends Cosmetic {
         return clip == null || clip.equals("idle") || clip.startsWith("static_idle");
     }
 
-    private Vector3f resolveViewPivot(BedrockModelParser.Model model) {
-        BedrockModelParser.Bone bone = model.bones.get("idle_view");
+    private Vector3f resolveViewPivot(ModelParser.Model model) {
+        ModelParser.Bone bone = model.bones.get("idle_view");
         if (bone == null) bone = model.bones.get("camera");
         if (bone == null) bone = model.bones.get("view");
         return bone != null ? bone.pivot : null;
     }
 
-    private BedrockModelParser.Animation findClip(Map<String, BedrockModelParser.Animation> anims, String clipName) {
+    private ModelParser.Animation findClip(Map<String, ModelParser.Animation> anims, String clipName) {
         if (anims == null) return null;
-        for (Map.Entry<String, BedrockModelParser.Animation> e : anims.entrySet()) {
+        for (Map.Entry<String, ModelParser.Animation> e : anims.entrySet()) {
             String key = e.getKey();
             if (key.equalsIgnoreCase(clipName) || key.endsWith("." + clipName)) {
                 return e.getValue();
             }
         }
         if (isIdleClip(clipName)) {
-            BedrockModelParser.Animation staticIdle = anims.get("static_idle");
+            ModelParser.Animation staticIdle = anims.get("static_idle");
             if (staticIdle != null) return staticIdle;
-            for (Map.Entry<String, BedrockModelParser.Animation> e : anims.entrySet()) {
+            for (Map.Entry<String, ModelParser.Animation> e : anims.entrySet()) {
                 if (e.getKey().contains("idle")) return e.getValue();
             }
         }
         return null;
     }
 
-    private BedrockModelParser.Model getOrLoadModel(String modelKey) {
+    private ModelParser.Model getOrLoadModel(String modelKey) {
         if (LOADED_MODELS.containsKey(modelKey)) return LOADED_MODELS.get(modelKey);
         String[] paths = new String[]{
                 "models/cosmetic.melee/" + modelKey + ".geo.json",
@@ -329,7 +344,7 @@ public final class CustomKnife extends Cosmetic {
         for (String p : paths) {
             InputStream is = getResourceStream(p);
             if (is != null) {
-                BedrockModelParser.Model m = BedrockModelParser.parseGeo(is);
+                ModelParser.Model m = ModelParser.parseGeo(is);
                 if (m != null) {
                     LOADED_MODELS.put(modelKey, m);
                     return m;
@@ -339,7 +354,7 @@ public final class CustomKnife extends Cosmetic {
         return null;
     }
 
-    private Map<String, BedrockModelParser.Animation> getOrLoadAnims(String modelKey) {
+    private Map<String, ModelParser.Animation> getOrLoadAnims(String modelKey) {
         if (LOADED_ANIMS.containsKey(modelKey)) return LOADED_ANIMS.get(modelKey);
         String[] paths = new String[]{
                 "models/cosmetic.melee/" + modelKey + ".anim.json",
@@ -349,7 +364,7 @@ public final class CustomKnife extends Cosmetic {
         for (String p : paths) {
             InputStream is = getResourceStream(p);
             if (is != null) {
-                Map<String, BedrockModelParser.Animation> a = BedrockModelParser.parseAnims(is);
+                Map<String, ModelParser.Animation> a = ModelParser.parseAnims(is);
                 LOADED_ANIMS.put(modelKey, a);
                 return a;
             }

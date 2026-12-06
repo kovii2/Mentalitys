@@ -1,7 +1,7 @@
 package cr7.mentality.kitty.module.impl.render;
 
-import cr7.mentality.Client;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
+import cr7.mentality.auxiliary.client.clients.Targets;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.target.TargetRenderer;
 import cr7.mentality.enjoy.event.Event;
@@ -10,7 +10,6 @@ import cr7.mentality.enjoy.event.list.AttackEvent;
 import cr7.mentality.enjoy.event.list.LevelRenderPostEvent;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
-import cr7.mentality.kitty.module.impl.combat.AuraModule;
 import cr7.mentality.kitty.module.settings.impl.ColorSetting;
 import cr7.mentality.kitty.module.settings.impl.ModeSetting;
 import cr7.mentality.kitty.module.settings.impl.MultiModeSetting;
@@ -22,7 +21,7 @@ public class TargetESP extends Module {
     public static TargetESP INSTANCE;
 
     private final ModeSetting mode = mode("Режим", "Marker", "Marker", "Ghosts", "Circle", "Cube", "Cyndere");
-    private final MultiModeSetting trigger = multiMode("Триггер", "Aura", "Attack", "Hover");
+    private final MultiModeSetting trigger = (MultiModeSetting) multiMode("Триггер", "Aura", "Attack", "Hover");
     private final ModeSetting colorMode = mode("Цвет", "Theme", "Theme", "Custom");
     private final ColorSetting customColor = color("Свой цвет", ColorUtil.WHITE).visible(() -> colorMode.is("Custom"));
 
@@ -75,9 +74,9 @@ public class TargetESP extends Module {
 
     private TargetResult resolveTarget() {
         if (this.trigger.isEnabled("Aura")) {
-            LivingEntity auraTarget = getAuraTarget();
-            if (auraTarget != null) {
-                return new TargetResult(auraTarget, false);
+            LivingEntity combatTarget = Targets.getCurrentTarget();
+            if (combatTarget != null) {
+                return new TargetResult(combatTarget, false);
             }
         }
 
@@ -87,6 +86,7 @@ public class TargetESP extends Module {
                 return new TargetResult(hoverTarget, false);
             }
         }
+
         if (this.trigger.isEnabled("Attack") && this.attackTarget != null) {
             if (!this.attackTarget.isAlive() || this.attackTarget.isRemoved() || System.currentTimeMillis() - this.attackTime > ATTACK_DURATION) {
                 this.attackTarget = null;
@@ -96,11 +96,6 @@ public class TargetESP extends Module {
         }
 
         return new TargetResult(null, false);
-    }
-
-    private LivingEntity getAuraTarget() {
-        AuraModule aura = Client.INSTANCE.moduleManager.getModule(AuraModule.class);
-        return (aura != null && aura.isEnabled()) ? aura.getTarget() : null;
     }
 
     private LivingEntity getHoverTarget() {

@@ -18,7 +18,6 @@ void main() {
     vec4 cloud = texture(CloudSampler, uv);
     int quality = int(SkyTexel.z + 0.5);
 
-    // starGlow — 27 итераций на вызов, поэтому Low рисует один слой (в 2 раза дешевле).
     float stars = starGlow(direction, 300.0, 0.06, time);
     if (quality > 0) {
         stars += starGlow(direction * 1.8 + 5.0, 160.0, 0.03, time * 1.3) * 1.3;

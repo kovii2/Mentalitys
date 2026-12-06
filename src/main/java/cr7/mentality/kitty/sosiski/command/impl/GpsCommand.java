@@ -18,10 +18,10 @@ import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.sosiski.command.Command;
 import cr7.mentality.auxiliary.client.persiki.ChatUtil;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render3DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.MsdfFont;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.MsdfFont;
 
 import java.util.List;
 

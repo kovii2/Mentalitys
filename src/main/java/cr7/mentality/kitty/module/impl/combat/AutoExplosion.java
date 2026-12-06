@@ -14,6 +14,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import cr7.mentality.cc.Angle;
 import cr7.mentality.cc.RotationHandler;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.PlayerTickEvent;
@@ -73,7 +74,7 @@ public final class AutoExplosion extends Module {
 
                     Vec3 placeVec = new Vec3(targetPos.getX() + 0.5, targetPos.getY() + 1.0, targetPos.getZ() + 0.5);
                     float[] rots = calculateRotations(mc.player.getEyePosition(), placeVec);
-                    RotationHandler.setRotation(rots[0], rots[1]);
+                    RotationHandler.setRotation(new Angle(rots[0], rots[1]));
 
                     InteractionHand hand = (crystalSlot == 40) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
                     BlockHitResult hit = new BlockHitResult(placeVec, Direction.UP, targetPos, false);
@@ -95,7 +96,7 @@ public final class AutoExplosion extends Module {
                     if (crystal != null) {
                         Vec3 crystalCenter = crystal.position().add(0, 0.5, 0);
                         float[] rots = calculateRotations(mc.player.getEyePosition(), crystalCenter);
-                        RotationHandler.setRotation(rots[0], rots[1]);
+                        RotationHandler.setRotation(new Angle(rots[0], rots[1]));
 
                         mc.gameMode.attack(mc.player, crystal);
                         mc.player.swing(InteractionHand.MAIN_HAND);
@@ -154,7 +155,7 @@ public final class AutoExplosion extends Module {
 
         Vec3 placeVec = new Vec3(obbyPos.getX() + 0.5, obbyPos.getY() + 1.0, obbyPos.getZ() + 0.5);
         float[] rots = calculateRotations(mc.player.getEyePosition(), placeVec);
-        RotationHandler.setRotation(rots[0], rots[1]);
+        RotationHandler.setRotation(new Angle(rots[0], rots[1]));
 
         this.stage = Stage.PLACE_CRYSTAL;
         this.stageTicks = 0;

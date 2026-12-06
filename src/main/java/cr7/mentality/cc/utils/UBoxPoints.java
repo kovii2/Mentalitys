@@ -52,7 +52,7 @@ public final class UBoxPoints {
             return new TargetPoint(bestVisiblePoint, true);
         }
 
-        Vec3 wallPoint = getClosestBoxPoint(eyes, box);
+        Vec3 wallPoint = closestPoint(box,eyes);
         return new TargetPoint(wallPoint, false);
     }
 
@@ -92,13 +92,18 @@ public final class UBoxPoints {
         return points;
     }
 
-    public static Vec3 getClosestBoxPoint(Vec3 from, AABB box) {
-        double x = Mth.clamp(from.x, box.minX, box.maxX);
-        double y = Mth.clamp(from.y, box.minY, box.maxY);
-        double z = Mth.clamp(from.z, box.minZ, box.maxZ);
-        return new Vec3(x, y, z);
+
+    public static Vec3 closestPoint(AABB box, Vec3 point) {
+        return new Vec3(
+                Mth.clamp(point.x, box.minX, box.maxX),
+                Mth.clamp(point.y, box.minY, box.maxY),
+                Mth.clamp(point.z, box.minZ, box.maxZ)
+        );
     }
 
+    public static double distanceToBoxSqr(Vec3 point, AABB box) {
+        return point.distanceToSqr(closestPoint(box, point));
+    }
     private static double getAngleDifference(Vec3 from, Vec3 to, float yaw, float pitch) {
         double diffX = to.x - from.x;
         double diffY = to.y - from.y;

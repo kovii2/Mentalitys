@@ -16,11 +16,11 @@ import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Targets;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.HudParticleEngine;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.Render2DUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.auxiliary.render.impl.particles.HudParticleEngine;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.util.Render2DUtil;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
@@ -91,8 +91,8 @@ public final class TargetHud extends HudElement implements IMinecraft {
 
         if (Client.INSTANCE != null && Client.INSTANCE.moduleManager != null) {
             AuraModule aura = Client.INSTANCE.moduleManager.getAuraModule();
-            if (Targets.getTarget() != null && Targets.getTarget().isAlive()) {
-                return Targets.getTarget();
+            if (Targets.getCurrentTarget() != null && Targets.getCurrentTarget().isAlive()) {
+                return Targets.getCurrentTarget();
             }
         }
 

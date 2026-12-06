@@ -1,5 +1,6 @@
 package cr7.mentality.kitty.display.hud.impl;
 
+import cr7.mentality.kitty.module.settings.BindMode;
 import cr7.mentality.kitty.module.settings.EnumChoice;
 import cr7.mentality.kitty.module.settings.impl.EnumSetting;
 import net.minecraft.util.Mth;
@@ -7,17 +8,21 @@ import cr7.mentality.Client;
 import cr7.mentality.IMinecraft;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
+import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.client.persiki.KeyUtil;
 import cr7.mentality.auxiliary.math.Animation;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
-import cr7.mentality.auxiliary.render.renders.font.IconUse;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
+import cr7.mentality.kitty.render.font.IconUse;
 import cr7.mentality.enjoy.event.list.Render2DEvent;
 import cr7.mentality.kitty.display.hud.HudElement;
 import cr7.mentality.kitty.display.hud.HudManager;
 import cr7.mentality.kitty.display.mainmenu.PanelLapSuperimposition;
 import cr7.mentality.kitty.module.Category;
 import cr7.mentality.kitty.module.Module;
+import cr7.mentality.kitty.module.settings.Setting;
+import cr7.mentality.kitty.module.settings.SettingBind;
+import cr7.mentality.kitty.module.settings.SettingBindUtil;
 import cr7.mentality.kitty.module.settings.impl.BindSetting;
 
 import java.util.*;
@@ -43,13 +48,15 @@ public final class KeybindsHud extends HudElement implements IMinecraft {
         String bind;
         Category category;
         final Animation anim = new Animation(0.0F, 0.22F);
+        boolean active = true;
         boolean removed = false;
 
-        DisplayKeybind(String id, String name, String bind, Category category) {
+        DisplayKeybind(String id, String name, String bind, Category category, boolean active) {
             this.id = id;
             this.name = name;
             this.bind = bind;
             this.category = category;
+            this.active = active;
             this.anim.setValue(0.0F);
             this.anim.setTarget(1.0F);
         }
@@ -185,13 +192,16 @@ public final class KeybindsHud extends HudElement implements IMinecraft {
 
             float bindW = Fonts.SF_MEDIUM.getWidth(entry.bind, 6.8F);
             float bindX = x + w - paddingX - bindW;
-            int themedTextCol = ColorUtil.multiplyAlpha(themeAccent, rowAlpha);
+            int themedTextCol = entry.active
+                    ? ColorUtil.multiplyAlpha(themeAccent, rowAlpha)
+                    : ColorUtil.multiplyAlpha(Theme.TEXT_MUTED, rowAlpha);
             Fonts.drawString(Fonts.SF_MEDIUM, entry.bind, bindX, curY + (currentRowH - 6.8F) / 2.0F, 6.8F, themedTextCol);
 
             float nameX = iconX + catIconSize + 4.0F;
             float maxNameW = Math.max(10.0F, (bindX - 4.0F) - nameX);
             String trimmedName = Fonts.SF_MEDIUM.trimToWidth(entry.name, maxNameW, 6.8F);
-            Fonts.drawString(Fonts.SF_MEDIUM, trimmedName, nameX, curY + (currentRowH - 6.8F) / 2.0F, 6.8F, ColorUtil.multiplyAlpha(Theme.TEXT_MAIN, rowAlpha));
+            Fonts.drawString(Fonts.SF_MEDIUM, trimmedName, nameX, curY + (currentRowH - 6.8F) / 2.0F, 6.8F,
+                    ColorUtil.multiplyAlpha(entry.active ? Theme.TEXT_MAIN : Theme.TEXT_MUTED, rowAlpha));
 
             curY += (rowH + rowGap) * rowProg;
         }
@@ -205,15 +215,12 @@ public final class KeybindsHud extends HudElement implements IMinecraft {
             k.anim.setTarget(0.0F);
         }
 
-        boolean hasRealBinds = false;
-
         for (Module m : Client.INSTANCE.moduleManager.getModules()) {
             if (!m.isEnabled() || m.isCosmetic()) continue;
 
             BindSetting bind = m.getBind();
-            if (bind == null || bind.isEmpty()) continue;
-
-            for (int i = 0; i < bind.size(); i++) {
+            int moduleBindCount = bind == null || bind.isEmpty() ? 0 : bind.size();
+            for (int i = 0; i < moduleBindCount; i++) {
                 if (!bind.isVisibleAt(i)) continue;
                 int code = bind.get(i);
                 if (!BindSetting.isValidKey(code)) continue;
@@ -227,28 +234,57 @@ public final class KeybindsHud extends HudElement implements IMinecraft {
                 String id = m.getName() + "_" + code;
 
                 addOrUpdateKeybind(id, m.getName(), bindStr, m.getCategory());
-                hasRealBinds = true;
             }
-        }
 
-        if (!hasRealBinds && HudManager.getInstance().isDraggableScreenOpen()) {
-            addOrUpdateKeybind("demo_aura", "KillAura", "R", Category.COMBAT);
-            addOrUpdateKeybind("demo_strafe", "TargetStrafe", "SPACE", Category.MOVEMENT);
-            addOrUpdateKeybind("demo_esp", "ESP", "V", Category.RENDER);
+            for (Setting<?> setting : m.getSettings()) {
+                if (setting.isListHidden() || !setting.isVisible()) continue;
+                SettingBind settingBind = setting.getBind();
+                if (settingBind == null || settingBind.isEmpty()) continue;
+
+                String settingName = Localization.get(setting.getName());
+
+                for (int i = 0; i < settingBind.size(); i++) {
+                    SettingBind.Entry entry = settingBind.get(i);
+                    if (entry.getMode() == BindMode.TOGGLE && !SettingBindUtil.isActive(setting, entry.getValue())) continue;
+                    int code = entry.getCode();
+                    if (!BindSetting.isValidKey(code)) continue;
+
+                    String settingBindStr = KeyUtil.getKeyName(code);
+                    if (settingBindStr == null || settingBindStr.isEmpty()
+                            || settingBindStr.equalsIgnoreCase("NONE") || settingBindStr.equalsIgnoreCase("UNKNOWN")) {
+                        continue;
+                    }
+
+                    settingBindStr = settingBindStr.replace("[", "").replace("]", "").trim();
+                    String value = SettingBindUtil.valueLabel(setting, entry.getValue());
+                    String displayName = value.isEmpty()
+                            ? m.getName() + " " + settingName
+                            : m.getName() + " " + settingName + ": " + value;
+                    String settingId = m.getName() + "_" + setting.getName() + "_" + code + "_" + entry.getValue();
+
+                    addOrUpdateKeybind(settingId, displayName, settingBindStr, m.getCategory(),
+                            SettingBindUtil.isActive(setting, entry.getValue()));
+                }
+            }
         }
     }
 
     private void addOrUpdateKeybind(String id, String name, String bind, Category category) {
+        addOrUpdateKeybind(id, name, bind, category, true);
+    }
+
+    private void addOrUpdateKeybind(String id, String name, String bind, Category category, boolean active) {
         for (DisplayKeybind k : displayKeybinds) {
             if (k.id.equals(id)) {
                 k.name = name;
                 k.bind = bind;
                 k.category = category;
+                k.active = active;
                 k.removed = false;
                 k.anim.setTarget(1.0F);
                 return;
             }
         }
-        displayKeybinds.add(new DisplayKeybind(id, name, bind, category));
+        displayKeybinds.add(new DisplayKeybind(id, name, bind, category, active));
     }
 }

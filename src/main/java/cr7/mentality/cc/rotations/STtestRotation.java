@@ -41,7 +41,7 @@ public final class STtestRotation implements AuraRotation {
         double distance = playerEyePos.distanceTo(box.getCenter());
         this.engine.setMaxDistance(distance + 2.0);
         this.engine.update(playerEyePos, box, nanoTime);
-        RotationHandler.setRotation(this.engine.getYaw(), this.engine.getPitch(), RotationHandler.Priority.NORMAL);
+        RotationHandler.setRotation(new cr7.mentality.cc.Angle(this.engine.getYaw(), this.engine.getPitch()), RotationHandler.Priority.NORMAL, RotationHandler.OWNER_AURA);
     }
     public final class Angle {
         public static final double STEP = 0.004166666666666667;

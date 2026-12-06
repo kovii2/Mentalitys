@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import cr7.mentality.enjoy.RenderExtend;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.MenuRenderEvent;
-import cr7.mentality.auxiliary.render.Render2DUtil;
+import cr7.mentality.kitty.render.util.Render2DUtil;
 
 
 

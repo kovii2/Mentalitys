@@ -30,6 +30,7 @@ public class CommandManager {
         register(new FriendCommand());
         register(new WaypointCommand());
         register(new SellCommand());
+        register(new BindCommand());
     }
 
     public void register(Command command) {

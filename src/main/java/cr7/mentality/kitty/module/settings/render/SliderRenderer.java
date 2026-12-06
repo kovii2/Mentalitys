@@ -1,5 +1,6 @@
 package cr7.mentality.kitty.module.settings.render;
 
+import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 import cr7.mentality.kitty.module.settings.SettingRenderer;
 import cr7.mentality.kitty.module.settings.impl.SliderSetting;
@@ -8,8 +9,8 @@ import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
 import cr7.mentality.auxiliary.math.Animation;
 import cr7.mentality.auxiliary.math.MathUtil;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
 
 import java.util.Locale;
 
@@ -75,9 +76,13 @@ public class SliderRenderer extends SettingRenderer<SliderSetting> {
         float barH = 2.0F;
 
         if (dragging) {
-            float percent = MathUtil.clamp01((float) ((mouseX - barX) / barW));
-            float newValue = setting.getMin() + (setting.getMax() - setting.getMin()) * percent;
-            setting.setValue(newValue);
+            if (!isLeftMouseDown()) {
+                dragging = false;
+            } else {
+                float percent = MathUtil.clamp01((float) ((mouseX - barX) / barW));
+                float newValue = setting.getMin() + (setting.getMax() - setting.getMin()) * percent;
+                setting.setValue(newValue);
+            }
         }
 
         Render2D.drawRoundedRect(barX, barY, barW, barH, 1.0F, ColorUtil.multiplyAlpha(0xFF1E202A, effectiveAlpha));
@@ -115,6 +120,15 @@ public class SliderRenderer extends SettingRenderer<SliderSetting> {
     }
 
     @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaY) {
+        if (visAnim.getValue() <= 0.5F) return false;
+        if (!isHovered(mouseX, mouseY, lastX, lastY, lastW, lastH)) return false;
+        if (Math.abs(deltaY) < 0.001) return false;
+        setting.setValue(setting.getValue() + setting.getStep() * (float) Math.signum(deltaY));
+        return true;
+    }
+
+    @Override
     public void keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!editing) return;
         if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
@@ -133,6 +147,12 @@ public class SliderRenderer extends SettingRenderer<SliderSetting> {
         if (Character.isDigit(c) || c == '.' || c == '-') {
             editBuffer += c;
         }
+    }
+
+    private static boolean isLeftMouseDown() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft == null || minecraft.getWindow() == null) return false;
+        return GLFW.glfwGetMouseButton(minecraft.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
     }
 
     private void tryApply() {

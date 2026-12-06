@@ -28,9 +28,9 @@ public final class LinearRotation implements AuraRotation {
         float deltaYaw = Mth.wrapDegrees(rawYaw - currentYaw);
         float deltaPitch = rawPitch - currentPitch;
 
-        float speed =499;
+        float speed =360;
         float stepYaw = Mth.clamp(deltaYaw, -speed, speed);
         float stepPitch = Mth.clamp(deltaPitch, -speed, speed);
-        RotationHandler.setRotation(currentYaw + stepYaw, currentPitch + stepPitch,RotationHandler.Priority.NORMAL);
+        RotationHandler.setRotation(new Angle(currentYaw + stepYaw, currentPitch + stepPitch), RotationHandler.Priority.NORMAL, RotationHandler.OWNER_AURA);
     }
 }

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import cr7.mentality.auxiliary.render.world.module.IItemPhysicsState;
+import cr7.mentality.auxiliary.render.state.IItemPhysicsState;
 import cr7.mentality.kitty.module.impl.utility.ItemPhysic;
 
 

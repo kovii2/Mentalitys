@@ -29,7 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryStack;
-import cr7.mentality.auxiliary.render.Render3DUtil;
+import cr7.mentality.auxiliary.render.util.Render3DUtil;
 
 import java.nio.ByteBuffer;
 import java.util.Optional;

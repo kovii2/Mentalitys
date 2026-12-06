@@ -2,9 +2,9 @@ package cr7.mentality.kitty.module.impl.utility;
 
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
-import cr7.mentality.auxiliary.render.Render2D;
+import cr7.mentality.kitty.render.sys2d.Render2D;
 import cr7.mentality.auxiliary.render.chat.ChatAnimationUtil;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.font.Fonts;
 import cr7.mentality.enjoy.RenderExtend;
 import cr7.mentality.enjoy.event.EventTarget;
 import cr7.mentality.enjoy.event.list.Render2DEvent;

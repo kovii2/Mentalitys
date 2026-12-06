@@ -1,5 +1,7 @@
 package cr7.mentality.kitty.module.impl.utility;
 
+import cr7.mentality.auxiliary.network.NetworkUtils;
+import cr7.mentality.auxiliary.player.MoveUtility;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -97,7 +99,7 @@ public class GuiWalk extends Module {
             if (event.is(ServerboundContainerClickPacket.class)) {
                 hasInteracted = true;
 
-                    if (isPlayerMoving() || state != State.IDLE) {
+                    if (MoveUtility.isMoving() || state != State.IDLE) {
                         event.setCancelled(true);
                         packetQueue.add(event.getPacket());
                     }
@@ -128,6 +130,7 @@ public class GuiWalk extends Module {
         if (event.getPhase() == PlayerTickEvent.Phase.PRE) {
             if (screen() == null && !PanelRefractions.isOpen() && packetQueue.isEmpty() && state == State.IDLE) {
                 hasInteracted = false;
+
             }
 
             if ( !packetQueue.isEmpty() && state == State.IDLE) {
@@ -219,10 +222,7 @@ public class GuiWalk extends Module {
                 || KeyCheck.isPressed(mc.options.keyRight);
     }
 
-    private boolean isPlayerMoving() {
-        if (player() == null) return false;
-        return isMovingKeysPressed() || player().getDeltaMovement().horizontalDistanceSqr() > 0.0005;
-    }
+
 
     private static boolean canWalkInScreen(Screen s) {
         if (s == null) return false;

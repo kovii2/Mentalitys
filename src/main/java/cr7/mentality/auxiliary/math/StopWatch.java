@@ -46,8 +46,4 @@ public class StopWatch {
         return this.lastMS < System.currentTimeMillis();
     }
 
-    @Generated
-    public long getLastMS() {
-        return this.lastMS;
-    }
 }

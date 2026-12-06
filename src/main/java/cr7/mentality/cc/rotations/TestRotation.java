@@ -112,7 +112,7 @@ public final class TestRotation implements AuraRotation {
         float maxPitchSpeed = 16.0f * pitchDistMultiplier;
         float stepPitch = Mth.clamp(deltaPitch * 0.12f * pitchDistMultiplier, -maxPitchSpeed, maxPitchSpeed);
 
-        RotationHandler.setRotation(currentYaw + stepYaw, currentPitch + stepPitch, RotationHandler.Priority.NORMAL);
+        RotationHandler.setRotation(new Angle(currentYaw + stepYaw, currentPitch + stepPitch), RotationHandler.Priority.NORMAL, RotationHandler.OWNER_AURA);
     }
 
 

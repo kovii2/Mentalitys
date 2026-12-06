@@ -11,6 +11,7 @@ import cr7.mentality.enjoy.event.list.PacketEvent;
 import cr7.mentality.enjoy.event.list.PlayerTickEvent;
 import cr7.mentality.enjoy.event.list.SprintEvent;
 import cr7.mentality.kitty.module.impl.combat.AuraModule;
+import cr7.mentality.kitty.module.impl.combat.ElytraTarget;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.player.LocalPlayer;
@@ -122,7 +123,7 @@ public class AttackHandler {
         if (player == null || this.target == null) return false;
         if (!isInAttackRange(player, this.target, aura)) {return false;}
        // if (aura.getRaytrace().getValue() && !isRaycastHit(this.target, aura)) {return false;}
-        boolean notCrit = isBypassCrit(player, aura);
+        boolean notCrit = isCrits(player, aura);
         boolean isFalling = player.fallDistance > 0.0f || player.getDeltaMovement().y < 0.0;
         boolean regularCritStop = aura.getOnlyCrits().getValue() && !notCrit && isFalling && this.cooldownTicks == 0;
         boolean waterStop = player.isUnderWater() && this.cooldownTicks <= 1;
@@ -130,7 +131,11 @@ public class AttackHandler {
         return regularCritStop || waterStop || webStop;
     }
 
-    public boolean isBypassCrit(Player player, AuraModule aura) {
+    public boolean isCrits(Player player, AuraModule aura) {
+        if (!aura.getSmartCrits().getValue()) {
+            return false;
+        }
+
         double effectiveJumpHeight = player.maxUpStep();
         Vec3 jumpVec = new Vec3(0.0, effectiveJumpHeight, 0.0);
         Vec3 allowedMovement = player.collide(jumpVec);
@@ -139,7 +144,7 @@ public class AttackHandler {
 
         return player.isInLava()
                 || player.onClimbable()
-                || player.getPose() == Pose.SWIMMING && player.isUnderWater()
+                || (player.getPose() == Pose.SWIMMING && player.isUnderWater())
                 || player.hasEffect(MobEffects.LEVITATION)
                 || player.hasEffect(MobEffects.BLINDNESS)
                 || isInCobweb(player)
@@ -154,7 +159,7 @@ public class AttackHandler {
         LocalPlayer player = mc.player;
         if (player == null || target == null) return false;
 
-        boolean notCrit = isBypassCrit(player, aura);
+        boolean notCrit = isCrits(player, aura);
 
         float scale = player.getAttackStrengthScale(0.5F);
         float requiredScale = this.swapped && !notCrit ? 0.94F : (notCrit ? 0.85F : 0.91F);
@@ -174,12 +179,14 @@ public class AttackHandler {
     public boolean isRaycastHit(LivingEntity target, AuraModule aura) {
         if (target == null || mc.player == null) return false;
         if (mc.player.getBoundingBox().intersects(target.getBoundingBox())) return true;
+        ElytraTarget elytraTarget = ElytraTarget.INSTANCE;
+        if (elytraTarget != null && elytraTarget.isCloseHit(target)) return true;
         float range = aura.getEffectiveAttackRange();
+        double checkRange = range + 0.25D;
+        if (mc.player.distanceToSqr(target) > checkRange * checkRange) return false;
+        if (!aura.getRaytrace().getValue()) return true;
         float yaw = RotationHandler.isActive() ? RotationHandler.getServerYaw() : mc.player.getYRot();
         float pitch = RotationHandler.isActive() ? RotationHandler.getServerPitch() : mc.player.getXRot();
-        if (!aura.getRaytrace().getValue()) {
-            return mc.player.distanceTo(target) <= range;
-        }
         return RayTraceUtils.isLookingAt(target, range, yaw, pitch);
     }
 

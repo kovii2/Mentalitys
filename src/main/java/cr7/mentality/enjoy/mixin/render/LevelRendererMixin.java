@@ -27,12 +27,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import cr7.mentality.Client;
 import cr7.mentality.enjoy.event.EventManager;
 import cr7.mentality.enjoy.event.list.LevelRenderEvent;
-import cr7.mentality.auxiliary.render.world.MiasmWorlds;
-import cr7.mentality.auxiliary.render.world.RendererWorldProvider;
-import cr7.mentality.auxiliary.render.world.module.GlowRenderer;
+import cr7.mentality.auxiliary.render.impl.MiasmWorlds;
+import cr7.mentality.auxiliary.render.impl.RendererWorldProvider;
+import cr7.mentality.auxiliary.render.impl.module.GlowRenderer;
 import cr7.mentality.kitty.module.impl.render.Ambience;
 import cr7.mentality.kitty.module.impl.render.BlockHighlight;
 import cr7.mentality.kitty.module.impl.render.GlowESP;
+import cr7.mentality.kitty.module.impl.render.cosmetic.WearableModule;
 import cr7.mentality.kitty.module.impl.utility.Removals;
 
 import java.util.Set;
@@ -46,6 +47,11 @@ public abstract class LevelRendererMixin {
     @Shadow @Nullable private RenderTarget entityOutlineTarget;
 
     @Unique private CameraRenderState popEffect$cameraRenderState;
+
+    @Inject(method = "render", at = @At("HEAD"))
+    private void beginCosmeticFrame(GraphicsResourceAllocator graphicsResourceAllocator, DeltaTracker deltaTracker, boolean renderBlockOutline, CameraRenderState cameraRenderState, Matrix4fc projectionMatrix, GpuBufferSlice fogParameters, Vector4f skyColor, boolean hasCapturedFrustum, CallbackInfo ci) {
+        WearableModule.beginFrame();
+    }
 
     @Inject(method = "render", at = @At("TAIL"))
     private void renderWorldEffects(GraphicsResourceAllocator graphicsResourceAllocator, DeltaTracker deltaTracker, boolean renderBlockOutline, CameraRenderState cameraRenderState, Matrix4fc projectionMatrix, GpuBufferSlice fogParameters, Vector4f skyColor, boolean hasCapturedFrustum, CallbackInfo ci) {

@@ -48,7 +48,15 @@ public abstract class WearableModule extends Cosmetic {
     private final List<Item> items = new ArrayList<>();
     private static final String[] SLOTS = {"wings", "backpack", "companion", "headwear"};
     private static final Map<Integer, Motion> MOTION = new HashMap<>();
+    private static final Map<Identifier, RenderType> OUTLINES = new HashMap<>();
     private static long sweptAt;
+    private static long frameNanos;
+    private static long frameMillis;
+
+    public static void beginFrame() {
+        frameNanos = System.nanoTime();
+        frameMillis = System.currentTimeMillis();
+    }
 
     protected WearableModule(String name, String description, String type) {
         super(name, description);
@@ -224,7 +232,7 @@ public abstract class WearableModule extends Cosmetic {
         }
 
         Motion mo = motion(a, mc.player);
-        long ms = System.currentTimeMillis();
+        long ms = frameMillis != 0L ? frameMillis : System.currentTimeMillis();
         Drive d = new Drive(
                 (double) (ms % 3600000L) / 1000.0 + (double) mo.phase,
                 a.walkAnimationPos,
@@ -243,7 +251,7 @@ public abstract class WearableModule extends Cosmetic {
     }
 
     private static Motion motion(AvatarRenderState a, Entity e) {
-        long now = System.nanoTime();
+        long now = frameNanos != 0L ? frameNanos : System.nanoTime();
         if (now - sweptAt > 5000000000L) {
             sweptAt = now;
             MOTION.values().removeIf((m) -> now - m.seen > 10000000000L);
@@ -381,7 +389,7 @@ public abstract class WearableModule extends Cosmetic {
 
             GlowESP glow = GlowESP.INSTANCE;
             if (glow != null && glow.isEnabled() && a != null && a.outlineColor != 0) {
-                RenderType outline = RenderTypes.outline(geo.texture);
+                RenderType outline = OUTLINES.computeIfAbsent(geo.texture, texture -> RenderTypes.outline(texture));
                 for (int mode = 0; mode < 4; mode++) {
                     if (geo.hasMode[mode]) {
                         int m = mode;

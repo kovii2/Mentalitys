@@ -96,7 +96,7 @@ public abstract class CameraMixin {
         }
 
         if (FreeLook.INSTANCE != null) {
-            FreeLook.INSTANCE.update();
+            FreeLook.INSTANCE.isEnabled();
         }
 
         RotationHandler.applyRenderInterpolation();

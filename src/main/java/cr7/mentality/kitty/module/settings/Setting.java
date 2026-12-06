@@ -10,11 +10,15 @@ import java.util.function.Supplier;
 @Getter
 public abstract class Setting<T> {
     private final String name;
+    private final SettingBind bind = new SettingBind();
     private T value;
     protected final T defaultValue;
 
     @Setter
     protected Supplier<Boolean> visible = () -> true;
+
+    @Setter
+    private boolean listHidden = false;
 
     @Setter
     protected Consumer<T> onChanged = ignored -> {};

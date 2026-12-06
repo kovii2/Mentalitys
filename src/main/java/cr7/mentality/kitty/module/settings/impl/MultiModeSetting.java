@@ -12,16 +12,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
 @Getter
-public class MultiModeSetting extends Setting<List<String>> {
+public class MultiModeSetting extends Setting.Basic<List<String>, MultiModeSetting> {
     private final List<String> modes;
 
     public MultiModeSetting(String name, List<String> defaultActive, String... modes) {
         super(name, new ArrayList<>(defaultActive));
         this.modes = Arrays.asList(modes);
     }
-
 
     public boolean isEnabled(String mode) {
         return getValue().contains(mode);
@@ -34,6 +32,7 @@ public class MultiModeSetting extends Setting<List<String>> {
             getValue().add(mode);
         }
     }
+
     @Override
     public void save(JsonObject json) {
         if (getValue() != null) {
@@ -51,6 +50,7 @@ public class MultiModeSetting extends Setting<List<String>> {
             setValue(list);
         }
     }
+
     @Override
     public SettingRenderer<?> createRenderer() {
         return new MultiModeRenderer(this);

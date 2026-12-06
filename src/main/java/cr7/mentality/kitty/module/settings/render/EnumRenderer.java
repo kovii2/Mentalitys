@@ -6,8 +6,8 @@ import cr7.mentality.kitty.module.settings.impl.EnumSetting;
 import cr7.mentality.auxiliary.client.clients.ColorUtil;
 import cr7.mentality.auxiliary.client.clients.Theme;
 import cr7.mentality.auxiliary.client.localization.Localization;
-import cr7.mentality.auxiliary.render.Render2D;
-import cr7.mentality.auxiliary.render.renders.font.Fonts;
+import cr7.mentality.kitty.render.sys2d.Render2D;
+import cr7.mentality.kitty.render.font.Fonts;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -67,7 +67,8 @@ public class EnumRenderer<E extends Enum<E>> extends SettingRenderer<EnumSetting
 
         String displayName = Localization.get(setting.getName());
         Fonts.drawString(Fonts.SF_MEDIUM, displayName, x + 6.0F, y + 1.5F, 9.5F, ColorUtil.multiplyAlpha(Theme.TEXT_MAIN, effectiveAlpha));
-
+        float nameW = Fonts.SF_MEDIUM.getWidth(displayName, 9.5F);
+        renderBindIcon(Math.min(x + 6.0F + nameW + 3.0F, x + width - 12.0F), y + 2.0F, effectiveAlpha);
         chipBounds.clear();
         float startX = x + 6.0F;
         float curX = startX;
